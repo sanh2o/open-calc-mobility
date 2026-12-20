@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Speed-Breaker Fuel Tax · Physics &amp; Safety</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"><style>.split-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}@media(max-width:900px){.split-grid{grid-template-columns:1fr}}</style></head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Tier 3 Audit · #101 · Braking Physics vs. Lives Saved</div>
+      <h1>How much fuel do India’s speed breakers burn every year?</h1>
+      <p class="thesis">Every vehicle forced from <strong>50 → 15 km/h</strong> dumps kinetic energy as brake heat—costing a diesel bus <strong>~₹2.50+ per bump</strong> and burning <strong>₹1,500–₹9,000+ cr/yr</strong> nationwide. Yet slowing urban impact speed from 50 to 25 km/h cuts pedestrian fatality risk by <strong>~10×</strong>.</p>
+    </section>
+    <div class="kpis" id="hero-kpis"></div>
+    <div class="split-grid">
+      <div class="card panel"><h3>Fuel cost per bump pass (50 → 15 km/h)</h3><div id="chart-veh"></div></div>
+      <div class="card panel"><h3>Annual cost across 4 road scenarios (₹ lakh/yr)</h3><div id="chart-sc"></div></div>
+    </div>
+    <div class="card panel" style="margin-top:16px">
+      <div class="sec-h"><h3 style="margin:0">Scenario ledger</h3><a class="small" href="calculator.html">Open fuel-vs-safety calculator →</a></div>
+      <div class="tbl"><table id="tbl-sc"></table></div>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, fmt, svg, text, scale, hover, renderChrome } from './js/kit.js';
+    import { passCost, annualBumpImpact } from './js/model.js';
+    renderChrome({ brandMain: 'Speed-Breaker Fuel Tax', brandSub: 'India · Physics', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Kinetic energy &amp; WHO fatality-curve model</span><span>MIT License</span>' });
+    const data = await (await fetch('./data/bumps.json')).json();
+    const n = data.national_illustrative;
+    const natMid = annualBumpImpact(data.vehicles, { aadt: n.avg_aadt * n.bumps_mid, v1Kmh: n.v1_kmh, v0Kmh: n.v0_kmh, bumps: 1 });
+    const natLow = annualBumpImpact(data.vehicles, { aadt: n.avg_aadt * n.bumps_low, v1Kmh: n.v1_kmh, v0Kmh: n.v0_kmh, bumps: 1 });
+    const natHi = annualBumpImpact(data.vehicles, { aadt: n.avg_aadt * n.bumps_high, v1Kmh: n.v1_kmh, v0Kmh: n.v0_kmh, bumps: 1 });
+    const art = annualBumpImpact(data.vehicles, { aadt: 20000, v1Kmh: 50, v0Kmh: 15, bumps: 1 });
+    document.getElementById('hero-kpis').innerHTML = `
+      <div class="kpi bad"><b>₹${fmt.n(natLow.totalCrores)}–${fmt.n(natHi.totalCrores)} cr</b><span>National annual band (150k–900k bumps)</span></div>
+      <div class="kpi warn"><b>₹${fmt.n(art.totalLakhs, 1)} L</b><span>Single urban arterial bump / yr</span></div>
+      <div class="kpi"><b>${(natMid.totalCo2T / 1e6).toFixed(2)} Mt</b><span>Mid-case annual CO₂ emitted</span></div>
+      <div class="kpi good"><b>${art.riskReductionMultiple.toFixed(1)}×</b><span>Pedestrian fatality drop (50→25 km/h)</span></div>
+    `;
+    const W = 500, H = 220;
+    const sv = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-veh'));
+    const vRows = data.vehicles.map((v) => ({ v, p: passCost(v, 50, 15) }));
+    const sxv = scale(0, Math.max(...vRows.map((x) => x.p.costRs)) * 1.2, 150, W - 50);
+    vRows.forEach(({ v, p }, i) => {
+      const y = 18 + i * 38;
+      text(sv, 142, y + 18, v.name, { 'text-anchor': 'end', 'font-size': 11.5 });
+      const b = svg('rect', { x: 150, y: y + 4, width: Math.max(3, sxv(p.costRs) - 150), height: 22, rx: 3, fill: v.regen > 0 ? COL.sage : COL.terra }, sv);
+      text(sv, sxv(p.costRs) + 6, y + 19, `₹${p.costRs.toFixed(2)}`, { class: 'lbl' });
+      hover(b, `<b>${v.name}</b><br>${p.eLossKJ.toFixed(0)} kJ lost → ₹${p.costRs.toFixed(2)}/pass`);
+    });
+    const scRows = data.scenarios.map((sc) => ({ sc, r: annualBumpImpact(data.vehicles, { aadt: sc.aadt, v1Kmh: sc.v1_kmh, v0Kmh: sc.v0_kmh, bumps: sc.bumps }) }));
+    const ssc = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-sc'));
+    const sxs = scale(0, Math.max(...scRows.map((x) => x.r.totalLakhs)) * 1.2, 195, W - 56);
+    scRows.forEach(({ sc, r }, i) => {
+      const y = 20 + i * 44;
+      text(ssc, 187, y + 18, sc.name, { 'text-anchor': 'end', 'font-size': 11 });
+      const b = svg('rect', { x: 195, y: y + 4, width: Math.max(3, sxs(r.totalLakhs) - 195), height: 24, rx: 3, fill: COL.teal }, ssc);
+      text(ssc, sxs(r.totalLakhs) + 6, y + 20, `₹${r.totalLakhs.toFixed(0)} L`, { class: 'lbl' });
+      hover(b, `<b>${sc.name}</b><br>${fmt.n(r.annualCo2T)} t CO₂/yr`);
+    });
+    document.getElementById('tbl-sc').innerHTML = `<thead><tr><th>Scenario</th><th class="num">AADT</th><th class="num">Speed</th><th class="num">Avg ₹/Pass</th><th class="num">Annual ₹ L</th><th class="num">CO₂ t/yr</th></tr></thead><tbody>` +
+      scRows.map(({ sc, r }) => `<tr><td>${sc.name}</td><td class="num">${fmt.n(sc.aadt)}</td><td class="num">${sc.v1_kmh}→${sc.v0_kmh}</td><td class="num">₹${r.avgRsPerPass.toFixed(2)}</td><td class="num">₹${r.totalLakhs.toFixed(1)}</td><td class="num">${fmt.n(r.totalCo2T)}</td></tr>`).join('') + `</tbody>`;
+  </script>
+</body>
+</html>

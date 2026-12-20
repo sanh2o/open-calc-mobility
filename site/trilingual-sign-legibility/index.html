@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trilingual Highway Sign Legibility · IRC:67 Physics</title>
+  <meta property="og:title" content="Can You Read a Three-Script Highway Sign at 100 km/h?">
+  <meta property="og:image" content="og-card.png">
+  <link rel="stylesheet" href="css/site.css">
+  <style>.split-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}@media(max-width:900px){.split-grid{grid-template-columns:1fr}}</style>
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Tier 3 Audit · #111 · IRC:67-2022 + FHWA Kinematics</div>
+      <h1>Can you read a three-script highway sign at 100 km/h?</h1>
+      <p class="thesis">Under the 20/40 design-vision rule (0.48 m/mm), a 280 mm highway sign at <strong>100 km/h</strong> exits your reading cone after <strong>2.8 s</strong>. A <strong>3-script, 4-destination panel</strong> demands <strong>~6.7 s</strong>—leaving a <strong>−3.9 s deficit</strong> (3+ glances).</p>
+    </section>
+    <div class="kpis" id="hero-kpis"></div>
+    <div class="split-grid">
+      <div class="card panel"><h3>Available vs. required reading time (by speed)</h3><p class="sub">Teal: available window before cut-off. Terra: required time for 3 scripts. Slate: 1 script.</p><div id="chart-time"></div></div>
+      <div class="card panel"><h3>Script visual-density penalty (from corpus)</h3><p class="sub">Higher diacritic/matra + virama ratios slightly shrink glance legibility factor.</p><div id="chart-scripts"></div></div>
+    </div>
+    <div class="card panel" style="margin-top:16px">
+      <div class="sec-h"><h3 style="margin:0">IRC:67-2022 tier matrix (1 vs. 2 vs. 3 scripts)</h3><a class="small" href="calculator.html">Test speed, height &amp; destinations →</a></div>
+      <div class="tbl"><table id="tbl-tiers"></table></div>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+    import { evaluateSign } from './js/model.js';
+    renderChrome({ brandMain: 'Trilingual Sign Physics', brandSub: 'IRC:67-2022', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Legibility Lab'], ['meth', 'methods.html', 'Methods']], active: 'home', footerHtml: '<span>IRC:67-2022 · FHWA MUTCD · BharataBhashaAtlas</span><span>MIT License</span>' });
+    const data = await (await fetch('./data/signs.json')).json();
+    const r100_1 = evaluateSign({ speedKmh: 100, capHeightMm: 280, scripts: 1, destinations: 4, scriptFactor: 1.0 });
+    const r100_3 = evaluateSign({ speedKmh: 100, capHeightMm: 280, scripts: 3, destinations: 4, scriptFactor: 0.86 });
+    document.getElementById('hero-kpis').innerHTML = `
+      <div class="kpi"><b>${r100_3.availableS.toFixed(2)} s</b><span>Window at 100 km/h (280 mm, 3-script)</span></div>
+      <div class="kpi bad"><b>${r100_3.requiredS.toFixed(2)} s</b><span>Required to read 4 dest. × 3 scripts</span></div>
+      <div class="kpi warn"><b>${r100_3.maxSafeSpeedKmh.toFixed(0)} km/h</b><span>Max speed to read it in one pass</span></div>
+      <div class="kpi good"><b>${r100_1.marginS >= 0 ? '+' : ''}${r100_1.marginS.toFixed(2)} s</b><span>1-script margin (same board)</span></div>
+    `;
+    const W = 500, H = 240, m = { l: 44, r: 16, t: 16, b: 30 };
+    const sx = scale(0, data.irc67_tiers.length, m.l, W - m.r);
+    const sy = scale(0, 8, H - m.b, m.t);
+    const st = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-time'));
+    [0, 2, 4, 6, 8].forEach((v) => { svg('line', { x1: m.l, x2: W - m.r, y1: sy(v), y2: sy(v), stroke: COL.line, 'stroke-dasharray': '2,2' }, st); text(st, m.l - 6, sy(v) + 4, `${v}s`, { 'text-anchor': 'end', class: 'lbl' }); });
+    data.irc67_tiers.forEach((t, i) => {
+      const a1 = evaluateSign({ speedKmh: t.speed_kmh, capHeightMm: t.upper_mm, scripts: 1, destinations: t.typical_dest, scriptFactor: 1.0 });
+      const a3 = evaluateSign({ speedKmh: t.speed_kmh, capHeightMm: t.upper_mm, scripts: 3, destinations: t.typical_dest, scriptFactor: 0.86 });
+      const cx = sx(i + 0.5);
+      const b1 = svg('rect', { x: cx - 22, y: sy(a3.availableS), width: 13, height: H - m.b - sy(a3.availableS), rx: 2, fill: COL.teal }, st);
+      const b2 = svg('rect', { x: cx - 7, y: sy(a1.requiredS), width: 13, height: H - m.b - sy(a1.requiredS), rx: 2, fill: COL.slate }, st);
+      const b3 = svg('rect', { x: cx + 8, y: sy(a3.requiredS), width: 13, height: H - m.b - sy(a3.requiredS), rx: 2, fill: COL.terra }, st);
+      hover(b1, `<b>${t.speed_kmh} km/h available</b><br>${a3.availableS.toFixed(2)} s (${a3.usableDistM.toFixed(0)} m)`);
+      hover(b2, `<b>1-script required</b><br>${a1.requiredS.toFixed(2)} s`);
+      hover(b3, `<b>3-script required</b><br>${a3.requiredS.toFixed(2)} s`);
+      text(st, cx, H - 10, `${t.speed_kmh}`, { 'text-anchor': 'middle', class: 'lbl' });
+    });
+    const ss = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-scripts'));
+    const sxs = scale(0.7, 1.05, 118, W - 44);
+    data.scripts.forEach((sc, i) => {
+      const y = 8 + i * 21;
+      text(ss, 110, y + 13, sc.script, { 'text-anchor': 'end', 'font-size': 10.5 });
+      const b = svg('rect', { x: 118, y: y + 3, width: Math.max(3, sxs(sc.legibility_factor) - 118), height: 12, rx: 2, fill: sc.legibility_factor === 1 ? COL.sage : COL.ochre }, ss);
+      text(ss, sxs(sc.legibility_factor) + 5, y + 13, sc.legibility_factor.toFixed(2), { class: 'lbl' });
+      hover(b, `<b>${sc.script}</b><br>Mark ratio: ${(sc.mark_ratio * 100).toFixed(1)}% · Virama: ${(sc.virama_ratio * 100).toFixed(1)}%`);
+    });
+    const rows = data.irc67_tiers.flatMap((t) => [1, 3].map((sc) => ({ t, sc, r: evaluateSign({ speedKmh: t.speed_kmh, capHeightMm: t.upper_mm, scripts: sc, destinations: t.typical_dest, scriptFactor: sc === 1 ? 1 : 0.86 }) })));
+    document.getElementById('tbl-tiers').innerHTML = `<thead><tr><th>Tier</th><th class="num">Cap mm</th><th class="num">Scripts</th><th class="num">Avail.</th><th class="num">Req.</th><th class="num">Margin</th><th class="num">Max Safe</th></tr></thead><tbody>` +
+      rows.map(({ t, sc, r }) => `<tr><td>${t.label}</td><td class="num">${t.upper_mm}</td><td class="num">${sc}</td><td class="num">${r.availableS.toFixed(2)} s</td><td class="num">${r.requiredS.toFixed(2)} s</td><td class="num" style="color:${r.passes ? '#1A6B6D' : '#C0553A'}">${r.marginS >= 0 ? '+' : ''}${r.marginS.toFixed(2)} s</td><td class="num">${r.maxSafeSpeedKmh.toFixed(0)} km/h</td></tr>`).join('') + `</tbody>`;
+  </script>
+</body>
+</html>

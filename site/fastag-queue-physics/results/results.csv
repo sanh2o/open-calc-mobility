@@ -1,0 +1,5 @@
+scenario,lanes,arr_vph,eff_service_s,rho,capacity_vph,wait_s
+"Pre-FASTag Cash (6 lanes)",6,820,22.00,0.835,982,13.2
+"FASTag Ideal (6 lanes, 0% fault)",6,1600,4.20,0.311,5143,0.0
+"FASTag Peak (5 FASTag + 1 fault spill)",5,1600,6.24,0.555,2885,0.5
+"FASTag Holiday Peak (8% fault)",6,2200,7.46,0.760,2894,2.3

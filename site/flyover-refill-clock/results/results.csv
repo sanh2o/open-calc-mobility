@@ -1,0 +1,9 @@
+corridor,city,cap_add,growth,eps,refill_years,no_induced_years
+"Bengaluru Silk Board / Hebbal",Bengaluru,0.5,0.075,0.9,3.10,5.61
+"Pune University Chowk",Pune,0.55,0.07,0.85,3.50,6.48
+"Delhi Rao Tula Ram / Ashram",Delhi,0.4,0.05,0.85,3.78,6.90
+"Mumbai Western Express Hwy",Mumbai,0.45,0.055,0.85,3.80,6.94
+"Chennai OMR Corridor",Chennai,0.6,0.065,0.85,3.83,7.46
+"Toronto Gardiner Expy",Toronto,0.35,0.03,0.8,5.19,10.15
+"Los Angeles I-405 Widening",Los Angeles,0.25,0.015,0.95,5.49,14.99
+"Houston Katy Freeway (I-10)",Houston,0.65,0.025,1,6.67,20.28

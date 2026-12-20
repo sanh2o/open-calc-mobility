@@ -1,0 +1,5 @@
+market,currency,gross_margin_kwh,ann_fixed,breakeven_hrs_day,breakeven_util_pct
+"India Metro (₹)",₹,9.85,789730,3.66,15.3
+"India Highway (₹)",₹,12.39,936973,3.45,14.4
+"Ontario, CA (C$)",C$,0.30,40034,6.14,25.6
+"BC, CA (C$)",C$,0.24,36654,6.96,29.0

@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FASTag Queue Physics</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #104 · Queuing Theory (M/M/c)</div><h1>Did FASTag actually end toll-plaza queues?</h1><p class="thesis">Pure RFID lifts a 6-lane plaza from <strong>982 vph (cash) to 5,143 vph</strong>. Yet just <strong>8% unreadable or blacklisted tags (45 s stall)</strong> cuts capacity by <strong>44%</strong> — shifting the jam from cash change to exception handling.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Effective plaza capacity (vehicles/hour) by tag-fault rate (6 lanes)</h3><div id="chart-q"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Erlang-C benchmark scenarios</h3><a class="small" href="calculator.html">Simulate fault rate &amp; lanes →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { mixedPlazaQueue } from './js/model.js';
+renderChrome({ brandMain: 'FASTag Queue Physics', brandSub: 'Erlang-C M/M/c', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Queue Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Exact Erlang-C queuing model</span><span>MIT License</span>' });
+const data = await (await fetch('./data/plazas.json')).json();
+const rows = data.scenarios.map((s) => ({ ...s, res: mixedPlazaQueue({ lanes: s.lanes, arrVph: s.arr_vph, serviceS: s.service_s, faultPct: s.fault_pct }) }));
+const c0 = mixedPlazaQueue({ lanes: 6, arrVph: 1600, faultPct: 0 }).main.capacityVph;
+const c8 = mixedPlazaQueue({ lanes: 6, arrVph: 1600, faultPct: 0.08 }).main.capacityVph;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi bad"><b>982 vph</b><span>6-lane cash ceiling</span></div><div class="kpi good"><b>${Math.round(c0).toLocaleString()} vph</b><span>Ideal 0%-fault FASTag</span></div><div class="kpi warn"><b>${Math.round(c8).toLocaleString()} vph</b><span>At 8% tag faults</span></div><div class="kpi bad"><b>−${Math.round((1-c8/c0)*100)}%</b><span>Capacity lost to stalls</span></div>`;
+const rates = [0, 0.02, 0.04, 0.06, 0.08, 0.10, 0.15];
+const W = 680, H = 220, sx = scale(0, 5600, 120, W-60), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-q'));
+rates.forEach((f, i) => {
+  const cap = mixedPlazaQueue({ lanes: 6, arrVph: 1000, faultPct: f }).main.capacityVph;
+  const y = 14 + i*28;
+  text(s, 112, y+16, `${Math.round(f*100)}% faults`, {'text-anchor':'end','font-size':11.5});
+  const b = svg('rect', { x: 120, y: y+3, width: sx(cap)-120, height: 18, rx: 3, fill: f>=0.06?COL.terra:COL.indigo }, s);
+  text(s, sx(cap)+6, y+16, `${Math.round(cap)} vph`, { class: 'lbl' });
+  hover(b, `<b>${Math.round(f*100)}% fault rate</b><br>Capacity: ${Math.round(cap)} vph`);
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Scenario</th><th class="num">Lanes</th><th class="num">Arrival</th><th class="num">Eff. svc (s)</th><th class="num">Capacity</th><th class="num">Avg wait</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">${r.lanes}</td><td class="num">${r.arr_vph}</td><td class="num">${r.res.effServiceS.toFixed(1)} s</td><td class="num">${Math.round(r.res.main.capacityVph)}</td><td class="num">${r.res.main.stable ? r.res.main.waitS.toFixed(1)+' s' : '∞'}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

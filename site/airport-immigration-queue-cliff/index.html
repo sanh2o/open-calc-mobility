@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Airport Immigration Queue Cliff</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #209 · Airport Queues · Original (GB/US/IN/CA)</div><h1>How many extra passport desks stop a bank of widebodies from jamming immigration?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Erlang-C steady-state wait (min) across staffing configs</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Staffing &amp; e-gate comparison</h3><a class="small" href="calculator.html">Slide desks &amp; e-gate share →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Immigration Queue Cliff', brandSub: 'Erlang-C &amp; E-Gates', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { hallMetrics } from './js/model.js';
+const data = await (await fetch('./data/immigration.json')).json();
+const rows=data.cases.map(c=>({...c,...hallMetrics(data,c.desks,c.egate_share)}));
+document.getElementById('thesis').innerHTML = `Adding <strong>6 manual desks (24 → 30)</strong> slashes expected Erlang-C wait from <strong>${rows[0].waitMin.toFixed(2)} → ${rows[2].waitMin.toFixed(2)} min</strong>. Adding <strong>40% e-gates</strong> lets just <strong>18 lanes</strong> clear at <strong>${rows[3].waitMin.toFixed(2)} min</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${rows[0].waitMin.toFixed(2)} m</b><span>24 manual desks</span></div><div class="kpi warn"><b>${rows[1].waitMin.toFixed(2)} m</b><span>26 manual desks</span></div><div class="kpi good"><b>${rows[2].waitMin.toFixed(2)} m</b><span>30 manual desks</span></div><div class="kpi good"><b>${rows[3].waitMin.toFixed(2)} m</b><span>18 w/ 40% e-gates</span></div>`;
+const W=680,H=190,sx=scale(0,Math.max(...rows.map(r=>r.waitMin))*1.2,210,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*40;text(g,202,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:210,y:y+3,width:Math.max(3,sx(r.waitMin)-210),height:20,rx:3,fill:r.rho>0.9?COL.terra:r.rho>0.8?COL.ochre:COL.teal},g);text(g,sx(r.waitMin)+6,y+18,`${r.waitMin.toFixed(2)} min`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Configuration</th><th class="num">Util. ρ</th><th class="num">P(wait)</th><th class="num">Avg wait</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${(r.rho*100).toFixed(1)}%</td><td class="num">${(r.probWait*100).toFixed(0)}%</td><td class="num">${r.waitMin.toFixed(2)} min</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

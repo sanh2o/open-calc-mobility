@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panama Canal Drought Detour Math</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #206 · Maritime Bottleneck · Original (PA/GLOBAL)</div><h1>What does one dry El Niño month at Gatun Lake cost world shipping?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Monthly detour cost ($M) by daily transit cap</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Restriction bands</h3><a class="small" href="calculator.html">Slide daily transit cap (18–36) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Panama Drought Math', brandSub: 'Gatun Lake Detour Cost', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { monthlyDetour } from './js/model.js';
+const data = await (await fetch('./data/panama.json')).json();
+const caps=[36,30,24,18], rows=caps.map(c=>({cap:c,...monthlyDetour(data,{transitsDay:c})})), r24=rows[2];
+document.getElementById('thesis').innerHTML = `Cutting transits from <strong>36 → 24/day</strong> for 30 days reroutes <strong>${r24.vesselsMo} ships</strong>, adding <strong>$${r24.totalUsdM.toFixed(0)}M/month</strong> in fuel &amp; charter and <strong>${Math.round(r24.co2Kt)} kt CO₂</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${r24.vesselsMo}</b><span>Ships rerouted / mo</span></div><div class="kpi bad"><b>$${r24.totalUsdM.toFixed(0)}M</b><span>Monthly cost</span></div><div class="kpi"><b>${Math.round(r24.vesselDaysMo).toLocaleString()}</b><span>Extra vessel-days</span></div><div class="kpi bad"><b>${Math.round(r24.co2Kt)} kt</b><span>Extra CO₂ / mo</span></div>`;
+const W=680,H=180,sx=scale(0,Math.max(...rows.map(r=>r.totalUsdM))*1.2,130,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=14+i*38;text(g,122,y+17,`${r.cap} ships/d`,{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:y+3,width:Math.max(3,sx(r.totalUsdM)-130),height:20,rx:3,fill:r.cap===36?COL.teal:COL.terra},g);text(g,sx(r.totalUsdM)+6,y+18,`$${r.totalUsdM.toFixed(0)}M (${Math.round(r.co2Kt)} kt CO₂)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Cap/day</th><th class="num">Displaced/mo</th><th class="num">Vessel-days</th><th class="num">Cost ($M)</th><th class="num">CO₂ (kt)</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.cap}/d</td><td class="num">${r.vesselsMo}</td><td class="num">${Math.round(r.vesselDaysMo).toLocaleString()}</td><td class="num">$${r.totalUsdM.toFixed(1)}M</td><td class="num">${Math.round(r.co2Kt)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

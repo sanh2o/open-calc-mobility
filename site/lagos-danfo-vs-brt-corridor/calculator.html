@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Lagos Danfo vs. BRT Corridor</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Corridor Throughput Lab</div><h1>Adjust BRT headway &amp; minibus kerb friction</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Danfo kerb friction <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="0" max="0.5" step="0.05" value="0.25"></div>
+<div class="ctl"><label>BRT frequency mult. <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="0.5" max="1.5" step="0.1" value="1.0"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Danfo vs BRT lane throughput</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Lagos BRT Audit', brandSub: 'Danfo vs Dedicated Lane', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { corridorMetrics } from './js/model.js';
+const data = await (await fetch('./data/corridor.json')).json();
+const rf=document.getElementById('r-f'),rb=document.getElementById('r-b');
+function render(){const f=+rf.value,bm=+rb.value;document.getElementById('l-f').textContent=`${(f*100).toFixed(0)}%`;document.getElementById('l-b').textContent=`${bm.toFixed(1)}×`;
+const d=corridorMetrics(data.modes[0],{frictionOverride:f}),b=corridorMetrics(data.modes[2],{freqMult:bm});
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>${Math.round(b.pphpd).toLocaleString()}</b><span>BRT pphpd</span></div><div class="kpi warn"><b>${Math.round(d.pphpd).toLocaleString()}</b><span>Danfo pphpd</span></div><div class="kpi"><b>${(b.pphpd/d.pphpd).toFixed(2)}×</b><span>BRT advantage</span></div><div class="kpi"><b>${Math.round(b.pphpd/(14*0.9))}</b><span>Danfos replaced</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,Math.max(b.pphpd,d.pphpd)*1.2,140,W-60),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['BRT lane',b.pphpd,COL.teal],['Danfo lane',d.pphpd,COL.ochre]].forEach(([lbl,v,c],i)=>{const y=20+i*44;text(g,132,y+18,lbl,{'text-anchor':'end','font-size':12});svg('rect',{x:140,y:y+4,width:Math.max(3,sx(v)-140),height:22,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`${Math.round(v).toLocaleString()}`,{class:'lbl'});});}
+[rf,rb].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

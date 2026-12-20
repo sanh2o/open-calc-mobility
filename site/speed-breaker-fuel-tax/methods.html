@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Methods · Speed-Breaker Fuel Tax</title><link rel="stylesheet" href="css/site.css"></head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero"><div class="kicker">Methodology &amp; Limits</div><h1>Braking kinetic energy vs. pedestrian safety</h1></section>
+    <div class="card panel" style="margin-bottom:16px"><h3>Equations</h3><p>Energy lost per pass: <code>ΔE = 0.5 × m × (v₁² − v₀²) × (1 − regen)</code>. Fuel required: <code>ΔE / (η × LHV)</code>. Pedestrian fatality risk uses a logistic curve fitted to Wramborg (2005) / WHO empirical speed-impact data.</p></div>
+    <div class="card panel"><h3>What this calculation cannot say</h3><ul><li>India lacks a national count of speed breakers; national ₹ crore figures are sensitivity bands (150k–900k bumps).</li><li>Does not include brake-pad wear, shock-absorber damage, freight delay, or monetized value of prevented deaths.</li></ul></div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { renderChrome } from './js/kit.js';
+    renderChrome({ brandMain: 'Speed-Breaker Fuel Tax', brandSub: 'India · Physics', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'meth', footerHtml: '<span>MIT License</span><span>Zero-LLM physics</span>' });
+  </script>
+</body>
+</html>

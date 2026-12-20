@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Legibility Lab · Trilingual Signs</title><link rel="stylesheet" href="css/site.css"></head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Sign Kinematics Lab</div><h1>Tune speed, letter height, destinations, and script count</h1></section>
+    <div class="calc">
+      <aside class="card side">
+        <div class="ctl"><label for="sel-scripts">Scripts on sign</label><select id="sel-scripts"><option value="3" selected>3 scripts (Regional + Hindi + English)</option><option value="2">2 scripts (Regional + English)</option><option value="1">1 script (single language)</option></select></div>
+        <div class="ctl"><label>Design speed <span class="v" id="lbl-spd"></span></label><input id="rng-spd" type="range" min="40" max="140" step="5" value="100"></div>
+        <div class="ctl"><label>Cap height (mm) <span class="v" id="lbl-cap"></span></label><input id="rng-cap" type="range" min="120" max="450" step="10" value="280"></div>
+        <div class="ctl"><label>Destinations listed <span class="v" id="lbl-dest"></span></label><input id="rng-dest" type="range" min="1" max="6" step="1" value="4"></div>
+      </aside>
+      <section>
+        <div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div>
+        <div class="card panel"><h3>Time budget vs. speed (40–140 km/h)</h3><div id="chart-curve"></div></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+    import { evaluateSign } from './js/model.js';
+    renderChrome({ brandMain: 'Trilingual Sign Physics', brandSub: 'IRC:67-2022', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Legibility Lab'], ['meth', 'methods.html', 'Methods']], active: 'calc', footerHtml: '<span>IRC:67-2022 kinematics</span><span>MIT License</span>' });
+    const selS = document.getElementById('sel-scripts');
+    const rngSpd = document.getElementById('rng-spd');
+    const rngCap = document.getElementById('rng-cap');
+    const rngDest = document.getElementById('rng-dest');
+    function render() {
+      const scripts = +selS.value, spd = +rngSpd.value, cap = +rngCap.value, dest = +rngDest.value;
+      const sf = scripts === 1 ? 1.0 : scripts === 2 ? 0.90 : 0.86;
+      document.getElementById('lbl-spd').textContent = `${spd} km/h`;
+      document.getElementById('lbl-cap').textContent = `${cap} mm`;
+      document.getElementById('lbl-dest').textContent = String(dest);
+      history.replaceState(null, '', `?${new URLSearchParams({ scripts: String(scripts), spd: String(spd), cap: String(cap), dest: String(dest) })}`);
+      const r = evaluateSign({ speedKmh: spd, capHeightMm: cap, scripts, destinations: dest, scriptFactor: sf });
+      document.getElementById('calc-kpis').innerHTML = `
+        <div class="kpi"><b>${r.availableS.toFixed(2)} s</b><span>Available (${r.usableDistM.toFixed(0)} m)</span></div>
+        <div class="kpi ${r.passes ? 'good' : 'bad'}"><b>${r.requiredS.toFixed(2)} s</b><span>Required reading time</span></div>
+        <div class="kpi ${r.passes ? 'good' : 'bad'}"><b>${r.marginS >= 0 ? '+' : ''}${r.marginS.toFixed(2)} s</b><span>Safety margin</span></div>
+        <div class="kpi warn"><b>${r.maxSafeSpeedKmh.toFixed(0)} km/h</b><span>Max safe speed</span></div>
+      `;
+      const host = clear(document.getElementById('chart-curve'));
+      const W = 580, H = 230, m = { l: 44, r: 16, t: 16, b: 30 };
+      const sx = scale(40, 140, m.l, W - m.r);
+      const sy = scale(0, 10, H - m.b, m.t);
+      const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+      [0, 2, 4, 6, 8, 10].forEach((v) => { svg('line', { x1: m.l, x2: W - m.r, y1: sy(v), y2: sy(v), stroke: COL.line, 'stroke-dasharray': '2,2' }, s); text(s, m.l - 6, sy(v) + 4, `${v}s`, { 'text-anchor': 'end', class: 'lbl' }); });
+      const pts = [];
+      for (let v = 40; v <= 140; v += 5) pts.push([v, Math.min(10, evaluateSign({ speedKmh: v, capHeightMm: cap, scripts, destinations: dest, scriptFactor: sf }).availableS)]);
+      svg('path', { d: pts.map(([v, t], i) => `${i === 0 ? 'M' : 'L'}${sx(v)},${sy(t)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, s);
+      svg('line', { x1: m.l, x2: W - m.r, y1: sy(Math.min(10, r.requiredS)), y2: sy(Math.min(10, r.requiredS)), stroke: COL.terra, 'stroke-dasharray': '5,3', 'stroke-width': 2 }, s);
+      const dot = svg('circle', { cx: sx(spd), cy: sy(Math.min(10, r.availableS)), r: 5, fill: r.passes ? COL.sage : COL.terra }, s);
+      hover(dot, `<b>${spd} km/h</b><br>Available: ${r.availableS.toFixed(2)} s · Required: ${r.requiredS.toFixed(2)} s`);
+      [40, 60, 80, 100, 120, 140].forEach((v) => text(s, sx(v), H - 10, `${v}`, { 'text-anchor': 'middle', class: 'lbl' }));
+    }
+    [selS, rngSpd, rngCap, rngDest].forEach((el) => el.addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>

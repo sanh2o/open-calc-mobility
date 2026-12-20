@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lagos Danfo vs. BRT Corridor</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #201 · Mobility · Derivative (NG)</div><h1>How many minibuses does one Lagos BRT lane replace?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Effective corridor throughput (passengers per hour per direction)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Mode comparison</h3><a class="small" href="calculator.html">Stress-test headway &amp; kerb friction →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Lagos BRT Audit', brandSub: 'Danfo vs Dedicated Lane', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { corridorMetrics, danfoEquivalent } from './js/model.js';
+const data = await (await fetch('./data/corridor.json')).json();
+const eq = danfoEquivalent(data), rows = data.modes.map((m) => corridorMetrics(m));
+document.getElementById('thesis').innerHTML = `One 100-seat BRT bus replaces <strong>${eq.perBrtBus.toFixed(1)} danfos</strong>. On one trunk lane, BRT carries <strong>${Math.round(eq.brt.pphpd).toLocaleString()} pphpd</strong> (<strong>${eq.throughputRatio.toFixed(2)}×</strong> mixed-traffic danfos) and cuts fuel per pax-km by <strong>${eq.fuelCutPct.toFixed(1)}%</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${eq.perBrtBus.toFixed(1)}×</b><span>Danfos per BRT bus</span></div><div class="kpi"><b>${Math.round(eq.brt.pphpd).toLocaleString()}</b><span>BRT pphpd</span></div><div class="kpi warn"><b>${Math.round(eq.danfo.pphpd).toLocaleString()}</b><span>Danfo pphpd</span></div><div class="kpi good"><b>−${eq.fuelCutPct.toFixed(0)}%</b><span>Fuel / pax-km</span></div>`;
+const W=680,H=200,sx=scale(0,Math.max(...rows.map(r=>r.pphpd))*1.15,210,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=18+i*42,col=i>=2?COL.teal:COL.ochre;text(g,202,y+18,r.name,{'text-anchor':'end','font-size':11.5});const b=svg('rect',{x:210,y:y+4,width:Math.max(3,sx(r.pphpd)-210),height:22,rx:3,fill:col},g);text(g,sx(r.pphpd)+6,y+19,`${Math.round(r.pphpd).toLocaleString()} pphpd`,{class:'lbl'});hover(b,`<b>${r.name}</b><br>${Math.round(r.pphpd).toLocaleString()} pphpd · ${r.fuelPer100PaxKm.toFixed(2)} L/100 pax-km`);});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Mode</th><th class="num">Eff. veh/hr</th><th class="num">pphpd</th><th class="num">L / 100 pax-km</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.effFreq.toFixed(1)}</td><td class="num">${Math.round(r.pphpd).toLocaleString()}</td><td class="num">${r.fuelPer100PaxKm.toFixed(2)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

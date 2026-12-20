@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulator · Flyover Refill Clock</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Congestion-Refill Clock</div><h1>Test any lane expansion, growth rate, and elasticity</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label for="sel-c">Corridor preset</label><select id="sel-c"></select></div>
+<div class="ctl"><label>Capacity added <span class="v" id="l-cap"></span></label><input id="r-cap" type="range" min="15" max="100" step="5" value="50"></div>
+<div class="ctl"><label>Traffic growth / yr <span class="v" id="l-g"></span></label><input id="r-g" type="range" min="1" max="10" step="0.5" value="6"></div>
+<div class="ctl"><label>Induced elasticity ε <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="0" max="1" step="0.05" value="0.85"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Volume / Capacity (V/C) trajectory (1.0 = back to Day-0 jam)</h3><div id="chart-tr"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { solveRefillYears, refillWithoutInduced, trajectory } from './js/model.js';
+renderChrome({ brandMain: 'Flyover Refill Clock', brandSub: 'Induced Demand', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Clock Simulator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/corridors.json')).json();
+const sel = document.getElementById('sel-c'), rc = document.getElementById('r-cap'), rg = document.getElementById('r-g'), re = document.getElementById('r-e');
+data.corridors.forEach((c) => { const o = document.createElement('option'); o.value = c.id; o.textContent = c.name; sel.appendChild(o); });
+sel.addEventListener('change', () => { const c = data.corridors.find((x) => x.id === sel.value); rc.value = Math.round(c.cap_add*100); rg.value = (c.growth*100).toFixed(1); re.value = c.eps; render(); });
+function render() {
+  const capAdd = +rc.value/100, growth = +rg.value/100, eps = +re.value, p = { capAdd, growth, eps, tau: 5 };
+  document.getElementById('l-cap').textContent = `+${rc.value}%`;
+  document.getElementById('l-g').textContent = `${rg.value}%/yr`;
+  document.getElementById('l-e').textContent = eps.toFixed(2);
+  history.replaceState(null, '', `?${new URLSearchParams({ c: sel.value, cap: rc.value, g: rg.value, e: re.value })}`);
+  const tStar = solveRefillYears(p), tNo = refillWithoutInduced(p);
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi bad"><b>${tStar.toFixed(1)} yrs</b><span>Back to Day-0 jam</span></div><div class="kpi"><b>${tNo.toFixed(1)} yrs</b><span>Naive (no induced demand)</span></div><div class="kpi warn"><b>${(tNo - tStar).toFixed(1)} yrs</b><span>Lost to induced traffic</span></div><div class="kpi good"><b>${(1/(1+capAdd)).toFixed(2)}×</b><span>Day-0 V/C relief</span></div>`;
+  const host = clear(document.getElementById('chart-tr'));
+  const tr = trajectory(p, 16), tr0 = trajectory({ ...p, eps: 0 }, 16);
+  const W = 580, H = 220, sx = scale(0, 16, 44, W-16), sy = scale(0.4, Math.max(1.4, tr[tr.length-1].vc), H-30, 16);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 44, x2: W-16, y1: sy(1), y2: sy(1), stroke: COL.slate, 'stroke-dasharray': '4,3' }, s);
+  svg('path', { d: tr0.map((pt, i) => `${i===0?'M':'L'}${sx(pt.t)},${sy(pt.vc)}`).join(' '), fill: 'none', stroke: COL.sage, 'stroke-width': 2, 'stroke-dasharray': '4,3' }, s);
+  svg('path', { d: tr.map((pt, i) => `${i===0?'M':'L'}${sx(pt.t)},${sy(pt.vc)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, s);
+  [0,4,8,12,16].forEach((y) => text(s, sx(y), H-10, `Y${y}`, { 'text-anchor': 'middle', class: 'lbl' }));
+}
+[rc, rg, re].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

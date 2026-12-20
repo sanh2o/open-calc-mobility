@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Double-Parked Delivery Van Tax</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #203 · Kerb Physics · Derivative (US/GB/IN)</div><h1>How much does one double-parked delivery van cost a city street?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Social delay cost vs. dedicated bay rent (12-min drop, USD)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">City comparison</h3><a class="small" href="calculator.html">Slide dwell time &amp; flow →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Double-Park Tax', brandSub: 'Shockwave Delay vs Bay Rent', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { shockwaveCost } from './js/model.js';
+const data = await (await fetch('./data/doublepark.json')).json();
+const rows = data.cities.map((c)=>shockwaveCost(c,data.normal_cap_vph,data.blocked_cap_vph));
+document.getElementById('thesis').innerHTML = `One <strong>12-min double-parked van</strong> imposes <strong>${rows[0].vehHrsDelay.toFixed(1)} vehicle-hrs of delay</strong> — <strong>$${rows[0].delayCostUsd.toFixed(0)}</strong> in Manhattan (<strong>${rows[0].ratio.toFixed(0)}×</strong> the bay’s <strong>$${rows[0].bayCostUsd.toFixed(2)}</strong> rent).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>$${rows[0].delayCostUsd.toFixed(0)}</b><span>Manhattan delay cost</span></div><div class="kpi good"><b>$${rows[0].bayCostUsd.toFixed(2)}</b><span>12-min bay rent</span></div><div class="kpi bad"><b>${rows[0].ratio.toFixed(0)}×</b><span>Delay / rent ratio</span></div><div class="kpi warn"><b>+${rows[0].clearMin.toFixed(1)} m</b><span>Tail clear time</span></div>`;
+const W=680,H=165,sx=scale(0,Math.max(...rows.map(r=>r.delayCostUsd))*1.2,185,W-80),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=18+i*44;text(g,176,y+18,r.name,{'text-anchor':'end','font-size':12});svg('rect',{x:185,y:y+4,width:Math.max(3,sx(r.delayCostUsd)-185),height:22,rx:3,fill:COL.terra},g);text(g,sx(r.delayCostUsd)+6,y+19,`$${r.delayCostUsd.toFixed(0)} (${r.ratio.toFixed(0)}× rent)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>City</th><th class="num">Veh-hrs</th><th class="num">Clear Tail</th><th class="num">Delay $</th><th class="num">Bay $</th><th class="num">Multiple</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.vehHrsDelay.toFixed(1)}</td><td class="num">${r.clearMin.toFixed(1)} m</td><td class="num">$${r.delayCostUsd.toFixed(0)}</td><td class="num">$${r.bayCostUsd.toFixed(2)}</td><td class="num">${r.ratio.toFixed(0)}×</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

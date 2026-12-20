@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flyover Refill Clock</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Clock · #103 · Induced-Demand Physics</div><h1>How many years until a new flyover is jammed again?</h1><p class="thesis">Combine <strong>baseline traffic growth</strong> with <strong>Duranton–Turner induced demand (ε ≈ 0.85)</strong> and a +50% flyover in a fast-growing Indian metro refills right back to pre-flyover congestion in <strong>~2–3 years</strong>.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Refill clock by corridor (with vs. without induced demand)</h3><p class="sub">Terra: with induced demand (real world). Slate: naive organic growth only.</p><div id="chart-refill"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">8 corridor benchmarks</h3><a class="small" href="calculator.html">Open live refill clock simulator →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { solveRefillYears, refillWithoutInduced } from './js/model.js';
+renderChrome({ brandMain: 'Flyover Refill Clock', brandSub: 'Induced Demand', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Clock Simulator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Duranton–Turner (2011) elasticity</span><span>MIT License</span>' });
+const data = await (await fetch('./data/corridors.json')).json();
+const rows = data.corridors.map((c) => { const p = { capAdd: c.cap_add, growth: c.growth, eps: c.eps, tau: c.tau }; return { ...c, refill: solveRefillYears(p), noInd: refillWithoutInduced(p) }; }).sort((a, b) => a.refill - b.refill);
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi bad"><b>${rows[0].refill.toFixed(1)} yrs</b><span>Fastest refill (${rows[0].city})</span></div><div class="kpi warn"><b>${rows[rows.length-1].refill.toFixed(1)} yrs</b><span>Slowest refill (${rows[rows.length-1].city})</span></div><div class="kpi"><b>0.80–1.00</b><span>Induced-demand elasticity ε</span></div><div class="kpi good"><b>${(rows[0].noInd - rows[0].refill).toFixed(1)} yrs</b><span>Time erased by induced demand</span></div>`;
+const W = 680, H = rows.length * 36 + 18, mx = Math.max(...rows.map((r) => r.noInd)) * 1.12;
+const sx = scale(0, mx, 220, W - 48);
+const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-refill'));
+rows.forEach((r, i) => {
+  const y = 10 + i * 36;
+  text(s, 212, y + 19, r.name, { 'text-anchor': 'end', 'font-size': 11.5 });
+  svg('rect', { x: 220, y: y + 4, width: Math.max(3, sx(r.noInd) - 220), height: 11, rx: 2, fill: COL.slate, opacity: 0.5 }, s);
+  const b = svg('rect', { x: 220, y: y + 16, width: Math.max(3, sx(r.refill) - 220), height: 12, rx: 2, fill: COL.terra }, s);
+  text(s, sx(r.refill) + 6, y + 26, `${r.refill.toFixed(1)} yrs`, { class: 'lbl' });
+  hover(b, `<b>${r.name}</b><br>Induced demand: ${r.refill.toFixed(1)} yrs<br>Organic only: ${r.noInd.toFixed(1)} yrs`);
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Corridor</th><th class="num">Cap +</th><th class="num">Growth</th><th class="num">ε</th><th class="num">Refill</th><th class="num">No Induced</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">+${(r.cap_add*100).toFixed(0)}%</td><td class="num">${(r.growth*100).toFixed(1)}%</td><td class="num">${r.eps.toFixed(2)}</td><td class="num"><b>${r.refill.toFixed(1)} yrs</b></td><td class="num">${r.noInd.toFixed(1)} yrs</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

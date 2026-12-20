@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tokyo Yamanote Door-Dwell Limit</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #205 · Rail Capacity · Derivative (JP)</div><h1>How many seconds of door dwell cap Tokyo’s Yamanote Line?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Line capacity (pphpd) as station door dwell lengthens</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Dwell vs. headway table</h3><a class="small" href="calculator.html">Slide station dwell time (20–75 s) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Yamanote Dwell Limit', brandSub: 'Seconds vs Line Capacity', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { lineCapacity } from './js/model.js';
+const data = await (await fetch('./data/yamanote.json')).json();
+const rows = data.dwell_cases.map(s=>lineCapacity(data,s)), r30=lineCapacity(data,30), r55=lineCapacity(data,55);
+document.getElementById('thesis').innerHTML = `At <strong>30 s dwell</strong>, Yamanote moves <strong>${Math.round(r30.pphpd).toLocaleString()} pphpd</strong>. Slipping +25 s to <strong>55 s</strong> erases <strong>${Math.round(r30.pphpd-r55.pphpd).toLocaleString()} riders/hr</strong> (<strong>−${((1-r55.pphpd/r30.pphpd)*100).toFixed(1)}%</strong>).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${r30.trainsPerHr.toFixed(1)} tph</b><span>@ 30 s dwell</span></div><div class="kpi good"><b>${Math.round(r30.pphpd).toLocaleString()}</b><span>Peak pphpd</span></div><div class="kpi bad"><b>−${Math.round(r30.pphpd-r55.pphpd).toLocaleString()}</b><span>Lost pphpd @ 55 s</span></div><div class="kpi"><b>95 s</b><span>Move + block time</span></div>`;
+const W=680,H=200,sx=scale(0,52000,115,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=14+i*36;text(g,107,y+17,`${r.dwellSec} s dwell`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:115,y:y+3,width:Math.max(3,sx(r.pphpd)-115),height:20,rx:3,fill:r.dwellSec<=30?COL.teal:r.dwellSec<=40?COL.ochre:COL.terra},g);text(g,sx(r.pphpd)+6,y+18,`${Math.round(r.pphpd).toLocaleString()} pphpd (${r.trainsPerHr.toFixed(1)} tph)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Dwell</th><th class="num">Headway</th><th class="num">Trains/hr</th><th class="num">pphpd</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.dwellSec} s</td><td class="num">${r.headwaySec} s</td><td class="num">${r.trainsPerHr.toFixed(1)}</td><td class="num">${Math.round(r.pphpd).toLocaleString()}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

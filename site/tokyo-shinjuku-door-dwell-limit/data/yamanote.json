@@ -1,0 +1,1 @@
+{"schema":"yamanote-dwell-v1","sources":{"basis":"Illustrative 11-car Yamanote Line peak headway model (95 s signalling + accel/brake move time, 1,600 crush capacity)"},"move_sec":95,"train_cap":1600,"dwell_cases":[25,30,40,55,70]}

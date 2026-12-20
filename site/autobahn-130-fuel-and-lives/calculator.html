@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Autobahn 130 km/h Trade-Off</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Aerodynamic &amp; Risk Lab</div><h1>Explore cruising speed, drag &amp; Nilsson exponent</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Cruising speed (km/h) <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="110" max="210" step="5" value="180"></div>
+<div class="ctl"><label>Nilsson exponent <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="2.5" max="4.5" step="0.5" value="4.0"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Trade-off bars vs. 130 km/h baseline</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Autobahn 130 Audit', brandSub: 'Time vs Fuel &amp; Lives', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { speedStats } from './js/model.js';
+const data = await (await fetch('./data/autobahn.json')).json();
+const rv=document.getElementById('r-v'),re=document.getElementById('r-e');
+function render(){const v=+rv.value,e=+re.value,r=speedStats(data,v,{exp:e});document.getElementById('l-v').textContent=`${v} km/h`;document.getElementById('l-e').textContent=e.toFixed(1);
+document.getElementById('ck').innerHTML=`<div class="kpi"><b>${r.minSavedVs130>=0?'−':'+'}${Math.abs(r.minSavedVs130).toFixed(1)} m</b><span>Time / 100 km</span></div><div class="kpi warn"><b>${r.fuelL100.toFixed(2)} L</b><span>Fuel / 100 km</span></div><div class="kpi bad"><b>${r.fatalityMult.toFixed(2)}×</b><span>Risk multiplier</span></div><div class="kpi"><b>${r.fuelDeltaPct>=0?'+':''}${r.fuelDeltaPct.toFixed(0)}%</b><span>Fuel vs 130</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,8,150,W-50),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Fatality mult.',Math.min(8,r.fatalityMult),COL.terra],['Fuel mult.',r.fuelL100/data.fuel_at_130_l100,COL.ochre]].forEach(([l,val,c],i)=>{const y=20+i*44;text(g,142,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:150,y:y+4,width:Math.max(3,sx(val)-150),height:22,rx:3,fill:c},g);text(g,sx(val)+6,y+19,`${val.toFixed(2)}×`,{class:'lbl'});});}
+[rv,re].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

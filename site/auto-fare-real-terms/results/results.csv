@@ -1,0 +1,5 @@
+city,base_yr,base_fare,curr_fare,real_fare_chg_pct,cng_chg_pct,fuel_share_pct,real_net_chg_pct
+"Mumbai (MMRTA)",2012,10.00,17.14,-12.1,121.4,25.8,-18.5
+"Delhi (GNCTD)",2013,8.00,11.00,-23.1,81.6,34.1,-31.7
+"Bengaluru (RTA)",2013,13.00,18.00,-22.6,87.0,26.5,-29.2
+"Pune (RTA)",2012,11.00,17.00,-20.7,134.2,29.1,-30.4

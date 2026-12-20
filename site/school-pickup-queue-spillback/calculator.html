@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · School Pickup Queue Spillback</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Spillback Simulator</div><h1>Adjust child load time &amp; kerbside bay count</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Child load time (s) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="25" max="80" step="5" value="45"></div>
+<div class="ctl"><label>Pickup bays <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="3" max="10" step="1" value="5"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Queue vs. driveway storage (m)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'School Pickup Spillback', brandSub: 'Curb Bays &amp; Load Seconds', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { spillback } from './js/model.js';
+const data = await (await fetch('./data/pickup.json')).json();
+const rs=document.getElementById('r-s'),rb=document.getElementById('r-b');
+function render(){const s=+rs.value,b=+rb.value,r=spillback(data,s,{bays:b});document.getElementById('l-s').textContent=`${s} s`;document.getElementById('l-b').textContent=`${b} bays`;
+document.getElementById('ck').innerHTML=`<div class="kpi"><b>${r.serviceRate.toFixed(1)}/m</b><span>Bay service rate</span></div><div class="kpi"><b>${Math.round(r.peakQueueCars)}</b><span>Peak queued cars</span></div><div class="kpi ${r.spills?'bad':'good'}"><b>${Math.round(r.spillM)} m</b><span>Road spillback</span></div><div class="kpi"><b>160 m</b><span>Driveway limit</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,Math.max(250,r.queueM)*1.15,135,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['On-site limit',160,COL.teal],['Peak queue',r.queueM,r.spills?COL.terra:COL.teal]].forEach(([l,v,c],i)=>{const y=20+i*44;text(g,127,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:135,y:y+4,width:Math.max(3,sx(v)-135),height:22,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`${Math.round(v)} m`,{class:'lbl'});});}
+[rs,rb].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CNG Stress Lab · Auto Fare Real Terms</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Margin Calculator</div><h1>Simulate CNG price and empty-return deadhead share</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label for="sel-city">City</label><select id="sel-city"></select></div>
+<div class="ctl"><label>CNG price (₹/kg) <span class="v" id="l-cng"></span></label><input id="r-cng" type="range" min="55" max="125" step="1" value="80"></div>
+<div class="ctl"><label>Empty deadhead share <span class="v" id="l-dh"></span></label><input id="r-dh" type="range" min="0.05" max="0.50" step="0.05" value="0.25"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Fuel share of passenger fare (%) across cities</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { summarizeCities } from './js/model.js';
+renderChrome({ brandMain: 'Auto Fare Real Terms', brandSub: '4 Indian cities · 2012–2025', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','CNG Stress'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM physics</span>' });
+const data = await (await fetch('./data/fares.json')).json();
+const sel = document.getElementById('sel-city'), rc = document.getElementById('r-cng'), rd = document.getElementById('r-dh');
+data.cities.forEach((c) => { const o = document.createElement('option'); o.value = c.id; o.textContent = c.name; sel.appendChild(o); });
+function render() {
+  const cng = +rc.value, dh = +rd.value;
+  document.getElementById('l-cng').textContent = `₹${cng}/kg`; document.getElementById('l-dh').textContent = `${Math.round(dh*100)}%`;
+  history.replaceState(null, '', `?${new URLSearchParams({ city: sel.value, cng: String(cng), dh: String(dh) })}`);
+  const rows = summarizeCities(data.cities, { cngOverride: cng, deadheadOverride: dh });
+  const focus = rows.find((r) => r.id === sel.value) || rows[0];
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi warn"><b>₹${focus.fuelPerRevKmCurr.toFixed(2)}</b><span>Fuel cost / rev-km</span></div><div class="kpi bad"><b>${focus.fuelShareCurrPct.toFixed(1)}%</b><span>Fuel share of fare</span></div><div class="kpi"><b>₹${Math.round(focus.dailyNetCurrRs)}</b><span>Daily net (pre-rent)</span></div><div class="kpi bad"><b>${focus.realNetChangePct.toFixed(1)}%</b><span>Real net margin Δ</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 180, sx = scale(0, 65, 160, W-55);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  rows.forEach((r, i) => { const y = 16 + i*38; text(s, 152, y+18, r.name, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:160,y:y+4,width:Math.max(3,sx(r.fuelShareCurrPct)-160),height:22,rx:3,fill:r.id===sel.value?COL.terra:COL.indigo},s); text(s, sx(r.fuelShareCurrPct)+6, y+19, `${r.fuelShareCurrPct.toFixed(1)}%`, {class:'lbl'}); });
+}
+[sel, rc, rd].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

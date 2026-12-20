@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>São Paulo Helicopter vs. Ring Road</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #204 · Urban Air Mobility · Derivative (BR)</div><h1>When does a São Paulo helicopter actually beat the ring road?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Implied value-of-time threshold ($/hr, 2 passengers)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Scenario breakdown</h3><a class="small" href="calculator.html">Adjust road delay &amp; passengers →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'SP Heli vs Ring Road', brandSub: 'Time Value &amp; CO₂ Multiple', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { heliComparison } from './js/model.js';
+const data = await (await fetch('./data/spheli.json')).json();
+const rows = data.scenarios.map((s)=>({...s,...heliComparison(data,s.road_min,{pax:2})}));
+const rush=rows[1];
+document.getElementById('thesis').innerHTML = `At typical rush hour (<strong>84 → 26 min</strong>, 2 pax), a helicopter breaks even only past <strong>$${Math.round(rush.breakEvenWageUsdHr)}/hr</strong> — at <strong>${rush.co2Mult.toFixed(1)}×</strong> the CO₂ per passenger.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>−${rush.savedMin} min</b><span>Rush-hour time saved</span></div><div class="kpi warn"><b>$${Math.round(rush.breakEvenWageUsdHr)}/hr</b><span>Break-even wage</span></div><div class="kpi bad"><b>${rush.co2Mult.toFixed(1)}×</b><span>CO₂ / pax vs car</span></div><div class="kpi"><b>$${rush.heliUsd.toFixed(0)}</b><span>Cost / pax (2 pax)</span></div>`;
+const W=680,H=165,sx=scale(0,Math.max(...rows.map(r=>r.breakEvenWageUsdHr))*1.15,205,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=18+i*44;text(g,196,y+18,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:205,y:y+4,width:Math.max(3,sx(r.breakEvenWageUsdHr)-205),height:22,rx:3,fill:COL.indigo},g);text(g,sx(r.breakEvenWageUsdHr)+6,y+19,`$${Math.round(r.breakEvenWageUsdHr).toLocaleString()}/hr`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Scenario</th><th class="num">Saved</th><th class="num">Wage cutoff</th><th class="num">CO₂/pax</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.savedMin} min</td><td class="num">$${Math.round(r.breakEvenWageUsdHr).toLocaleString()}/hr</td><td class="num">${r.heliCo2Pax.toFixed(1)} kg</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

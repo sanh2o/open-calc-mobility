@@ -1,0 +1,7 @@
+city,unsafe_hrs_yr,unsafe_pct,peak_commute_unsafe_hrs,morning_unsafe_hrs,safe_commute_pct
+"Chennai",3321,37.9,1253,275,42.8
+"Kolkata",2874,32.8,1100,244,49.8
+"Mumbai",2622,29.9,855,61,61.0
+"Nagpur",2017,23.0,641,30,70.7
+"Delhi",1808,20.6,704,123,67.9
+"Bengaluru",245,2.8,0,0,100.0

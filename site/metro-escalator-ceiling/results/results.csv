@@ -1,0 +1,7 @@
+station,arrival_pph,esc_pph,vert_pph,afc_pph,cap_pph,drain_min,utilization,bottleneck
+"Mumbai Ghatkopar (L1)",16286,8160,12960,21600,12960,4.40,1.26,"Vertical (esc + stairs)"
+"Delhi Rajiv Chowk",43200,16320,28320,46800,28320,3.81,1.53,"Vertical (esc + stairs)"
+"Bengaluru Majestic",18000,12240,19440,28800,19440,3.70,0.93,"Vertical (esc + stairs)"
+"Toronto Bloor-Yonge",32400,12240,21840,32400,21840,3.71,1.48,"Vertical (esc + stairs)"
+"London Bank",30000,12240,17640,36000,17640,3.74,1.70,"Vertical (esc + stairs)"
+"Tokyo Shinjuku (Platform)",57273,16320,34320,61200,34320,3.67,1.67,"Vertical (esc + stairs)"

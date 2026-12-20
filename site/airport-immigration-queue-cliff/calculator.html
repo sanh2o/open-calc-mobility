@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Airport Immigration Queue Cliff</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Erlang-C Hall Lab</div><h1>Adjust desk count &amp; e-gate share</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Desks / lanes <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="16" max="36" step="1" value="25"></div>
+<div class="ctl"><label>E-gate share (%) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="0" max="60" step="5" value="0"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Utilization vs. danger zone (ρ = 85%)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Immigration Queue Cliff', brandSub: 'Erlang-C &amp; E-Gates', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { hallMetrics } from './js/model.js';
+const data = await (await fetch('./data/immigration.json')).json();
+const rc=document.getElementById('r-c'),re=document.getElementById('r-e');
+function render(){const c=+rc.value,e=+re.value/100,r=hallMetrics(data,c,e);document.getElementById('l-c').textContent=`${c} lanes`;document.getElementById('l-e').textContent=`${Math.round(e*100)}%`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.rho>0.9?'bad':r.rho>0.8?'warn':'good'}"><b>${(Math.min(1,r.rho)*100).toFixed(1)}%</b><span>Utilization ρ</span></div><div class="kpi"><b>${r.avgSec.toFixed(0)} s</b><span>Avg service</span></div><div class="kpi"><b>${(r.probWait*100).toFixed(0)}%</b><span>Prob. wait</span></div><div class="kpi ${r.waitMin>2?'bad':'good'}"><b>${r.waitMin>=999?'∞':r.waitMin.toFixed(2)+' m'}</b><span>Avg wait</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(0,1,130,W-50),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+svg('line',{x1:sx(0.85),x2:sx(0.85),y1:10,y2:75,stroke:COL.terra,'stroke-dasharray':'4,3','stroke-width':2},g);
+text(g,122,48,'Hall util. ρ',{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:32,width:Math.max(3,sx(Math.min(1,r.rho))-130),height:24,rx:3,fill:r.rho>0.85?COL.terra:COL.teal},g);text(g,sx(Math.min(1,r.rho))+6,49,`${(r.rho*100).toFixed(1)}%`,{class:'lbl'});}
+[rc,re].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

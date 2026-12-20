@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Airport Curb Dwell Cliff</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #108 · Terminal Curb Physics</div><h1>Why does airport drop-off jam at two minutes a car?</h1><p class="thesis">Curb throughput follows <code>1 / dwell_time</code>. Letting average drop-off creep from <strong>2 minutes to 4 minutes</strong> cuts capacity in half and flips major hubs like <strong>BOM T2, DEL T3, and LAX</strong> past gridlock.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Maximum safe dwell time (minutes per car before V/C = 1.0)</h3><div id="chart-ap"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">8 airport curbs</h3><a class="small" href="calculator.html">Open dwell-cliff simulator →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, fmt, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { curbMetrics } from './js/model.js';
+renderChrome({ brandMain: 'Airport Curb Dwell', brandSub: '1/t Cliff', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Dwell Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Terminal bay geometry &amp; mode-share model</span><span>MIT License</span>' });
+const data = await (await fetch('./data/airports.json')).json();
+const rows = data.airports.map((a) => ({ a, m2: curbMetrics(a, { dwellMin: 2 }), m4: curbMetrics(a, { dwellMin: 4 }) })).sort((x, y) => x.m2.maxSafeDwellMin - y.m2.maxSafeDwellMin);
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi bad"><b>${rows[0].m2.maxSafeDwellMin.toFixed(1)} min</b><span>Tightest curb (${rows[0].a.name})</span></div><div class="kpi good"><b>${rows[rows.length-1].m2.maxSafeDwellMin.toFixed(1)} min</b><span>Most headroom (${rows[rows.length-1].a.name})</span></div><div class="kpi warn"><b>−50%</b><span>Capacity drop: 2 → 4 min dwell</span></div><div class="kpi"><b>7.5 m</b><span>Effective curb bay length</span></div>`;
+const W = 680, H = rows.length * 32 + 16, sx = scale(0, Math.max(...rows.map((r) => r.m2.maxSafeDwellMin)) * 1.15, 165, W - 54);
+const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-ap'));
+svg('line', { x1: sx(2), x2: sx(2), y1: 6, y2: H-10, stroke: COL.terra, 'stroke-dasharray': '4,3' }, s);
+rows.forEach(({ a, m2 }, i) => {
+  const y = 8 + i * 32;
+  text(s, 157, y+17, a.name, {'text-anchor':'end','font-size':11.5});
+  const b = svg('rect', { x: 165, y: y+4, width: Math.max(3, sx(m2.maxSafeDwellMin)-165), height: 19, rx: 3, fill: m2.maxSafeDwellMin < 2.2 ? COL.terra : COL.teal }, s);
+  text(s, sx(m2.maxSafeDwellMin)+6, y+18, `${m2.maxSafeDwellMin.toFixed(1)} min`, {class:'lbl'});
+  hover(b, `<b>${a.name}</b><br>${m2.bays} bays · ${fmt.n(m2.vehDemandPerHr)} vph demand`);
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Airport</th><th class="num">Bays</th><th class="num">Demand vph</th><th class="num">V/C @ 2m</th><th class="num">V/C @ 4m</th><th class="num">Max Dwell</th></tr></thead><tbody>` + rows.map(({a, m2, m4}) => `<tr><td>${a.name}</td><td class="num">${m2.bays}</td><td class="num">${fmt.n(m2.vehDemandPerHr)}</td><td class="num">${m2.vc.toFixed(2)}</td><td class="num">${m4.vc.toFixed(2)}</td><td class="num"><b>${m2.maxSafeDwellMin.toFixed(1)} min</b></td></tr>`).join('') + `</tbody>`;
+</script></body></html>

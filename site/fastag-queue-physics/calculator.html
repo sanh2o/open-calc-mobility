@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Queue Lab · FASTag Queue Physics</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Erlang-C Simulator</div><h1>Dial traffic flow, lanes, and blacklisted-tag fault rate</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>FASTag lanes <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="3" max="12" step="1" value="6"></div>
+<div class="ctl"><label>Arrival rate (vph) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="600" max="4200" step="100" value="2200"></div>
+<div class="ctl"><label>Fault / blacklist rate <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="0" max="0.20" step="0.01" value="0.06"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Wait time sensitivity vs. fault rate (seconds)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { mixedPlazaQueue } from './js/model.js';
+renderChrome({ brandMain: 'FASTag Queue Physics', brandSub: 'Erlang-C M/M/c', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Queue Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM physics</span>' });
+const rc = document.getElementById('r-c'), ra = document.getElementById('r-a'), rf = document.getElementById('r-f');
+function render() {
+  const lanes = +rc.value, arr = +ra.value, fault = +rf.value;
+  document.getElementById('l-c').textContent = String(lanes); document.getElementById('l-a').textContent = `${arr} vph`; document.getElementById('l-f').textContent = `${Math.round(fault*100)}%`;
+  history.replaceState(null, '', `?${new URLSearchParams({ lanes: String(lanes), arr: String(arr), fault: String(fault) })}`);
+  const r = mixedPlazaQueue({ lanes, arrVph: arr, faultPct: fault });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi ${r.main.stable?'good':'bad'}"><b>${r.main.stable ? r.main.waitS.toFixed(1)+' s' : '∞'}</b><span>Mean queue wait</span></div><div class="kpi warn"><b>${r.effServiceS.toFixed(2)} s</b><span>Effective service time</span></div><div class="kpi"><b>${Math.round(r.main.capacityVph)} vph</b><span>Plaza capacity</span></div><div class="kpi ${r.main.rho>0.85?'bad':'good'}"><b>${(r.main.rho*100).toFixed(1)}%</b><span>Utilization ρ</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 175, pts = [0,0.02,0.04,0.06,0.08,0.10,0.12].map((fp) => ({ fp, q: mixedPlazaQueue({ lanes, arrVph: arr, faultPct: fp }).main }));
+  const maxW = Math.min(300, Math.max(10, ...pts.map((p) => p.q.stable ? p.q.waitS : 120)));
+  const sx = scale(0, 0.12, 48, W-28), sy = scale(0, maxW, H-28, 16);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  pts.forEach((p) => { const w = Math.min(maxW, p.q.stable ? p.q.waitS : maxW); svg('rect',{x:sx(p.fp)-14,y:sy(w),width:28,height:H-28-sy(w),rx:2,fill:p.q.stable?COL.indigo:COL.terra},s); text(s, sx(p.fp), H-10, `${Math.round(p.fp*100)}%`, {'text-anchor':'middle','font-size':10}); });
+}
+[rc, ra, rf].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

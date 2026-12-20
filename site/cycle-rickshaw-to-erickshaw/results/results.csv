@@ -1,0 +1,5 @@
+mode,g_co2_km,km_day,daily_gross_rs,fleet_mt_co2_yr
+"Cycle Rickshaw (Human)",0.0,32,380,0.00
+"E-Rickshaw (Grid-charged)",30.5,75,750,1.03
+"CNG Auto-Rickshaw",78.0,95,950,4.45
+"Petrol Auto (Benchmark)",110.0,95,950,1.57

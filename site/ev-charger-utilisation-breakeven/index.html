@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EV Charger Utilization Break-Even</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #109 · Grid &amp; Charging Economics</div><h1>How busy must a public EV fast charger be to pay off?</h1><p class="thesis" id="thesis-ev">Loading break-even full-power hours across India and Canada...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Break-even full-power utilization (hours/day out of 24 h)</h3><div id="chart-ev"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">India vs. Canada 60 kW DC charger economics</h3><a class="small" href="calculator.html">Simulate WACC &amp; retail markup →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { summarizeMarkets } from './js/model.js';
+renderChrome({ brandMain: 'EV Charger Break-Even', brandSub: 'India & Canada · 60 kW DC', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Break-Even Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative tariff &amp; capex model</span><span>MIT License</span>' });
+const data = await (await fetch('./data/chargers.json')).json();
+const rows = summarizeMarkets(data.markets);
+const minR = rows.reduce((a, b) => a.breakevenHrsDay < b.breakevenHrsDay ? a : b);
+const maxR = rows.reduce((a, b) => a.breakevenHrsDay > b.breakevenHrsDay ? a : b);
+document.getElementById('thesis-ev').innerHTML = `Comparing 60 kW DC fast chargers across India and Canada (7-yr life, 10% WACC): <strong>fixed demand charges + capex</strong> set a floor of <strong>${minR.breakevenHrsDay.toFixed(2)}–${maxR.breakevenHrsDay.toFixed(2)} full-power hrs/day (${minR.breakevenUtilPct.toFixed(1)}%–${maxR.breakevenUtilPct.toFixed(1)}% utilization)</strong>.`;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi good"><b>${minR.breakevenHrsDay.toFixed(1)} hrs/d</b><span>Lowest (${minR.name})</span></div><div class="kpi bad"><b>${maxR.breakevenHrsDay.toFixed(1)} hrs/d</b><span>Highest (${maxR.name})</span></div><div class="kpi warn"><b>${minR.breakevenUtilPct.toFixed(1)}–${maxR.breakevenUtilPct.toFixed(1)}%</b><span>Utilization band</span></div><div class="kpi"><b>60 kW</b><span>DC fast-charger class</span></div>`;
+const W = 680, H = 195, sx = scale(0, 8, 165, W-60), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-ev'));
+rows.forEach((r, i) => { const y = 20 + i*40; text(s, 155, y+18, r.name, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:165,y:y+4,width:sx(r.breakevenHrsDay)-165,height:22,rx:3,fill:r.id.startsWith('india')?COL.terra:COL.indigo},s); text(s, sx(r.breakevenHrsDay)+6, y+19, `${r.breakevenHrsDay.toFixed(2)} hrs/d (${r.breakevenUtilPct.toFixed(1)}%)`, {class:'lbl'}); hover(b, `<b>${r.name}</b><br>Margin: ${r.currency}${r.grossMarginKwh.toFixed(2)}/kWh`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Market</th><th class="num">Gross Margin</th><th class="num">Ann. Fixed</th><th class="num">Break-even hrs/d</th><th class="num">Util. %</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">${r.currency}${r.grossMarginKwh.toFixed(2)}/kWh</td><td class="num">${r.currency}${Math.round(r.totalAnnFixed).toLocaleString()}</td><td class="num">${r.breakevenHrsDay.toFixed(2)}</td><td class="num">${r.breakevenUtilPct.toFixed(1)}%</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

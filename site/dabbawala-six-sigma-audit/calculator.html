@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Audit Lab · Dabbawala Six Sigma</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Rule-of-Three Calculator</div><h1>How many clean deliveries verify an error claim?</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Claimed “1 in N million” <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="1" max="20" step="1" value="16"></div>
+<div class="ctl"><label>Observed errors (k) <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="0" max="5" step="1" value="0"></div>
+<div class="ctl"><label>Audited sample (millions) <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="0.1" max="10" step="0.1" value="1.0"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Upper 95% confidence bound on error rate (DPMO)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { sampleSizeForClaim, upperBound95 } from './js/model.js';
+renderChrome({ brandMain: 'Dabbawala Six Sigma Audit', brandSub: 'Statistical proof threshold', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Audit Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM stats</span>' });
+const rm = document.getElementById('r-m'), rk = document.getElementById('r-k'), rn = document.getElementById('r-n');
+function render() {
+  const m = +rm.value, k = +rk.value, nM = +rn.value;
+  document.getElementById('l-m').textContent = `1 in ${m}M`; document.getElementById('l-k').textContent = String(k); document.getElementById('l-n').textContent = `${nM.toFixed(1)}M`;
+  history.replaceState(null, '', `?${new URLSearchParams({ m: String(m), k: String(k), nM: String(nM) })}`);
+  const claimDpmo = 1 / m;
+  const need = sampleSizeForClaim(1 / (m * 1e6), 0.95);
+  const ubDpmo = upperBound95(nM * 1e6, k) * 1e6;
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi bad"><b>${(need/1e6).toFixed(1)}M</b><span>Clean tiffins to prove 1:${m}M</span></div><div class="kpi warn"><b>${ubDpmo.toFixed(2)}</b><span>Upper 95% DPMO proven</span></div><div class="kpi"><b>${claimDpmo.toFixed(3)}</b><span>Claimed DPMO</span></div><div class="kpi ${ubDpmo<=claimDpmo?'good':'bad'}"><b>${ubDpmo<=claimDpmo?'PROVEN':'UNPROVEN'}</b><span>Statistical status</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 135, sx = scale(0, Math.max(claimDpmo, ubDpmo, 3.4)*1.2, 145, W-55);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Claimed', claimDpmo, COL.sage], ['Six Sigma (3.4)', 3.4, COL.indigo], ['Proven 95% UB', ubDpmo, COL.terra]].forEach(([lbl, val, col], i) => { const y = 14 + i*38; text(s, 138, y+18, lbl, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:145,y:y+4,width:Math.max(3,sx(val)-145),height:22,rx:3,fill:col},s); text(s, sx(val)+6, y+19, `${val.toFixed(2)} DPMO`, {class:'lbl'}); });
+}
+[rm, rk, rn].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

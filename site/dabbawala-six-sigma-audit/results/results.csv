@@ -1,0 +1,5 @@
+benchmark,dpmo,min_zero_error_sample,yrs_100pct_audit,expected_errors_yr
+"Popular press (1 in 16M)",0.063,47931715,0.799,3.8
+"True Six Sigma (3.4 DPMO)",3.400,881097,0.015,204.0
+"Five Sigma (233 DPMO)",233.000,12856,0.000,13980.0
+"Four Sigma (6,210 DPMO)",6210.000,481,0.000,372600.0

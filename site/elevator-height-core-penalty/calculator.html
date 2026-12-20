@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Skyscraper Elevator Core Penalty</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Core Efficiency Lab</div><h1>Adjust floorplate size &amp; express sky-lobbies</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Tower floors <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="15" max="110" step="5" value="80"></div>
+<div class="ctl"><label>Sky-lobby speedup <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="1.0" max="2.0" step="0.2" value="1.0"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Elevator core share vs. net usable floor</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Elevator Core Penalty', brandSub: 'Height vs Floorplate Share', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { corePenalty } from './js/model.js';
+const data = await (await fetch('./data/elevator.json')).json();
+const rf=document.getElementById('r-f'),rs=document.getElementById('r-s');
+function render(){const f=+rf.value,s=+rs.value,r=corePenalty(data,f,{skyLobbyDiv:s});document.getElementById('l-f').textContent=`${f} floors`;document.getElementById('l-s').textContent=`${s.toFixed(1)}×`;
+document.getElementById('ck').innerHTML=`<div class="kpi"><b>${r.shaftsNeeded}</b><span>Shafts needed</span></div><div class="kpi ${r.corePct>30?'bad':r.corePct>18?'warn':'good'}"><b>${r.corePct.toFixed(1)}%</b><span>Floorplate eaten</span></div><div class="kpi"><b>${Math.max(0,100-r.corePct).toFixed(1)}%</b><span>Remaining plate</span></div><div class="kpi"><b>${r.rttSec.toFixed(0)} s</b><span>Round-trip time</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=100,sx=scale(0,100,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+text(g,122,52,'Plate split',{'text-anchor':'end','font-size':12});const cw=Math.min(100,r.corePct);svg('rect',{x:130,y:34,width:sx(cw)-130,height:26,rx:3,fill:COL.terra},g);svg('rect',{x:sx(cw),y:34,width:Math.max(0,sx(100)-sx(cw)),height:26,rx:3,fill:COL.teal},g);text(g,sx(50),78,`Shafts ${cw.toFixed(1)}% · Usable ${(100-cw).toFixed(1)}%`,{'text-anchor':'middle','font-size':11.5});}
+[rf,rs].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

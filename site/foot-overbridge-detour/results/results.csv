@@ -1,0 +1,9 @@
+profile,archetype,steps,flat_equiv_m,energy_ratio,fob_time_s,time_delta_s
+"Healthy adult","Standard 6 m Urban FOB",40,69.7,3.87,67.4,13.5
+"Healthy adult","6.5 m Highway FOB",43,85.0,3.03,80.3,-11.2
+"Senior / knee pain","Standard 6 m Urban FOB",40,82.8,4.60,118.2,58.2
+"Senior / knee pain","6.5 m Highway FOB",43,99.2,3.54,138.6,37.5
+"Adult w/ 15 kg luggage","Standard 6 m Urban FOB",40,78.4,4.36,95.6,38.5
+"Adult w/ 15 kg luggage","6.5 m Highway FOB",43,94.4,3.37,112.6,16.0
+"Parent w/ stroller (ramp)","Standard 6 m Urban FOB",40,74.1,4.12,67.9,9.9
+"Parent w/ stroller (ramp)","6.5 m Highway FOB",43,89.7,3.20,83.1,-14.9

@@ -1,0 +1,1 @@
+{"schema":"panama-drought-v1","sources":{"basis":"Illustrative El Nino Gatun Lake transit restriction (normal 36/d vs drought 24/d, +4,000 nm detour at 16 kt, 55 t/d bunker fuel)"},"normal_transits_day":36,"drought_transits_day":24,"detour_nm":4000,"speed_kt":16,"fuel_t_day":55,"fuel_usd_t":650,"charter_usd_day":28000,"co2_per_t_fuel":3.15}

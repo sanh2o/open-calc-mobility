@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · São Paulo Helicopter vs. Ring Road</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Wage-Threshold Lab</div><h1>Adjust traffic speed &amp; helicopter occupancy</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Road time (min) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="35" max="160" step="5" value="85"></div>
+<div class="ctl"><label>Passengers sharing <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="1" max="4" step="1" value="2"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Door-to-door time (min)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'SP Heli vs Ring Road', brandSub: 'Time Value &amp; CO₂ Multiple', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { heliComparison } from './js/model.js';
+const data = await (await fetch('./data/spheli.json')).json();
+const rr=document.getElementById('r-r'),rp=document.getElementById('r-p');
+function render(){const rm=+rr.value,p=+rp.value,r=heliComparison(data,rm,{pax:p});document.getElementById('l-r').textContent=`${rm} min`;document.getElementById('l-p').textContent=`${p} pax`;
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>${r.savedMin} min</b><span>Time saved</span></div><div class="kpi"><b>$${r.heliUsd.toFixed(0)}</b><span>Heli $ / pax</span></div><div class="kpi warn"><b>$${Math.round(r.breakEvenWageUsdHr)}/hr</b><span>Wage cutoff</span></div><div class="kpi bad"><b>${r.co2Mult.toFixed(1)}×</b><span>CO₂ multiple</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,170,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Ring road',r.roadMin,COL.terra],['Helicopter',r.heliMin,COL.teal]].forEach(([l,v,c],i)=>{const y=20+i*44;text(g,122,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:y+4,width:Math.max(3,sx(v)-130),height:22,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`${v} min`,{class:'lbl'});});}
+[rr,rp].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

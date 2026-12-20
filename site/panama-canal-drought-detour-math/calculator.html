@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Panama Canal Drought Detour Math</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Detour Cost Lab</div><h1>Adjust transit cap &amp; bunker fuel price</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Daily transit cap <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="18" max="36" step="2" value="24"></div>
+<div class="ctl"><label>Bunker fuel ($/t) <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="450" max="1050" step="50" value="650"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Fuel vs. charter cost split ($M/mo)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Panama Drought Math', brandSub: 'Gatun Lake Detour Cost', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { monthlyDetour } from './js/model.js';
+const data = await (await fetch('./data/panama.json')).json();
+const rc=document.getElementById('r-c'),rf=document.getElementById('r-f');
+function render(){const c=+rc.value,f=+rf.value,r=monthlyDetour(data,{transitsDay:c,fuelUsdT:f});document.getElementById('l-c').textContent=`${c}/day`;document.getElementById('l-f').textContent=`$${f}/t`;
+document.getElementById('ck').innerHTML=`<div class="kpi warn"><b>${r.vesselsMo}</b><span>Rerouted / mo</span></div><div class="kpi bad"><b>$${r.totalUsdM.toFixed(0)}M</b><span>Total / mo</span></div><div class="kpi"><b>$${r.costFuelM.toFixed(0)}M</b><span>Fuel bill</span></div><div class="kpi"><b>$${r.costCharterM.toFixed(0)}M</b><span>Charter bill</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,Math.max(10,r.totalUsdM)*1.1,130,W-60),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Fuel cost',r.costFuelM,COL.ochre],['Charter cost',r.costCharterM,COL.indigo]].forEach(([l,v,col],i)=>{const y=20+i*44;text(g,122,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:y+4,width:Math.max(3,sx(v)-130),height:22,rx:3,fill:col},g);text(g,sx(v)+6,y+19,`$${v.toFixed(1)}M`,{class:'lbl'});});}
+[rc,rf].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

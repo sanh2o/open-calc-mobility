@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>School Pickup Queue Spillback</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #208 · Urban Queueing · Original (US/CA/IN/AU)</div><h1>Why does a 3 PM school pickup line spill onto the main road?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Peak queue length (m) vs. 160 m on-site driveway</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Loading-time cliff</h3><a class="small" href="calculator.html">Slide load seconds (25–80 s) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'School Pickup Spillback', brandSub: 'Curb Bays &amp; Load Seconds', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { spillback } from './js/model.js';
+const data = await (await fetch('./data/pickup.json')).json();
+const rows=data.load_sec_cases.map(s=>spillback(data,s));
+document.getElementById('thesis').innerHTML = `At <strong>30 s/car</strong> (5 bays), the line clears inside campus. Slowing just <strong>+15 s to 45 s/car</strong> overflows the <strong>160 m driveway</strong> by <strong>${Math.round(rows[1].spillM)} m</strong>; at 60 s it spills <strong>${Math.round(rows[2].spillM)} m</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>0 m</b><span>Spill @ 30 s/car</span></div><div class="kpi warn"><b>+${Math.round(rows[1].spillM)} m</b><span>Spill @ 45 s/car</span></div><div class="kpi bad"><b>+${Math.round(rows[2].spillM)} m</b><span>Spill @ 60 s/car</span></div><div class="kpi"><b>160 m</b><span>On-site driveway</span></div>`;
+const W=680,H=190,sx=scale(0,Math.max(...rows.map(r=>r.queueM))*1.15,115,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(160),x2:sx(160),y1:10,y2:H-18,stroke:COL.terra,'stroke-dasharray':'4,3','stroke-width':2},g);
+text(g,sx(160)+4,18,'160 m driveway',{'font-size':10,fill:COL.terra});
+rows.forEach((r,i)=>{const y=22+i*38;text(g,107,y+17,`${r.loadSec} s/car`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:115,y:y+3,width:Math.max(3,sx(r.queueM)-115),height:20,rx:3,fill:r.spills?COL.terra:COL.teal},g);text(g,sx(r.queueM)+6,y+18,`${Math.round(r.queueM)} m (${Math.round(r.peakQueueCars)} cars)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Load/car</th><th class="num">Cars/min cap</th><th class="num">Peak cars</th><th class="num">Queue (m)</th><th class="num">Spill (m)</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.loadSec} s</td><td class="num">${r.serviceRate.toFixed(1)}</td><td class="num">${Math.round(r.peakQueueCars)}</td><td class="num">${Math.round(r.queueM)}</td><td class="num">${Math.round(r.spillM)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

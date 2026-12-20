@@ -1,0 +1,1 @@
+{"schema":"autobahn-130-v1","sources":{"basis":"Aerodynamic rolling+drag fuel model (C_r=0.011, 0.5*rho*CdA/m scaled to L/100km) + Nilsson power model fatality exponent 4.0"},"base_kmh":130,"fuel_at_130_l100":6.8,"aero_share_at_130":0.62,"nilsson_exp":4.0,"speeds":[110,130,150,170,190,210]}

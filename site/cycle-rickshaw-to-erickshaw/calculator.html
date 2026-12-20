@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grid Lab · E-Rickshaw Transition</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Grid Simulator</div><h1>Test grid decarbonization and e-rickshaw fleet size</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Grid factor (kg CO₂/kWh) <span class="v" id="l-g"></span></label><input id="r-g" type="range" min="0.05" max="0.95" step="0.05" value="0.75"></div>
+<div class="ctl"><label>E-rickshaw fleet (millions) <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="0.5" max="5.0" step="0.5" value="1.5"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>g CO₂/km vs. CNG &amp; petrol autos</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { modeSummary } from './js/model.js';
+renderChrome({ brandMain: 'E-Rickshaw Transition', brandSub: 'Emissions vs. Livelihoods', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Grid Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM physics</span>' });
+const data = await (await fetch('./data/rickshaw.json')).json();
+const rg = document.getElementById('r-g'), rf = document.getElementById('r-f');
+function render() {
+  const g = +rg.value, fl = +rf.value;
+  document.getElementById('l-g').textContent = `${g.toFixed(2)} kg`; document.getElementById('l-f').textContent = `${fl.toFixed(1)}M`;
+  history.replaceState(null, '', `?${new URLSearchParams({ grid: String(g), fleet: String(fl) })}`);
+  const rows = modeSummary(data.modes, { gridKgKwh: g, fleetM: fl });
+  const e = rows[1], cng = rows[2];
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi warn"><b>${e.gCo2Km.toFixed(1)} g/km</b><span>E-rickshaw intensity</span></div><div class="kpi bad"><b>${e.annualFleetMt.toFixed(2)} Mt</b><span>Annual fleet CO₂</span></div><div class="kpi good"><b>${Math.round((1-e.gCo2Km/cng.gCo2Km)*100)}%</b><span>Cleaner than CNG</span></div><div class="kpi"><b>${fl.toFixed(1)}M</b><span>Active e-rickshaws</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 175, sx = scale(0, 130, 175, W-55);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  rows.forEach((r, i) => { const y = 16 + i*38; text(s, 168, y+18, r.name, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:175,y:y+4,width:Math.max(2,sx(r.gCo2Km)-175),height:22,rx:3,fill:i===0?COL.sage:(i===1?COL.indigo:COL.terra)},s); text(s, sx(r.gCo2Km)+6, y+19, `${r.gCo2Km.toFixed(1)} g`, {class:'lbl'}); });
+}
+[rg, rf].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

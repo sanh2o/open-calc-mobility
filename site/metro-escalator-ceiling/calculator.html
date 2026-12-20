@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulator · Metro Escalator Ceiling</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Station-Drain Simulator</div><h1>Add escalators, toggle double-standing, or change headway</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label for="sel-st">Station</label><select id="sel-st"></select></div>
+<div class="ctl"><label>Peak headway <span class="v" id="l-hw"></span></label><input id="r-hw" type="range" min="1.5" max="6" step="0.5" value="2.5"></div>
+<div class="ctl"><label>Extra escalators <span class="v" id="l-ex"></span></label><input id="r-ex" type="range" min="0" max="6" step="1" value="0"></div>
+<div class="ctl"><label for="sel-sw">Escalator policy</label><select id="sel-sw"><option value="1">Stand right / walk left (68%)</option><option value="0">Both lanes standing (92%)</option></select></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Arrival vs. exit capacities (pph)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, fmt, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { stationFlow } from './js/model.js';
+renderChrome({ brandMain: 'Metro Escalator Ceiling', brandSub: 'Station Flow', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Simulator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM queue model</span>' });
+const data = await (await fetch('./data/stations.json')).json();
+const sel = document.getElementById('sel-st'), rhw = document.getElementById('r-hw'), rex = document.getElementById('r-ex'), ssw = document.getElementById('sel-sw');
+data.stations.forEach((s) => { const o = document.createElement('option'); o.value = s.id; o.textContent = s.name; sel.appendChild(o); });
+sel.value = 'rajiv_chowk';
+function render() {
+  const st = data.stations.find((x) => x.id === sel.value) || data.stations[0];
+  const hw = +rhw.value, ex = +rex.value, sw = ssw.value === '1';
+  document.getElementById('l-hw').textContent = `${hw.toFixed(1)} min`;
+  document.getElementById('l-ex').textContent = `+${ex}`;
+  history.replaceState(null, '', `?${new URLSearchParams({ st: st.id, hw: String(hw), ex: String(ex), sw: ssw.value })}`);
+  const f = stationFlow(st, { headwayOverride: hw, extraEsc: ex, standWalk: sw });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi ${f.clearsPerTrain?'good':'bad'}"><b>${fmt.n(f.arrivalPph)}</b><span>Train arrival (pph)</span></div><div class="kpi"><b>${fmt.n(f.capPph)}</b><span>Station ceiling (pph)</span></div><div class="kpi warn"><b>${f.drainMin.toFixed(1)} min</b><span>Drain time per train</span></div><div class="kpi"><b>${Math.round(f.queuePerCycle)} pax</b><span>Left on platform / cycle</span></div>`;
+  const host = clear(document.getElementById('chart-c'));
+  const W = 560, H = 175, bars = [['Train arrival', f.arrivalPph, f.clearsPerTrain?COL.sage:COL.terra], ['Escalators', f.escPph, COL.ochre], ['Vert. total (esc+stairs)', f.vertPph, COL.teal], ['AFC faregates', f.afcPph, COL.indigo]];
+  const sx = scale(0, Math.max(...bars.map((b) => b[1])) * 1.15, 165, W - 56);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  bars.forEach(([l, v, c], i) => { const y = 14 + i*38; text(s, 157, y+18, l, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:165,y:y+4,width:Math.max(3,sx(v)-165),height:22,rx:3,fill:c},s); text(s, sx(v)+6, y+19, fmt.n(v), {class:'lbl'}); });
+}
+[sel, rhw, rex, ssw].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

@@ -1,0 +1,1 @@
+{"schema":"slow-steaming-v1","sources":{"basis":"Admiralty propeller cube law (P proportional to v^3; trip energy proportional to v^2) on 10,000 nm Asia-Europe voyage"},"dist_nm":10000,"ref_kt":24,"ref_fuel_t_day":180,"fuel_usd_t":650,"cargo_val_usd_m":250,"wacc_pct":6.0,"speeds_kt":[12,14,16,18,20,22,24]}

@@ -1,0 +1,5 @@
+scenario,aadt,v1_kmh,v0_kmh,bumps,avg_rs_per_pass,annual_rs_lakhs,annual_co2_t,fatality_risk_mult
+"Urban Arterial (20k veh/day)",20000,50,15,1,0.8630,63.00,163.0,20.58
+"School Zone (6k veh/day)",6000,40,12,2,0.5523,24.19,62.6,7.49
+"Highway Unmarked (35k veh/day)",35000,70,15,1,1.7735,226.56,586.1,41.73
+"10 km City Corridor (8 bumps)",25000,45,15,8,0.6828,498.48,1289.4,13.10

@@ -1,0 +1,5 @@
+case,desks,egate_share,rho,prob_wait,wait_min
+manual_24,24,0,0.938,0.675,0.675
+manual_26,26,0,0.865,0.376,0.161
+manual_30,30,0,0.750,0.092,0.018
+hybrid_18,18,0.4,0.850,0.408,0.154

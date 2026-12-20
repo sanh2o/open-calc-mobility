@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Container Ship Slow-Steaming Cube Law</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #207 · Maritime Physics · Original (GLOBAL)</div><h1>How much fuel disappears when a cargo ship slows from 24 to 18 knots?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Total voyage fuel (tonnes) follows v² across 12–24 knots</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Speed curve table</h3><a class="small" href="calculator.html">Slide cruising speed (12–24 kt) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Slow-Steaming Cube Law', brandSub: 'v³ Power &amp; v² Trip Fuel', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { voyageStats } from './js/model.js';
+const data = await (await fetch('./data/ship.json')).json();
+const rows=data.speeds_kt.map(v=>voyageStats(data,v)), r18=voyageStats(data,18);
+document.getElementById('thesis').innerHTML = `Slowing <strong>24 → 18 knots (−25%)</strong> cuts voyage fuel <strong>${r18.fuelSavedPct.toFixed(2)}%</strong> — saving <strong>$${(r18.fuelSavedUsd/1e3).toFixed(0)}k</strong> in bunker fuel vs <strong>$${(r18.invCostUsd/1e3).toFixed(0)}k</strong> in extra inventory cost.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>−${r18.fuelSavedPct.toFixed(1)}%</b><span>Trip fuel @ 18 kt</span></div><div class="kpi warn"><b>+${r18.extraDays.toFixed(1)} d</b><span>Voyage time added</span></div><div class="kpi good"><b>$${(r18.fuelSavedUsd/1e3).toFixed(0)}k</b><span>Fuel saved</span></div><div class="kpi"><b>$${(r18.invCostUsd/1e3).toFixed(0)}k</b><span>Inventory cost</span></div>`;
+const W=680,H=200,sx=scale(11,25,60,W-35),sy=scale(0,3400,H-32,16),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('path',{d:rows.map((r,i)=>`${i===0?'M':'L'}${sx(r.vKt).toFixed(1)},${sy(r.tripFuelT).toFixed(1)}`).join(' '),fill:'none',stroke:COL.indigo,'stroke-width':2.5},g);
+rows.forEach(r=>{const pt=svg('circle',{cx:sx(r.vKt),cy:sy(r.tripFuelT),r:4.5,fill:r.vKt<=18?COL.teal:COL.terra},g);text(g,sx(r.vKt),H-12,`${r.vKt} kt`,{'text-anchor':'middle','font-size':10});text(g,sx(r.vKt),sy(r.tripFuelT)-8,`${Math.round(r.tripFuelT)}t`,{'text-anchor':'middle','font-size':10});hover(pt,`<b>${r.vKt} kt</b><br>${r.days.toFixed(1)} d · ${Math.round(r.tripFuelT)} t fuel`);});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Speed</th><th class="num">Days</th><th class="num">t/day</th><th class="num">Trip t</th><th class="num">Saved</th><th class="num">Net ($)</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.vKt} kt</td><td class="num">${r.days.toFixed(1)}</td><td class="num">${r.fuelPerDay.toFixed(0)}</td><td class="num">${Math.round(r.tripFuelT).toLocaleString()}</td><td class="num">${r.fuelSavedPct.toFixed(1)}%</td><td class="num">$${(r.netSaveUsd/1e3).toFixed(0)}k</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Tokyo Yamanote Door-Dwell Limit</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Headway Ceiling Lab</div><h1>Simulate dwell slippages &amp; train capacity</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Door dwell (s) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="20" max="75" step="5" value="35"></div>
+<div class="ctl"><label>Signalling move (s) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="75" max="120" step="5" value="95"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Capacity vs. 30 s target</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Yamanote Dwell Limit', brandSub: 'Seconds vs Line Capacity', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { lineCapacity } from './js/model.js';
+const data = await (await fetch('./data/yamanote.json')).json();
+const rd=document.getElementById('r-d'),rm=document.getElementById('r-m');
+function render(){const dw=+rd.value,mv=+rm.value,r=lineCapacity(data,dw,{moveSec:mv}),b=lineCapacity(data,30,{moveSec:mv});document.getElementById('l-d').textContent=`${dw} s`;document.getElementById('l-m').textContent=`${mv} s`;
+document.getElementById('ck').innerHTML=`<div class="kpi"><b>${r.headwaySec} s</b><span>Headway</span></div><div class="kpi"><b>${r.trainsPerHr.toFixed(1)}</b><span>Trains / hr</span></div><div class="kpi good"><b>${Math.round(r.pphpd).toLocaleString()}</b><span>pphpd</span></div><div class="kpi ${r.pphpd<b.pphpd?'bad':'good'}"><b>${((r.pphpd/b.pphpd-1)*100).toFixed(1)}%</b><span>vs 30 s dwell</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,56000,130,W-60),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['30 s target',b.pphpd,COL.teal],[`${dw} s actual`,r.pphpd,COL.terra]].forEach(([l,v,c],i)=>{const y=20+i*44;text(g,122,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:y+4,width:Math.max(3,sx(v)-130),height:22,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`${Math.round(v).toLocaleString()}`,{class:'lbl'});});}
+[rd,rm].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

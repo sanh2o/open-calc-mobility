@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dwell Lab · Airport Curb</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Curb-Dwell Lab</div><h1>See the 1/dwell capacity cliff for any terminal</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label for="sel-ap">Airport terminal</label><select id="sel-ap"></select></div>
+<div class="ctl"><label>Average dwell time <span class="v" id="l-dw"></span></label><input id="r-dw" type="range" min="1.0" max="6.0" step="0.2" value="2.0"></div>
+<div class="ctl"><label>Curb efficiency <span class="v" id="l-ef"></span></label><input id="r-ef" type="range" min="0.5" max="1.0" step="0.05" value="0.80"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Curb capacity (veh/hr) vs. dwell time (dashed = demand)</h3><div id="chart-d"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, fmt, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { curbMetrics } from './js/model.js';
+renderChrome({ brandMain: 'Airport Curb Dwell', brandSub: '1/t Cliff', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Dwell Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM physics</span>' });
+const data = await (await fetch('./data/airports.json')).json();
+const sel = document.getElementById('sel-ap'), rdw = document.getElementById('r-dw'), ref = document.getElementById('r-ef');
+data.airports.forEach((a) => { const o = document.createElement('option'); o.value = a.id; o.textContent = a.name; sel.appendChild(o); });
+function render() {
+  const ap = data.airports.find((x) => x.id === sel.value) || data.airports[0];
+  const dw = +rdw.value, ef = +ref.value;
+  document.getElementById('l-dw').textContent = `${dw.toFixed(1)} min`;
+  document.getElementById('l-ef').textContent = `${Math.round(ef*100)}%`;
+  history.replaceState(null, '', `?${new URLSearchParams({ ap: ap.id, dw: String(dw), ef: String(ef) })}`);
+  const m = curbMetrics(ap, { dwellMin: dw, efficiency: ef });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi ${m.congested?'bad':'good'}"><b>${fmt.n(m.vehCapPerHr)} vph</b><span>Curb capacity</span></div><div class="kpi"><b>${fmt.n(m.vehDemandPerHr)} vph</b><span>Peak demand</span></div><div class="kpi warn"><b>${m.vc.toFixed(2)}</b><span>V/C ratio</span></div><div class="kpi"><b>${m.maxSafeDwellMin.toFixed(1)} min</b><span>Max safe dwell</span></div>`;
+  const host = clear(document.getElementById('chart-d'));
+  const W = 580, H = 220, mx = curbMetrics(ap, { dwellMin: 1, efficiency: ef }).vehCapPerHr * 1.05;
+  const sx = scale(1, 6, 50, W-16), sy = scale(0, mx, H-30, 16);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let t = 1; t <= 6; t += 0.2) pts.push([t, curbMetrics(ap, { dwellMin: t, efficiency: ef }).vehCapPerHr]);
+  svg('path', { d: pts.map(([t, v], i) => `${i===0?'M':'L'}${sx(t)},${sy(v)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, s);
+  svg('line', { x1: 50, x2: W-16, y1: sy(m.vehDemandPerHr), y2: sy(m.vehDemandPerHr), stroke: COL.terra, 'stroke-dasharray': '4,3', 'stroke-width': 2 }, s);
+  svg('circle', { cx: sx(dw), cy: sy(m.vehCapPerHr), r: 5, fill: m.congested ? COL.terra : COL.sage }, s);
+  [1,2,3,4,5,6].forEach((t) => text(s, sx(t), H-10, `${t}m`, {'text-anchor':'middle', class:'lbl'}));
+}
+[sel, rdw, ref].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

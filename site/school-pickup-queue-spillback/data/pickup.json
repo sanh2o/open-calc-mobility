@@ -1,0 +1,1 @@
+{"schema":"school-pickup-v1","sources":{"basis":"Deterministic arrival-burst model (180 cars over 20 min, 6.5 m car spacing, 160 m on-site driveway storage)"},"cars":180,"burst_min":20,"bays":5,"driveway_m":160,"car_len_m":6.5,"load_sec_cases":[30,45,60,75]}

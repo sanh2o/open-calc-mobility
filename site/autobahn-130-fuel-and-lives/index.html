@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autobahn 130 km/h Trade-Off</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #202 · Road Physics · Derivative (DE)</div><h1>What would a 130 km/h Autobahn limit cost in time vs. save in fuel and deaths?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Fuel burn (L/100 km) &amp; Nilsson fatality multiplier vs. 130 km/h</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Speed curve table</h3><a class="small" href="calculator.html">Slide cruising speed (110–200 km/h) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Autobahn 130 Audit', brandSub: 'Time vs Fuel &amp; Lives', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { speedStats } from './js/model.js';
+const data = await (await fetch('./data/autobahn.json')).json();
+const rows = data.speeds.map((v)=>speedStats(data,v)), r190 = speedStats(data,190);
+document.getElementById('thesis').innerHTML = `At <strong>190 km/h</strong> vs <strong>130 km/h</strong>, you save <strong>${r190.minSavedVs130.toFixed(1)} min / 100 km</strong> while burning <strong>+${r190.fuelDeltaPct.toFixed(0)}% more fuel</strong> and multiplying Nilsson fatality risk by <strong>${r190.fatalityMult.toFixed(2)}×</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${r190.minSavedVs130.toFixed(1)} min</b><span>Saved / 100 km @ 190</span></div><div class="kpi warn"><b>+${r190.fuelDeltaPct.toFixed(0)}%</b><span>Extra fuel @ 190</span></div><div class="kpi bad"><b>${r190.fatalityMult.toFixed(2)}×</b><span>Fatality mult. @ 190</span></div><div class="kpi"><b>6.8 L</b><span>Baseline @ 130 km/h</span></div>`;
+const W=680,H=200,sx=scale(105,215,55,W-40),sy=scale(0,8,H-32,16),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:55,x2:W-40,y1:sy(1),y2:sy(1),stroke:COL.sage,'stroke-dasharray':'4,3'},g);
+svg('path',{d:rows.map((r,i)=>`${i===0?'M':'L'}${sx(r.v).toFixed(1)},${sy(r.fatalityMult).toFixed(1)}`).join(' '),fill:'none',stroke:COL.terra,'stroke-width':2.5},g);
+rows.forEach(r=>{const pt=svg('circle',{cx:sx(r.v),cy:sy(r.fatalityMult),r:4.5,fill:r.v>130?COL.terra:COL.teal},g);text(g,sx(r.v),H-12,`${r.v}`,{'text-anchor':'middle','font-size':10});text(g,sx(r.v),sy(r.fatalityMult)-8,`${r.fatalityMult.toFixed(1)}×`,{'text-anchor':'middle','font-size':10});hover(pt,`<b>${r.v} km/h</b><br>${r.fuelL100.toFixed(1)} L/100 km · ${r.fatalityMult.toFixed(2)}× risk`);});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Speed</th><th class="num">Fuel (L/100km)</th><th class="num">Δ Fuel</th><th class="num">Time vs 130</th><th class="num">Risk mult.</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.v} km/h</td><td class="num">${r.fuelL100.toFixed(2)}</td><td class="num">${r.fuelDeltaPct>=0?'+':''}${r.fuelDeltaPct.toFixed(0)}%</td><td class="num">${r.minSavedVs130>=0?'−':'+'}${Math.abs(r.minSavedVs130).toFixed(1)} min</td><td class="num">${r.fatalityMult.toFixed(2)}×</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

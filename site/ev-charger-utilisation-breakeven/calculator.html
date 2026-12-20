@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Break-Even Lab · EV Charger</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Economics Simulator</div><h1>Vary cost of capital, asset life, and kWh margin</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>WACC (cost of capital) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="0.04" max="0.18" step="0.01" value="0.10"></div>
+<div class="ctl"><label>Asset life (years) <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="4" max="12" step="1" value="7"></div>
+<div class="ctl"><label>Margin multiplier <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="0.6" max="1.6" step="0.1" value="1.0"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Break-even hours/day by market</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { summarizeMarkets } from './js/model.js';
+renderChrome({ brandMain: 'EV Charger Break-Even', brandSub: 'India & Canada · 60 kW DC', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Break-Even Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM physics</span>' });
+const data = await (await fetch('./data/chargers.json')).json();
+const rw = document.getElementById('r-w'), rn = document.getElementById('r-n'), rm = document.getElementById('r-m');
+function render() {
+  const wacc = +rw.value, lifeYrs = +rn.value, marginMult = +rm.value;
+  document.getElementById('l-w').textContent = `${Math.round(wacc*100)}%`; document.getElementById('l-n').textContent = `${lifeYrs} yrs`; document.getElementById('l-m').textContent = `${marginMult.toFixed(1)}×`;
+  history.replaceState(null, '', `?${new URLSearchParams({ wacc: String(wacc), life: String(lifeYrs), m: String(marginMult) })}`);
+  const rows = summarizeMarkets(data.markets, { wacc, lifeYrs, marginMult });
+  document.getElementById('calc-kpis').innerHTML = rows.map((r) => `<div class="kpi ${r.breakevenHrsDay>6?'bad':'good'}"><b>${r.breakevenHrsDay.toFixed(1)} h/d</b><span>${r.name}</span></div>`).join('');
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 180, sx = scale(0, Math.max(8, ...rows.map((r) => r.breakevenHrsDay))*1.15, 160, W-55);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  rows.forEach((r, i) => { const y = 16 + i*38; text(s, 152, y+18, r.name, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:160,y:y+4,width:Math.max(3,sx(r.breakevenHrsDay)-160),height:22,rx:3,fill:r.id.startsWith('india')?COL.terra:COL.indigo},s); text(s, sx(r.breakevenHrsDay)+6, y+19, `${r.breakevenHrsDay.toFixed(2)} h/d`, {class:'lbl'}); });
+}
+[rw, rn, rm].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Speed-Breaker Fuel Tax</title><link rel="stylesheet" href="css/site.css"></head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Fuel vs. Safety Calculator</div><h1>Test any corridor speed, bump count, and traffic volume</h1></section>
+    <div class="calc">
+      <aside class="card side">
+        <div class="ctl"><label for="sel-sc">Preset corridor</label><select id="sel-sc"></select></div>
+        <div class="ctl"><label>Approach speed <span class="v" id="lbl-v1"></span></label><input id="rng-v1" type="range" min="25" max="90" step="5" value="50"></div>
+        <div class="ctl"><label>Speed over bump <span class="v" id="lbl-v0"></span></label><input id="rng-v0" type="range" min="5" max="30" step="1" value="15"></div>
+        <div class="ctl"><label>Bumps on corridor <span class="v" id="lbl-b"></span></label><input id="rng-b" type="range" min="1" max="15" step="1" value="1"></div>
+      </aside>
+      <section>
+        <div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div>
+        <div class="card panel"><h3>Annual cost by vehicle class (₹ lakh/yr)</h3><div id="chart-bd"></div></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, fmt, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+    import { annualBumpImpact } from './js/model.js';
+    renderChrome({ brandMain: 'Speed-Breaker Fuel Tax', brandSub: 'India · Physics', repo: 'https://github.com/sanh2o/open-calc-mobility', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM physics</span>' });
+    const data = await (await fetch('./data/bumps.json')).json();
+    const sel = document.getElementById('sel-sc');
+    const rv1 = document.getElementById('rng-v1'), rv0 = document.getElementById('rng-v0'), rb = document.getElementById('rng-b');
+    data.scenarios.forEach((s) => { const o = document.createElement('option'); o.value = s.id; o.textContent = s.name; sel.appendChild(o); });
+    sel.addEventListener('change', () => { const s = data.scenarios.find((x) => x.id === sel.value); rv1.value = s.v1_kmh; rv0.value = s.v0_kmh; rb.value = s.bumps; render(); });
+    function render() {
+      const sc = data.scenarios.find((x) => x.id === sel.value) || data.scenarios[0];
+      const v1 = +rv1.value, v0 = +rv0.value, bumps = +rb.value;
+      document.getElementById('lbl-v1').textContent = `${v1} km/h`;
+      document.getElementById('lbl-v0').textContent = `${v0} km/h`;
+      document.getElementById('lbl-b').textContent = String(bumps);
+      history.replaceState(null, '', `?${new URLSearchParams({ sc: sc.id, v1: String(v1), v0: String(v0), b: String(bumps) })}`);
+      const r = annualBumpImpact(data.vehicles, { aadt: sc.aadt, v1Kmh: v1, v0Kmh: v0, bumps });
+      document.getElementById('calc-kpis').innerHTML = `
+        <div class="kpi bad"><b>₹${r.totalLakhs.toFixed(1)} L</b><span>Annual fuel bill</span></div>
+        <div class="kpi warn"><b>₹${r.avgRsPerPass.toFixed(2)}</b><span>Fleet-avg cost / pass</span></div>
+        <div class="kpi"><b>${fmt.n(r.totalCo2T)} t</b><span>CO₂ / year</span></div>
+        <div class="kpi good"><b>${r.riskReductionMultiple.toFixed(1)}×</b><span>Pedestrian risk drop</span></div>
+      `;
+      const host = clear(document.getElementById('chart-bd'));
+      const W = 580, H = 220, mx = Math.max(0.1, ...r.breakdown.map((b) => b.annualRs / 1e5)) * 1.2;
+      const sx = scale(0, mx, 160, W - 56);
+      const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+      r.breakdown.forEach((b, i) => {
+        const y = 16 + i * 38;
+        const val = b.annualRs / 1e5;
+        text(s, 152, y + 18, b.name, { 'text-anchor': 'end', 'font-size': 11.5 });
+        const rect = svg('rect', { x: 160, y: y + 4, width: Math.max(3, sx(val) - 160), height: 22, rx: 3, fill: i === 2 ? COL.sage : COL.teal }, s);
+        text(s, sx(val) + 6, y + 19, `₹${val.toFixed(1)} L`, { class: 'lbl' });
+        hover(rect, `<b>${b.name}</b><br>₹${val.toFixed(1)} L/yr · ${fmt.n(b.annualCo2T)} t CO₂`);
+      });
+    }
+    [rv1, rv0, rb].forEach((el) => el.addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>

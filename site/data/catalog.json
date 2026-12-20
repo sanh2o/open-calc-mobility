@@ -1,0 +1,555 @@
+{
+  "schema": "open-calc-theme-v1",
+  "repo": "sanh2o/open-calc-mobility",
+  "theme": "Mobility & cities",
+  "title": "Mobility & Cities Studies (22)",
+  "count": 22,
+  "studies": [
+    {
+      "num": 101,
+      "slug": "speed-breaker-fuel-tax",
+      "chunk": 2,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Speed-Breaker Fuel Tax",
+      "question": "How much fuel do India’s speed breakers burn every year?",
+      "hook": "₹63 L/yr per arterial bump vs 20.6× safer",
+      "key_stat": "Urban arterial (20k veh/d, 50→15 km/h): ₹0.86/pass, ₹63.0 L/yr & 163 t CO₂ vs 20.6× pedestrian risk drop",
+      "blurb": "Kinetic-energy loss across 5 vehicle classes (incl. EV regen) vs WHO/Wramborg pedestrian fatality-risk curve.",
+      "parent": "MargaGrid",
+      "places": [
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 102,
+      "slug": "auto-fare-real-terms",
+      "chunk": 4,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Auto-Rickshaw Fares in Real Terms",
+      "question": "Has the auto-rickshaw fare kept up with CNG and wages?",
+      "hook": "All 4 benchmark metros show falling CPI-adjusted per-km fares while nominal CNG prices jumped +8",
+      "key_stat": "All 4 benchmark metros show falling CPI-adjusted per-km fares while nominal CNG prices jumped +82% to +134%, compressing real driver net-of-fuel margin.",
+      "blurb": "Fare-revision notices deflated by CPI, CNG price and minimum wage · Sources: RTA/MMRTA fare notices, MoSPI CPI, PPAC.",
+      "parent": "MargaGrid",
+      "places": [
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 103,
+      "slug": "flyover-refill-clock",
+      "chunk": 2,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Flyover Refill Clock",
+      "question": "How many years until a new flyover is jammed again?",
+      "hook": "Bengaluru +50% refills in 3.1 yrs",
+      "key_stat": "Duranton–Turner ε=0.80–1.00: Silk Board 3.1 yrs (vs 5.6), Mumbai/Delhi 3.8 yrs, Toronto 5.2 yrs",
+      "blurb": "Combines organic traffic growth and induced-demand elasticity to solve exact V/C=1.0 refill years across 8 corridors.",
+      "parent": "MargaGrid",
+      "places": [
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Clock Simulator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 104,
+      "slug": "fastag-queue-physics",
+      "chunk": 4,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "FASTag Queue Physics",
+      "question": "Did FASTag actually end toll-plaza queues?",
+      "hook": "RFID cuts pure service time from 22 s → 4",
+      "key_stat": "RFID cuts pure service time from 22 s → 4.2 s (>5× capacity), yet just 5%–8% blacklisted/unreadable tags (45 s each) drag mean service time up 48%–78%, turning clean lanes into head-of-line blockers.",
+      "blurb": "M/M/c queues before and after (service time per vehicle) using plaza lane counts · Sources: NHAI FASTag volumes, plaza lane data.",
+      "parent": "OperationsStudio",
+      "places": [
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 105,
+      "slug": "foot-overbridge-detour",
+      "chunk": 2,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Foot-Overbridge Detour Physics",
+      "question": "Why do people cross under a foot overbridge instead of using it?",
+      "hook": "One 6 m climb = 70 m flat walk (3.9×)",
+      "key_stat": "6 m urban FOB (40 steps): 70 m flat-walk energy equiv. (3.9× at-grade) for adults; 83 m (4.6×) for seniors",
+      "blurb": "Minetti (2002) stair metabolic cost and IRC:103 clearance geometry converted into flat-walk energy and time detours.",
+      "parent": "ExecutableStandards",
+      "places": [
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 106,
+      "slug": "metro-escalator-ceiling",
+      "chunk": 2,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Metro Escalator Ceiling",
+      "question": "Does the escalator, not the train, set a metro station’s capacity?",
+      "hook": "5 of 6 hubs bottleneck vertically",
+      "key_stat": "Rajiv Chowk: 43,200 pph arrival vs 28,320 pph vertical exit (3.8 min drain on 2.5 min headway)",
+      "blurb": "Compares peak-headway train unload rates against EN 115 escalators, stairs & AFC gates; double-standing adds +35%.",
+      "parent": "MumbaiRailSim",
+      "places": [
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Simulator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 107,
+      "slug": "heat-hours-cycling-ceiling",
+      "chunk": 4,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Heat-Hours Cycling Ceiling",
+      "question": "How many hours a year is it too hot to cycle in Indian cities?",
+      "hook": "Synthetic diurnal climatology (Stull wet-bulb + solar WBGT boost, 28 °C cutoff) shows humid coas",
+      "key_stat": "Synthetic diurnal climatology (Stull wet-bulb + solar WBGT boost, 28 °C cutoff) shows humid coastal metros (Chennai, Mumbai, Kolkata) lose far more cycling hours than dry-heat interior cities — while Bengaluru stays mostly rideable.",
+      "blurb": "Hourly WBGT above safe thresholds, by city · Sources: ERA5 / IMD hourly data.",
+      "parent": "TeraIndia",
+      "places": [
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 108,
+      "slug": "airport-curb-dwell",
+      "chunk": 2,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Airport Curb Dwell Cliff",
+      "question": "Why does airport drop-off jam at two minutes a car?",
+      "hook": "BOM/LAX jam past 1.5 min dwell",
+      "key_stat": "Max safe dwell: BOM T2 & LAX 1.5 min, DEL T3 1.6 min, YYZ T1 1.9 min, LHR T5 3.4 min",
+      "blurb": "Hyperbolic 1/dwell curb capacity math across 8 major terminals showing how 2→4 min dwell halves throughput.",
+      "parent": "ApronSim",
+      "places": [
+        "IN",
+        "CA",
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Dwell Lab",
+        "Methods"
+      ]
+    },
+    {
+      "num": 109,
+      "slug": "ev-charger-utilisation-breakeven",
+      "chunk": 4,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "EV Charger Utilization Break-Even",
+      "question": "How busy must a public EV charger be to pay off?",
+      "hook": "60 kW DC fast chargers (7-yr life, 10% WACC) need 3",
+      "key_stat": "60 kW DC fast chargers (7-yr life, 10% WACC) need 3.45–6.96 full-power hrs/day (14.4%–29.0% utilization) depending on demand charges and retail markup across India and Canada.",
+      "blurb": "Capex + demand charges ÷ margin per kWh → break-even hours per day · Sources: CEA/BEE tariffs, Canadian utility rates.",
+      "parent": "GridAtlas",
+      "places": [
+        "IN",
+        "CA"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 110,
+      "slug": "dabbawala-six-sigma-audit",
+      "chunk": 4,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Dabbawala Six Sigma Audit",
+      "question": "Do Mumbai's dabbawalas really make one error in 16 million?",
+      "hook": "The popular claim of 1 error in 16 million (0",
+      "key_stat": "The popular claim of 1 error in 16 million (0.0625 DPMO) is 54× stricter than true Six Sigma (3.4 DPMO). Even with zero observed errors, proving it at 95% confidence requires inspecting 47.9 million consecutive tiffins (~10 months of the entire Mumbai network).",
+      "blurb": "Trace where the claim came from, then work out the inspection count needed to verify it · Sources: Press archive, HBS case citations, delivery volumes.",
+      "parent": "ANS",
+      "places": [
+        "IN-MH"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 111,
+      "slug": "trilingual-sign-legibility",
+      "chunk": 1,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Trilingual Highway Sign Legibility",
+      "question": "Can you read a three-script highway sign at 100 km/h?",
+      "hook": "2.8 s reading window vs ~6.7 s required",
+      "key_stat": "100 km/h (280 mm IRC:67): 2.8 s available vs ~6.7 s needed for 3 scripts × 4 destinations",
+      "blurb": "IRC:67 letter heights, FHWA 0.48 m/mm legibility distance, 10° windshield cut-off cone, and abugida script complexity from BharataBhashaAtlas.",
+      "parent": "BharataBhashaAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Legibility Lab",
+        "Methods"
+      ]
+    },
+    {
+      "num": 112,
+      "slug": "cycle-rickshaw-to-erickshaw",
+      "chunk": 4,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Cycle Rickshaw to E-Rickshaw",
+      "question": "What did the e-rickshaw switch do to city emissions and jobs?",
+      "hook": "Replacing a human-powered cycle rickshaw (0 g/km) with a grid-charged e-rickshaw on India’s coal",
+      "key_stat": "Replacing a human-powered cycle rickshaw (0 g/km) with a grid-charged e-rickshaw on India’s coal-heavy grid (0.727 kg/kWh) adds 30.5 g CO₂/km (~1.03 Mt/yr per 1.5M units) — yet it is 61% cleaner than CNG autos and 72% cleaner than petrol autos, while doubling daily range and gross income.",
+      "blurb": "Fleet registrations × kWh per km × grid factor vs human-powered baseline · Sources: VAHAN dashboard, CEA grid emission factor.",
+      "parent": "MargaGrid",
+      "places": [
+        "IN"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 201,
+      "slug": "lagos-danfo-vs-brt-corridor",
+      "chunk": 11,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Lagos Danfo vs. BRT Corridor",
+      "question": "How many minibuses does one Lagos BRT lane replace?",
+      "hook": "One 100-seat BRT bus replaces 6",
+      "key_stat": "One 100-seat BRT bus replaces 6.7 danfo minibuses on occupancy alone. In corridor flow, a single dedicated BRT lane carries 3,634 pphpd (3.20× mixed-traffic danfos at 1,134 pphpd) while cutting fuel per passenger-km by 55.5%.",
+      "blurb": "[Derivative] Minibus load factor × headway × kerb friction vs dedicated BRT lane pphpd & fuel/pax-km · Sources: LAMATA BRT briefs, WorldPop, OSM.",
+      "parent": "MargaGrid",
+      "places": [
+        "NG"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 202,
+      "slug": "autobahn-130-fuel-and-lives",
+      "chunk": 11,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Autobahn 130 km/h Trade-Off",
+      "question": "What would a 130 km/h Autobahn limit cost in time vs save in fuel and deaths?",
+      "hook": "Cruising at 190 km/h instead of 130 km/h saves 14",
+      "key_stat": "Cruising at 190 km/h instead of 130 km/h saves 14.6 min per 100 km, yet burns +70% more fuel (11.6 L/100 km) and lifts crash fatality risk 4.56× under the Nilsson power model (exponent 4.0).",
+      "blurb": "[Derivative] Aerodynamic drag ($v^3$ power) + braking energy ($v^2$) + Wramborg/Nilsson power model across traffic share >130 km/h · Sources: BASt speed distributions, Destatis crashes, EPA/WLTP drag.",
+      "parent": "MargaGrid",
+      "places": [
+        "DE"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 203,
+      "slug": "loading-bay-double-park-tax",
+      "chunk": 11,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Double-Parked Delivery Van Tax",
+      "question": "How much does one double-parked delivery van cost a city street?",
+      "hook": "One 12-minute double-parked van on a busy 2-lane arterial causes 15",
+      "key_stat": "One 12-minute double-parked van on a busy 2-lane arterial causes 15.1 vehicle-hours of queue delay ($423 in Manhattan, 325× the $1.30 rent of a dedicated kerb bay) and takes 10.7 extra minutes to clear after the van leaves.",
+      "blurb": "[Derivative] Blocked-lane shockwave delay (Lighthill–Whitham) × peak traffic × value of time vs dedicated loading-bay rent · Sources: NYC/London/Mumbai kerb rules, OSM, delivery dwell studies.",
+      "parent": "MargaGrid",
+      "places": [
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 204,
+      "slug": "sao-paulo-heli-vs-ring-road",
+      "chunk": 11,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "São Paulo Helicopter vs. Ring Road",
+      "question": "When does a São Paulo helicopter actually beat the ring road on time and cost?",
+      "hook": "On a 28 km rush-hour corridor (2 pax charter), a helicopter cuts door-to-door time from 84 → 26",
+      "key_stat": "On a 28 km rush-hour corridor (2 pax charter), a helicopter cuts door-to-door time from 84 → 26 min (−58 min) — paying off only past $306/hr value of time while emitting 9.2× the CO₂ per passenger of a car.",
+      "blurb": "[Derivative] Door-to-door block time + fuel/CO₂/pax vs congested Marginal Pinheiros drive & implied wage threshold · Sources: ANAC helipad list, CET speed data, aviation fuel specs.",
+      "parent": "MargaGrid",
+      "places": [
+        "BR"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 205,
+      "slug": "tokyo-shinjuku-door-dwell-limit",
+      "chunk": 11,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Tokyo Yamanote Door-Dwell Limit",
+      "question": "How many seconds of door dwell cap Tokyo's Yamanote Line?",
+      "hook": "At a disciplined 30 s station dwell, the line runs 28",
+      "key_stat": "At a disciplined 30 s station dwell, the line runs 28.8 trains/hr (46,080 pphpd). Letting doors slip just +25 seconds to 55 s removes 7,680 riders/hr (16.7% lost capacity) — equivalent to erasing multiple entire trains every hour.",
+      "blurb": "[Derivative] Minimum safe signalling headway + acceleration/braking + boarding flow vs 3–5 s dwell slippages · Sources: JR East timetable/cars, MLIT congestion ratios.",
+      "parent": "MumbaiRailSim",
+      "places": [
+        "JP"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 206,
+      "slug": "panama-canal-drought-detour-math",
+      "chunk": 11,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Panama Canal Drought Detour Math",
+      "question": "What does one dry El Niño month at Gatun Lake cost world shipping?",
+      "hook": "Cutting Gatun Lake transits from 36 → 24/day for one month reroutes 360 ships, burning 3,750 ext",
+      "key_stat": "Cutting Gatun Lake transits from 36 → 24/day for one month reroutes 360 ships, burning 3,750 extra vessel-days, $239M in fuel &amp; charter costs ($134M fuel + $105M charter), and 650 kt extra CO₂.",
+      "blurb": "[Original] Draft limit → TEU cargo lost or Cape Horn detour days × bunker fuel × charter rate per vessel · Sources: Panama Canal Authority notices, Gatun Lake levels, IMO fuel.",
+      "parent": "OperationsStudio",
+      "places": [
+        "PA",
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 207,
+      "slug": "container-ship-slow-steaming-cube",
+      "chunk": 11,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Container Ship Slow-Steaming Cube Law",
+      "question": "How much fuel disappears when a cargo ship slows from 24 to 18 knots?",
+      "hook": "Cutting speed 25% (24 → 18 kt) slashes daily fuel 57",
+      "key_stat": "Cutting speed 25% (24 → 18 kt) slashes daily fuel 57.8% (cube law) and total voyage fuel 43.75% — saving $889k in bunker fuel on a 10,000 nm voyage against $238k in extra cargo-carrying cost (+5.8 days).",
+      "blurb": "[Original] Admiralty cube law ($P \\propto v^3$) per day × longer voyage days ($1/v \\Rightarrow E \\propto v^2$) + inventory carrying cost · Sources: UNCTAD fleet speeds, IMO GHG study, WACC benchmarks.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 208,
+      "slug": "school-pickup-queue-spillback",
+      "chunk": 11,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "School Pickup Queue Spillback",
+      "question": "Why does a 3 PM school pickup line spill onto the main road?",
+      "hook": "With 5 pickup bays and 180 cars arriving in 20 minutes, keeping loading to 30 s/car holds the li",
+      "key_stat": "With 5 pickup bays and 180 cars arriving in 20 minutes, keeping loading to 30 s/car holds the line at 0 m spillback. Slowing just +15 s to 45 s/car drops capacity below arrivals and builds a 303 m queue (143 m spilled onto the public road) — and 60 s/car pushes spillback past 360 m.",
+      "blurb": "[Original] Arrival burst (Little's Law $L=\\lambda W$) × curb bay count × child load time vs arterial green phase · Sources: Municipal school zones, OSM driveway lengths, ITE trip rates.",
+      "parent": "OperationsStudio",
+      "places": [
+        "US",
+        "CA",
+        "IN",
+        "AU"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 209,
+      "slug": "airport-immigration-queue-cliff",
+      "chunk": 11,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Airport Immigration Queue Cliff",
+      "question": "How many extra passport desks stop a bank of widebodies from jamming immigration?",
+      "hook": "Handling 15 pax/min (3 widebodies/hr) at 24 manual desks (ρ=93",
+      "key_stat": "Handling 15 pax/min (3 widebodies/hr) at 24 manual desks (ρ=93.8%) gives 0.67 min expected wait — 37× longer than 30 desks (0.02 min). Switching 40% of passengers to 18 s e-gates lets just 18 mixed lanes clear with 0.15 min wait.",
+      "blurb": "[Original] M/M/c arrival wave from 3 simultaneous A350/777 landings vs manual (90 s) and e-gate (18 s) service times · Sources: Airport slot schedules, UK/US/CA/IN published wait targets.",
+      "parent": "ApronSim",
+      "places": [
+        "GB",
+        "US",
+        "IN",
+        "CA"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 210,
+      "slug": "elevator-height-core-penalty",
+      "chunk": 11,
+      "section": "A",
+      "section_name": "Mobility & cities",
+      "title": "Skyscraper Elevator Core Penalty",
+      "question": "How tall can a skyscraper get before elevators eat a third of the floorplate?",
+      "hook": "Without express sky-lobbies or double-deck cabs, a 20-floor office tower gives 5",
+      "key_stat": "Without express sky-lobbies or double-deck cabs, a 20-floor office tower gives 5.6% of its floorplate to elevator shafts (12 shafts). By 100 floors, super-linear scaling (more people and longer trips) pushes shafts alone to 102 shafts (47.8% of every floor).",
+      "blurb": "[Original] Round-trip time (RTT) × handling capacity % × shaft area per floor vs structural net-to-gross efficiency · Sources: CTBUH tower specs, CIBSE Guide D elevator traffic math.",
+      "parent": "ExecutableStandards",
+      "places": [
+        "AE",
+        "US",
+        "CN",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    }
+  ]
+}

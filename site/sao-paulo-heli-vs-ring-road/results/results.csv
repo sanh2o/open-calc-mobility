@@ -1,0 +1,4 @@
+scenario,road_min,heli_min,saved_min,wage_usd_hr,co2_mult
+offpeak,37,26,11,1615,9.2
+typical,84,26,58,306,9.2
+gridlock,140,26,114,156,9.2
