@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 668,
+    "slug": "highway-stopping-distance-speed-squared",
+    "title": "Stopping Distance: Double Speed = 4× Brake",
+    "question": "If you bump highway speed just 20% (100 → 120 km/h), why does your emergency braking zone blow up by +44%?",
+    "parent": "MargaGrid",
+    "section": "AU",
+    "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CA",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "speeds": [
+    30,
+    50,
+    70,
+    100,
+    120,
+    140
+  ]
+}

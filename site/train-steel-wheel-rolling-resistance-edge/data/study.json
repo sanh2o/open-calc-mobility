@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "num": 667,
+    "slug": "train-steel-wheel-rolling-resistance-edge",
+    "title": "Steel-on-Steel Magic: 10× Less Rolling Drag",
+    "question": "Why can one single freight locomotive haul 4,000 tonnes effortlessly on steel rails — where rubber truck tires burn mountains of diesel?",
+    "parent": "MumbaiRailSim",
+    "section": "AU",
+    "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+    "places": [
+      "IN",
+      "CA",
+      "EU",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "surfaces": [
+    {
+      "name": "Steel wheel on rail",
+      "crr": 0.001
+    },
+    {
+      "name": "Truck tire (highway)",
+      "crr": 0.007
+    },
+    {
+      "name": "Car tire (asphalt)",
+      "crr": 0.012
+    },
+    {
+      "name": "Hard gravel road",
+      "crr": 0.025
+    },
+    {
+      "name": "Dry sand",
+      "crr": 0.15
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 549,
+    "slug": "water-tower-hydrostatic-head-psi-math",
+    "title": "Water Tower Height → Tap PSI Math",
+    "question": "Why are municipal water towers ALWAYS perched 30–50 meters above the rooftops they serve?",
+    "parent": "HydroAuditSeries",
+    "section": "AI",
+    "section_name": "Urban oddities, crowds, traffic & architecture math",
+    "places": [
+      "US",
+      "CA",
+      "IN",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "heights_m": [
+    3,
+    10,
+    20,
+    35,
+    50,
+    65
+  ]
+}

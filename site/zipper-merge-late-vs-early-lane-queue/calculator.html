@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Zipper Merge: Why Late Mergers Are Right</title>
+<meta name="description" content="Dial queued cars (N) and open lanes approaching cone">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #664 · Quirky transportation, aviation, trains &amp; logistics paradoxes</div>
+  <h1>Dial queued cars (N) and open lanes approaching cone</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Cars queued (N) <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="50" max="1000" step="50" value="400"></div>
+<div class="ctl"><label>Lanes used (zipper) <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="2" max="4" step="1" value="2"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Queue length: Early (1 lane) vs Zipper</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { backupKm } from './js/model.js';
+renderChrome({"brandMain": "L_zip = ½ · L_early", "brandSub": "Zipper Merge", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn = document.getElementById('r-n'), rl = document.getElementById('r-l');
+function render() {
+  const n = +rn.value, l = +rl.value, e = backupKm(n, 1), z = backupKm(n, l);
+  document.getElementById('l-n').textContent = `${n} cars`;
+  document.getElementById('l-l').textContent = `${l} lanes`;
+  document.getElementById('ck').innerHTML = `<div class="kpi bad"><b>${fmt.n(e, 2)} km</b><span>Early 1-lane</span></div><div class="kpi good"><b>${fmt.n(z, 2)} km</b><span>Zipper (${l}-lane)</span></div><div class="kpi warn"><b>−${fmt.n(e - z, 2)} km</b><span>Saved</span></div><div class="kpi"><b>${fmt.pct(1 - 1 / l, 0)}</b><span>Backup cut</span></div>`;
+  document.getElementById('cc-note').textContent = `Using all ${l} lanes up to the cone prevents blocking exits ${fmt.n(e - z, 1)} km upstream!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 135, sx = scale(0, Math.max(2, e * 1.1), 110, W - 36);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  text(g, 102, 46, 'Early (1 lane)', { 'text-anchor': 'end', 'font-size': 11 });
+  svg('rect', { x: 110, y: 28, width: sx(e) - 110, height: 26, rx: 3, fill: COL.terra }, g);
+  text(g, 102, 96, `Zipper (${l} lanes)`, { 'text-anchor': 'end', 'font-size': 11 });
+  svg('rect', { x: 110, y: 78, width: sx(z) - 110, height: 26, rx: 3, fill: COL.sage }, g);
+}
+[rn, rl].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

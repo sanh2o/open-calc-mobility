@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "num": 669,
+    "slug": "green-wave-traffic-signal-offset-speed",
+    "title": "Green Wave: Exact Speed to Never Hit Red",
+    "question": "Why does racing 15 km/h over the speed limit down a synchronized avenue trap you at EVERY single red light?",
+    "parent": "MargaGrid",
+    "section": "AU",
+    "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "speeds": [
+    30,
+    35,
+    40,
+    45,
+    50,
+    60,
+    75
+  ]
+}

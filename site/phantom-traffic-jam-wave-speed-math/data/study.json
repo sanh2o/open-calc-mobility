@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "num": 541,
+    "slug": "phantom-traffic-jam-wave-speed-math",
+    "title": "Phantom Traffic Jam Shockwave Speed",
+    "question": "With zero crashes or lane closures, how fast does a single tap on the brakes ripple backward through highway traffic?",
+    "parent": "MargaGrid",
+    "section": "AI",
+    "section_name": "Urban oddities, crowds, traffic & architecture math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "vf": 100,
+  "kj": 140,
+  "densities": [
+    20,
+    40,
+    60,
+    70,
+    90,
+    110
+  ]
+}

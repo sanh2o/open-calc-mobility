@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "num": 548,
+    "slug": "street-grid-manhattan-vs-euclidean-ratio",
+    "title": "Manhattan Grid Detour: 4/π = 1.273×",
+    "question": "If you walk across a perfectly square Manhattan street grid at random, how much extra distance do blocks add?",
+    "parent": "MargaGrid",
+    "section": "AI",
+    "section_name": "Urban oddities, crowds, traffic & architecture math",
+    "places": [
+      "US",
+      "IN",
+      "JP",
+      "EU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "angles": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90
+  ]
+}

@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>EV Regen Braking: Can a Hill Pay Itself Back?</title>
+<meta name="description" content="If an EV climbs a 1,000 m mountain pass and rolls right back down using regen braking, how much of that climb energy returns?">
+<meta property="og:title" content="EV Regen Braking: Can a Hill Pay Itself Back?">
+<meta property="og:description" content="If an EV climbs a 1,000 m mountain pass and rolls right back down using regen braking, how much of that climb energy returns?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #665 · Quirky transportation, aviation, trains &amp; logistics paradoxes · UrbanAVSim · GLOBAL · IN · CA</div>
+  <h1>If an EV climbs a 1,000 m mountain pass and rolls right back down using regen braking, how much of that climb energy returns?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Roundtrip recovery (%) across regen efficiencies (η_drive = 90%)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard potential energy E = m·g·h (1 kWh = 3.6 MJ); ignores rolling/air drag losses.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Climbing 1,000 m mountain pass (2,000 kg EV = 5.45 kWh potential)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time an EV drives down a massive Alpine pass, its range ticker magically climbs +15 km — because gravity literally becomes a free battery charger!</p><p>Still, you can never break even: every conversion (battery → inverter → motor → wheel → motor → inverter → battery) leaves a permanent heat tax.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Don&#x27;t charge to 100% right at the top of a mountain — full batteries disable regen braking and force friction pads to cook!</li><li>City stop-and-go benefits hugely: gas cars dump 100% of braking energy into hot iron rotors; EVs recycle ~60–70%!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { regenLedger } from './js/model.js';
+renderChrome({"brandMain": "η = η_up·η_rg", "brandSub": "EV Regen Cap", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.regens.map(rg => ({ rg, ...regenLedger(2000, 1000, 0.90, rg) }));
+document.getElementById('thesis').innerHTML = `Climbing <strong>1,000 m</strong> draws <strong>${fmt.n(rows[4].used, 2)} kWh</strong> — typical <strong>70% regen</strong> claws back <strong>${fmt.n(rows[4].back, 2)} kWh</strong> (<strong>63.0% roundtrip</strong>, <strong>37.0% permanent heat loss</strong>)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>0.0%</b><span>Friction brakes</span></div><div class="kpi warn"><b>45.0%</b><span>50% regen</span></div><div class="kpi good"><b>63.0%</b><span>70% regen</span></div><div class="kpi good"><b>72.0%</b><span>80% ideal</span></div>`;
+const W = 680, H = 205, sx = scale(0, 82, 130, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 30;
+  text(g, 122, y + 14, `${(r.rg * 100).toFixed(0)}% regen`, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 130, y, width: Math.max(4, sx(r.rtPct) - 130), height: 20, rx: 3, fill: r.rg >= 0.65 ? COL.sage : r.rg > 0 ? COL.ochre : COL.terra }, g);
+  text(g, sx(r.rtPct) + 6, y + 14, `${fmt.n(r.rtPct, 0)}% (${fmt.n(r.back, 2)} kWh)`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Regen η</th><th class="n">Returned kWh</th><th class="n">Lost kWh</th><th class="n">Roundtrip %</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${fmt.pct(r.rg, 0)}</td><td class="n">${fmt.n(r.back, 2)}</td><td class="n">${fmt.n(r.net, 2)}</td><td class="n">${fmt.n(r.rtPct, 1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

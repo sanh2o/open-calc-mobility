@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · EV Regen Braking: Can a Hill Pay Itself Back?</title>
+<meta name="description" content="Dial EV mass (kg), elevation climb (m), and regen η (%)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #665 · Quirky transportation, aviation, trains &amp; logistics paradoxes</div>
+  <h1>Dial EV mass (kg), elevation climb (m), and regen η (%)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>EV mass (kg) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="1200" max="3200" step="100" value="2000"></div>
+<div class="ctl"><label>Hill climb (m) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="100" max="2500" step="100" value="1000"></div>
+<div class="ctl"><label>Regen efficiency (%) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="0" max="85" step="5" value="70"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Energy drawn vs recovered (kWh)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { regenLedger } from './js/model.js';
+renderChrome({"brandMain": "η = η_up·η_rg", "brandSub": "EV Regen Cap", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rm = document.getElementById('r-m'), rh = document.getElementById('r-h'), rr = document.getElementById('r-r');
+function render() {
+  const m = +rm.value, h = +rh.value, rg = +rr.value / 100;
+  const led = regenLedger(m, h, 0.90, rg);
+  document.getElementById('l-m').textContent = `${m} kg`;
+  document.getElementById('l-h').textContent = `${h} m`;
+  document.getElementById('l-r').textContent = `${rr.value}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${fmt.n(led.used, 2)} kWh</b><span>Climb draw</span></div><div class="kpi good"><b>+${fmt.n(led.back, 2)} kWh</b><span>Regen back</span></div><div class="kpi bad"><b>${fmt.n(led.net, 2)} kWh</b><span>Net heat loss</span></div><div class="kpi"><b>${fmt.n(led.rtPct, 1)}%</b><span>Roundtrip η</span></div>`;
+  document.getElementById('cc-note').textContent = `Never top to 100% before descending — leave headroom to absorb +${fmt.n(led.back, 1)} kWh!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 135, sx = scale(0, Math.max(1, led.used * 1.1), 110, W - 36);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  text(g, 102, 46, 'Climb used', { 'text-anchor': 'end', 'font-size': 11 });
+  svg('rect', { x: 110, y: 28, width: sx(led.used) - 110, height: 26, rx: 3, fill: COL.terra }, g);
+  text(g, 102, 96, 'Regen back', { 'text-anchor': 'end', 'font-size': 11 });
+  svg('rect', { x: 110, y: 78, width: Math.max(4, sx(led.back) - 110), height: 26, rx: 3, fill: COL.sage }, g);
+}
+[rm, rh, rr].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "num": 545,
+    "slug": "sidewalk-width-platooning-capacity-math",
+    "title": "Sidewalk vs Car-Lane People Capacity",
+    "question": "How many MORE humans per hour fit down one 3-meter sidewalk than one 3-meter car lane?",
+    "parent": "NagaraAtlas",
+    "section": "AI",
+    "section_name": "Urban oddities, crowds, traffic & architecture math",
+    "places": [
+      "IN",
+      "JP",
+      "EU",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "modes": [
+    {
+      "label": "Mixed car lane (1.2/car)",
+      "ppl_hr_3m": 1500
+    },
+    {
+      "label": "Protected bike lane",
+      "ppl_hr_3m": 7500
+    },
+    {
+      "label": "Sidewalk (comfortable)",
+      "ppl_hr_3m": 9000
+    },
+    {
+      "label": "Dedicated bus / BRT",
+      "ppl_hr_3m": 12000
+    },
+    {
+      "label": "Subway / rail equiv",
+      "ppl_hr_3m": 40000
+    }
+  ]
+}

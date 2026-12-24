@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 664,
+    "slug": "zipper-merge-late-vs-early-lane-queue",
+    "title": "Zipper Merge: Why Late Mergers Are Right",
+    "question": "When a highway lane closes ahead, why do DOT traffic engineers beg drivers to use BOTH lanes right up to the cones?",
+    "parent": "MargaGrid",
+    "section": "AU",
+    "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CA",
+      "EU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cars": [
+    50,
+    100,
+    200,
+    400,
+    600,
+    800
+  ]
+}

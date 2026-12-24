@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "num": 666,
+    "slug": "cargo-drone-vs-van-last-mile-energy-cliff",
+    "title": "Delivery Drone vs Electric Van Energy Crossover",
+    "question": "Can a nimble quadcopter drone beat an electric delivery van on energy per package — or does batching 100 parcels crush drones?",
+    "parent": "CanadaLogisticsSim",
+    "section": "AU",
+    "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+    "places": [
+      "US",
+      "CA",
+      "IN",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "stops": [
+    1,
+    10,
+    25,
+    50,
+    85,
+    120,
+    200
+  ]
+}

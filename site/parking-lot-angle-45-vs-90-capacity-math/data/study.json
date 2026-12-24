@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 544,
+    "slug": "parking-lot-angle-45-vs-90-capacity-math",
+    "title": "Parking Lot Geometry: 45° vs 60° vs 90°",
+    "question": "Why do big Costco/mall lots love 90° parking while tight downtowns use 45° or 60° diagonal stalls?",
+    "parent": "MargaGrid",
+    "section": "AI",
+    "section_name": "Urban oddities, crowds, traffic & architecture math",
+    "places": [
+      "US",
+      "CA",
+      "IN",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "w": 2.6,
+  "l": 5.2,
+  "angles": [
+    {
+      "label": "30° shallow",
+      "deg": 30,
+      "aisle": 3.5
+    },
+    {
+      "label": "45° easy one-way",
+      "deg": 45,
+      "aisle": 3.8
+    },
+    {
+      "label": "60° balanced",
+      "deg": 60,
+      "aisle": 4.9
+    },
+    {
+      "label": "90° two-way",
+      "deg": 90,
+      "aisle": 7.0
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 661,
+    "slug": "elevator-look-vs-fcfs-shaft-travel-ratio",
+    "title": "Elevator Dispatch: FCFS Wastes 5× Travel",
+    "question": "Why does an elevator refuse to go straight to people in exact button-press order — and how many floors does sweeping save?",
+    "parent": "FacilityAtlas",
+    "section": "AU",
+    "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "calls": [
+    2,
+    18,
+    4,
+    19,
+    3,
+    17,
+    5,
+    16
+  ]
+}

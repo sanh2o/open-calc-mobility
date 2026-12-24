@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Steel-on-Steel Magic: 10× Less Rolling Drag</title>
+<meta name="description" content="Why can one single freight locomotive haul 4,000 tonnes effortlessly on steel rails — where rubber truck tires burn mountains of diesel?">
+<meta property="og:title" content="Steel-on-Steel Magic: 10× Less Rolling Drag">
+<meta property="og:description" content="Why can one single freight locomotive haul 4,000 tonnes effortlessly on steel rails — where rubber truck tires burn mountains of diesel?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #667 · Quirky transportation, aviation, trains &amp; logistics paradoxes · MumbaiRailSim · IN · CA · EU · GLOBAL</div>
+  <h1>Why can one single freight locomotive haul 4,000 tonnes effortlessly on steel rails — where rubber truck tires burn mountains of diesel?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Rolling resistance force (kN) to pull 100 tonnes on flat ground</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative engineering handbook midpoints for C_rr; excludes slope and air drag.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Rolling force &amp; drag power at 60 km/h for 100 tonnes</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Steel barely squishes at all — its contact patch is the size of a tiny coin! A rubber tire squishes constantly, converting fuel directly into warm tire tread.</p><p>That&#x27;s why trains also hate steep hills (&gt; 2% grade): rolling friction is SO tiny that climbing even a gentle ramp multiplies total drag 20×!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Keep car/bike tires inflated to spec — under-inflated rubber jumps C_rr significantly and eats range.</li><li>Heavy bulk goods (grain, coal, ore, containers) almost always belong on steel rail whenever tracks exist.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { rollForceKN, rollPowerKW } from './js/model.js';
+renderChrome({"brandMain": "F = C_rr·m·g", "brandSub": "Wheel Friction", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.surfaces.map(s => ({ ...s, f: rollForceKN(100, s.crr), kw: rollPowerKW(100, 60, s.crr), rx: s.crr / 0.001 }));
+document.getElementById('thesis').innerHTML = `Moving <strong>100 tonnes on steel rails</strong> fights just <strong>${fmt.n(rows[0].f, 2)} kN</strong> (<strong>${fmt.n(rows[0].kw, 1)} kW @ 60 km/h</strong>) — truck tires fight <strong>7× more</strong> and dry sand fights <strong>150× more</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].kw, 1)} kW</b><span>Rail (1×)</span></div><div class="kpi warn"><b>${fmt.n(rows[1].kw, 0)} kW</b><span>Truck (7×)</span></div><div class="kpi warn"><b>${fmt.n(rows[2].kw, 0)} kW</b><span>Car tire (12×)</span></div><div class="kpi bad"><b>${fmt.n(rows[4].kw, 0)} kW</b><span>Sand (150×)</span></div>`;
+const W = 680, H = 205, sx = scale(0, 2.3, 155, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 35;
+  text(g, 148, y + 16, r.name, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 155, y, width: Math.max(8, sx(Math.log10(r.rx + 1)) - 155), height: 22, rx: 3, fill: r.rx > 20 ? COL.terra : r.rx > 5 ? COL.ochre : COL.sage }, g);
+  text(g, sx(Math.log10(r.rx + 1)) + 6, y + 16, `${fmt.n(r.f, 1)} kN (${r.rx}×)`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Surface</th><th class="n">C_rr</th><th class="n">Force (100 t)</th><th class="n">Power @ 60</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.crr.toFixed(3)}</td><td class="n">${fmt.n(r.f, 2)} kN</td><td class="n">${fmt.n(r.kw, 1)} kW</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

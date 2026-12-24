@@ -1,0 +1,7 @@
+index,study_num,slug,param,value
+1,664,zipper-merge-late-vs-early-lane-queue,cars,50
+2,664,zipper-merge-late-vs-early-lane-queue,cars,100
+3,664,zipper-merge-late-vs-early-lane-queue,cars,200
+4,664,zipper-merge-late-vs-early-lane-queue,cars,400
+5,664,zipper-merge-late-vs-early-lane-queue,cars,600
+6,664,zipper-merge-late-vs-early-lane-queue,cars,800

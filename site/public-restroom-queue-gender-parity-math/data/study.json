@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 543,
+    "slug": "public-restroom-queue-gender-parity-math",
+    "title": "Restroom Queue Parity: Equal Area Fails",
+    "question": "If a concert hall splits floor area 50/50 between men’s and women’s restrooms, why is one line 5× longer?",
+    "parent": "OperationsStudio",
+    "section": "AI",
+    "section_name": "Urban oddities, crowds, traffic & architecture math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "label": "Men (8 fix, 45s)",
+      "c": 8,
+      "svc_s": 45,
+      "arr_min": 8
+    },
+    {
+      "label": "Women 50/50 area (6 fix, 90s)",
+      "c": 6,
+      "svc_s": 90,
+      "arr_min": 3.8
+    },
+    {
+      "label": "Women equal arr. (8 fix, 90s)",
+      "c": 8,
+      "svc_s": 90,
+      "arr_min": 5.0
+    },
+    {
+      "label": "Women parity (16 fix, 90s)",
+      "c": 16,
+      "svc_s": 90,
+      "arr_min": 8.0
+    }
+  ]
+}

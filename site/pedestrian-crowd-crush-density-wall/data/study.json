@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "num": 542,
+    "slug": "pedestrian-crowd-crush-density-wall",
+    "title": "Crowd Crush Density Cliff (ppl/m²)",
+    "question": "At how many humans per square meter does a walking crowd suddenly behave like a crushing fluid?",
+    "parent": "OperationsStudio",
+    "section": "AI",
+    "section_name": "Urban oddities, crowds, traffic & architecture math",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "JP"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "bands": [
+    {
+      "label": "Open stroll",
+      "rho": 0.5
+    },
+    {
+      "label": "Busy sidewalk",
+      "rho": 1.5
+    },
+    {
+      "label": "Slow shuffle",
+      "rho": 2.5
+    },
+    {
+      "label": "Shoulder contact",
+      "rho": 4.0
+    },
+    {
+      "label": "Crush hazard!",
+      "rho": 5.2
+    }
+  ]
+}

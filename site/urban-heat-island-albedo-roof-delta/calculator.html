@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Black Tar vs Cool White Roof Heat Audit</title>
+<meta name="description" content="Dial roof albedo (0.05–0.85) and roof area (m²)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #547 · Urban oddities, crowds, traffic &amp; architecture math</div>
+  <h1>Dial roof albedo (0.05–0.85) and roof area (m²)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Roof albedo α <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="0.05" max="0.85" step="0.05" value="0.75"></div>
+<div class="ctl"><label>Roof area (m²) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="50" max="1000" step="50" value="150"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Total solar heat absorbed vs rejected (kW)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { absorbedWm2, savedVsTarWm2 } from './js/model.js';
+renderChrome({"brandMain": "ΔP = Δα·800 W/m²", "brandSub": "Albedo Roofs", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra = document.getElementById('r-a'), rm = document.getElementById('r-m');
+function render() {
+  const a = +ra.value, m2 = +rm.value;
+  const absKw = (absorbedWm2(a, 800) * m2) / 1000, refKw = (a * 800 * m2) / 1000, savKw = (savedVsTarWm2(a, 800) * m2) / 1000;
+  document.getElementById('l-a').textContent = a.toFixed(2);
+  document.getElementById('l-m').textContent = `${m2} m²`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${absKw > refKw ? 'bad' : 'good'}"><b>${fmt.n(absKw, 1)} kW</b><span>Heat absorbed</span></div><div class="kpi good"><b>${fmt.n(refKw, 1)} kW</b><span>Bounced to space</span></div><div class="kpi warn"><b>${fmt.n(savKw, 1)} kW</b><span>Saved vs black tar</span></div><div class="kpi"><b>${fmt.n(800 * m2 / 1000, 0)} kW</b><span>Total noon sun</span></div>`;
+  document.getElementById('cc-note').textContent = `A ${m2} m² roof at α=${a.toFixed(2)} rejects ${fmt.n(savKw, 1)} kW extra noon heat vs black tar!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 155, tot = absKw + refKw, sx = scale(0, tot, 36, W - 36);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('rect', { x: 36, y: 52, width: Math.max(4, sx(refKw) - 36), height: 42, rx: 4, fill: COL.sage }, g);
+  svg('rect', { x: sx(refKw), y: 52, width: Math.max(4, sx(tot) - sx(refKw)), height: 42, rx: 4, fill: COL.terra }, g);
+  text(g, 40, 40, `Reflected: ${fmt.pct(a, 0)}`, { fill: COL.sage, 'font-size': 11 });
+  text(g, W - 36, 40, `Absorbed: ${fmt.pct(1 - a, 0)}`, { 'text-anchor': 'end', fill: COL.terra, 'font-size': 11 });
+}
+[ra, rm].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

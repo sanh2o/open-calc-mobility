@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 662,
+    "slug": "jet-stream-eastbound-vs-westbound-time-tax",
+    "title": "Jet Stream Asymmetry: Wind Always Hurts Roundtrip",
+    "question": "Why does flying New York → London take 6 hours while London → New York takes 7.5 — and why does wind ALWAYS add roundtrip time?",
+    "parent": "ApronSim",
+    "section": "AU",
+    "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+    "places": [
+      "US",
+      "EU",
+      "JP",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "winds": [
+    0,
+    60,
+    120,
+    180,
+    240,
+    300
+  ]
+}

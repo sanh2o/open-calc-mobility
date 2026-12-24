@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 546,
+    "slug": "elevator-lobby-wait-tall-building-core",
+    "title": "Why Skyscrapers Hit an Elevator Wall",
+    "question": "Why can’t architects just stack 200 office floors on a normal lot without filling the ground floor with elevators?",
+    "parent": "FacilityAtlas",
+    "section": "AI",
+    "section_name": "Urban oddities, crowds, traffic & architecture math",
+    "places": [
+      "US",
+      "JP",
+      "IN",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "heights": [
+    10,
+    20,
+    40,
+    60,
+    80
+  ]
+}

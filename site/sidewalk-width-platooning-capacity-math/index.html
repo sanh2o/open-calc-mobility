@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sidewalk vs Car-Lane People Capacity</title>
+<meta name="description" content="How many MORE humans per hour fit down one 3-meter sidewalk than one 3-meter car lane?">
+<meta property="og:title" content="Sidewalk vs Car-Lane People Capacity">
+<meta property="og:description" content="How many MORE humans per hour fit down one 3-meter sidewalk than one 3-meter car lane?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #545 · Urban oddities, crowds, traffic &amp; architecture math · NagaraAtlas · IN · JP · EU · US</div>
+  <h1>How many MORE humans per hour fit down one 3-meter sidewalk than one 3-meter car lane?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>People per hour per 3.0 m urban lane/strip</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard NACTO / Transit Capacity Manual illustrative benchmarks at comfortable Level of Service.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Urban person-throughput per 3 m right-of-way</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Cities widen roads to cure traffic, starving sidewalks and wondering why congestion returns. Geometry explains why: one metal box occupies ~12 m² for 1.2 seated humans.</p><p>Give that exact same 3-meter slice to feet, bikes, or BRT buses and you suddenly move a stadium&#x27;s worth of commuters per hour.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Measure street productivity in <em>people per hour per meter</em>, never cars per hour.</li><li>Even shaving 0.5 m of car lane for shade trees + clear walking width multiplies human flow massively.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ratioVsCar } from './js/model.js';
+renderChrome({"brandMain": "10× per meter", "brandSub": "Street Capacity", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.modes.map(m => ({ ...m, mult: ratioVsCar(m.ppl_hr_3m) }));
+document.getElementById('thesis').innerHTML = `Give <strong>3.0 meters of urban street</strong> to cars and you move <strong>1,500 people/hour</strong>. Give that exact same strip to walking (<strong>${rows[2].ppl_hr_3m.toLocaleString()}/hr</strong>), bikes (<strong>${rows[1].ppl_hr_3m.toLocaleString()}/hr</strong>), or BRT buses (<strong>${rows[3].ppl_hr_3m.toLocaleString()}/hr</strong>) and capacity jumps <strong>5–8×!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>1,500/h</b><span>Car lane (3 m)</span></div><div class="kpi warn"><b>7,500/h</b><span>Bike lane (5×)</span></div><div class="kpi good"><b>9,000/h</b><span>Sidewalk (6×)</span></div><div class="kpi good"><b>12,000/h</b><span>BRT lane (8×)</span></div>`;
+const W = 680, H = 215, sx = scale(0, 44000, 185, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 26 + i * 35;
+  text(g, 178, y + 14, r.label, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 185, y, width: Math.max(4, sx(r.ppl_hr_3m) - 185), height: 22, rx: 3, fill: r.ppl_hr_3m >= 9000 ? COL.sage : r.ppl_hr_3m >= 5000 ? COL.ochre : COL.terra }, g);
+  text(g, sx(r.ppl_hr_3m) + 6, y + 15, `${r.ppl_hr_3m.toLocaleString()}/h (${fmt.n(r.mult, 1)}×)`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Mode (3 m strip)</th><th class="n">People / hr</th><th class="n">vs Car Lane</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.ppl_hr_3m.toLocaleString()}</td><td class="n">${fmt.n(r.mult, 1)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 663,
+    "slug": "high-speed-rail-vs-flight-door-to-door-km",
+    "title": "High-Speed Rail vs Flight Crossover Distance",
+    "question": "If an airplane cruises 2.7× faster than a bullet train, why does rail STILL beat flying door-to-door up to ~960 km?",
+    "parent": "MumbaiRailSim",
+    "section": "AU",
+    "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+    "places": [
+      "IN",
+      "JP",
+      "EU",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "dists": [
+    250,
+    500,
+    750,
+    960,
+    1200,
+    1800
+  ]
+}

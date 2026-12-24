@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Skyscrapers Hit an Elevator Wall</title>
+<meta name="description" content="Why can’t architects just stack 200 office floors on a normal lot without filling the ground floor with elevators?">
+<meta property="og:title" content="Why Skyscrapers Hit an Elevator Wall">
+<meta property="og:description" content="Why can’t architects just stack 200 office floors on a normal lot without filling the ground floor with elevators?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #546 · Urban oddities, crowds, traffic &amp; architecture math · FacilityAtlas · US · JP · IN · GLOBAL</div>
+  <h1>Why can’t architects just stack 200 office floors on a normal lot without filling the ground floor with elevators?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Approximate elevator-core share (%) of ground floor vs height</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative round-trip interval scaling (2× travel + stop overhead); real supertalls use double-deck cabs + sky-lobbies.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Elevator demand &amp; core share across building heights</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Steel and wind dampers let you build 1 km tall; ELEVATORS ruin the real-estate math first. Every shaft punches a vertical hole through every floor below it!</p><p>That&#x27;s why Burj Khalifa and World Trade Center invented &#x27;sky-lobbies&#x27; — stacking 3 mini-buildings vertically so local shafts reuse the exact same footprint.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Destination-dispatch elevators (type your floor in the lobby) group passengers and slash stops/round-trip ~25–35%.</li><li>Above ~30 floors, single-zone shafts rapidly eat leasable lobby rent.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { rttSec, shaftsNeeded, coreSharePct } from './js/model.js';
+renderChrome({"brandMain": "Core ∝ N²", "brandSub": "Skyscraper Core", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.heights.map(f => ({ f, s: shaftsNeeded(f), pct: coreSharePct(f), rtt: rttSec(f, 5, Math.min(10, Math.round(f / 6 + 3))) }));
+document.getElementById('thesis').innerHTML = `Going from <strong>10 to 80 floors</strong> (single-zone shafts, 5 m/s) rockets elevator demand from <strong>${rows[0].s} to ${rows[4].s} shafts</strong> — swallowing <strong>${fmt.n(rows[4].pct, 0)}%</strong> of the ground floor!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].pct, 1)}%</b><span>10 floors core</span></div><div class="kpi"><b>${fmt.n(rows[2].pct, 1)}%</b><span>40 floors core</span></div><div class="kpi warn"><b>${fmt.n(rows[3].pct, 1)}%</b><span>60 floors core</span></div><div class="kpi bad"><b>${fmt.n(rows[4].pct, 1)}%</b><span>80 floors core</span></div>`;
+const W = 680, H = 215, sx = scale(5, 85, 56, W - 26), sy = scale(0, 45, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+const pts = []; for (let f = 10; f <= 80; f += 5) pts.push(`${f === 10 ? 'M' : 'L'}${sx(f)},${sy(Math.min(45, coreSharePct(f)))}`);
+svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.f), cy: sy(Math.min(45, r.pct)), r: 5, fill: COL.teal }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Floors</th><th class="n">RTT (s)</th><th class="n">Shafts</th><th class="n">Core Share</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.f} fl</td><td class="n">${fmt.n(r.rtt, 0)} s</td><td class="n">${r.s}</td><td class="n">${fmt.n(r.pct, 1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

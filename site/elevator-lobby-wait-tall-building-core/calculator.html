@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Why Skyscrapers Hit an Elevator Wall</title>
+<meta name="description" content="Dial building height (floors) and elevator speed (m/s)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #546 · Urban oddities, crowds, traffic &amp; architecture math</div>
+  <h1>Dial building height (floors) and elevator speed (m/s)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Floors <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="10" max="100" step="5" value="50"></div>
+<div class="ctl"><label>Car speed (m/s) <span class="v" id="l-s"></span></label><select id="r-s"><option value="3.5">Standard (3.5 m/s)</option><option value="5" selected>Fast office (5 m/s)</option><option value="10">Express (10 m/s)</option></select></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Single-zone core footprint (%) vs floors</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { shaftsNeeded, coreSharePct } from './js/model.js';
+renderChrome({"brandMain": "Core ∝ N²", "brandSub": "Skyscraper Core", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rf = document.getElementById('r-f'), rs = document.getElementById('r-s');
+function render() {
+  const f = +rf.value, spd = +rs.value;
+  const sh = shaftsNeeded(f, 100, spd), pct = coreSharePct(f, 1500, spd);
+  document.getElementById('l-f').textContent = `${f} floors`;
+  document.getElementById('l-s').textContent = `${spd} m/s`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${pct > 25 ? 'bad' : pct > 12 ? 'warn' : 'good'}"><b>${fmt.n(pct, 1)}%</b><span>Ground core share</span></div><div class="kpi"><b>${sh} shafts</b><span>Cars required</span></div><div class="kpi"><b>${fmt.n(sh * 6.5, 0)} m²</b><span>Lost per floor</span></div><div class="kpi"><b>${pct > 20 ? 'Sky-lobby!' : 'Single zone'}</b><span>Design</span></div>`;
+  document.getElementById('cc-note').textContent = pct > 20 ? 'Time for sky-lobbies or double-deck cabs to rescue leasable area!' : 'Single-zone shafts still leave most floor area rentable.';
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(10, 100, 48, W - 24), sy = scale(0, 60, 155, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let x = 10; x <= 100; x += 5) pts.push(`${x === 10 ? 'M' : 'L'}${sx(x)},${sy(Math.min(60, coreSharePct(x, 1500, spd)))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(f), cy: sy(Math.min(60, pct)), r: 6, fill: COL.teal, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rf, rs].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

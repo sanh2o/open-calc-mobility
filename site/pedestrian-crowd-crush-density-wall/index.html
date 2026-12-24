@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Crowd Crush Density Cliff (ppl/m²)</title>
+<meta name="description" content="At how many humans per square meter does a walking crowd suddenly behave like a crushing fluid?">
+<meta property="og:title" content="Crowd Crush Density Cliff (ppl/m²)">
+<meta property="og:description" content="At how many humans per square meter does a walking crowd suddenly behave like a crushing fluid?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #542 · Urban oddities, crowds, traffic &amp; architecture math · OperationsStudio · GLOBAL · IN · JP</div>
+  <h1>At how many humans per square meter does a walking crowd suddenly behave like a crushing fluid?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Walking speed (m/s) collapsing as density climbs (0.5 → 6.5 ppl/m²)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard Weidmann/Fruin empirical crowd-flow curve; crush hazard rises steeply past 4.5–5.0 ppl/m².</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Crowd density safety bands (Fruin / Still)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Below 3 people per square meter, everyone decides where to step. Past 5 people/m², individual control vanishes — shockwaves literally push bodies forward like incompressible water inside a pipe.</p><p>Every tragic festival, stadium, and station crush shares the same invisible math threshold.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Keep event/festival pens capped at ≤ 2.0–3.0 ppl/m² with radial exits — never count on security whistles once density crosses 5 ppl/m².</li><li>Feel involuntary chest contact on two sides? Move diagonally toward an edge early while you still can.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { walkSpeedMs, flowRate } from './js/model.js';
+renderChrome({"brandMain": "≥ 5 ppl / m²", "brandSub": "Crowd Fluid Cliff", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.bands.map(b => ({ ...b, v: walkSpeedMs(b.rho), j: flowRate(b.rho) }));
+document.getElementById('thesis').innerHTML = `At <strong>0.5 ppl/m²</strong> crowds stroll smoothly at <strong>${fmt.n(rows[0].v, 2)} m/s</strong>. By <strong>4.0 ppl/m²</strong> speed dives to <strong>${fmt.n(rows[3].v, 2)} m/s</strong> — and past <strong>5.4 ppl/m²</strong> forward flow locks to <strong>zero!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].v, 2)} m/s</b><span>0.5/m² open stroll</span></div><div class="kpi"><b>${fmt.n(flowRate(1.8), 2)}</b><span>Peak flow (ppl/m·s)</span></div><div class="kpi warn"><b>4.0/m²</b><span>Contact onset</span></div><div class="kpi bad"><b>5.4/m²</b><span>Dead-stop jam wall</span></div>`;
+const W = 680, H = 215, sx = scale(0.3, 6.0, 56, W - 26), sy = scale(0, 1.45, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: sx(5.0), x2: sx(5.0), y1: 22, y2: 180, stroke: COL.terra, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }, g);
+text(g, sx(5.0) - 5, 34, 'Crush zone', { 'text-anchor': 'end', fill: COL.terra, 'font-size': 9.8 });
+const pts = []; for (let r = 0.3; r <= 6.0; r += 0.2) pts.push(`${r === 0.3 ? 'M' : 'L'}${sx(r)},${sy(walkSpeedMs(r))}`);
+svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Band</th><th class="n">Density (ppl/m²)</th><th class="n">Speed (m/s)</th><th class="n">Flow (ppl/m·s)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.rho.toFixed(1)}</td><td class="n">${fmt.n(r.v, 2)}</td><td class="n">${fmt.n(r.j, 2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

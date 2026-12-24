@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Manhattan Grid Detour: 4/π = 1.273×</title>
+<meta name="description" content="Dial trip heading (0–90°) and straight-line distance (km)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #548 · Urban oddities, crowds, traffic &amp; architecture math</div>
+  <h1>Dial trip heading (0–90°) and straight-line distance (km)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Heading vs grid (°) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="0" max="90" step="3" value="45"></div>
+<div class="ctl"><label>Crow-flies km <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0.5" max="10" step="0.5" value="2"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Manhattan path vs crow-flies hypotenuse</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { gridRatio, MEAN_GRID_RATIO } from './js/model.js';
+renderChrome({"brandMain": "E[L₁ / L₂] = 4/π", "brandSub": "Grid Detour Math", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra = document.getElementById('r-a'), rd = document.getElementById('r-d');
+function render() {
+  const a = +ra.value, d = +rd.value;
+  const r = gridRatio(a), walk = d * r, rad = a * Math.PI / 180;
+  document.getElementById('l-a').textContent = `${a}°`;
+  document.getElementById('l-d').textContent = `${d.toFixed(1)} km`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${fmt.n(walk, 2)} km</b><span>Grid walk dist</span></div><div class="kpi good"><b>${fmt.n(r, 3)}×</b><span>Detour ratio</span></div><div class="kpi bad"><b>+${fmt.n(walk - d, 2)} km</b><span>Extra block tax</span></div><div class="kpi"><b>1.273×</b><span>All-angle mean</span></div>`;
+  document.getElementById('cc-note').textContent = `Compare against mean 4/π = ${fmt.n(MEAN_GRID_RATIO, 3)}× across random directions.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, ox = 160, oy = 155, len = 135;
+  const ex = ox + len * Math.cos(rad), ey = oy - len * Math.sin(rad);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('polyline', { points: `${ox},${oy} ${ex},${oy} ${ex},${ey}`, fill: 'none', stroke: COL.terra, 'stroke-width': 3 }, g);
+  svg('line', { x1: ox, y1: oy, x2: ex, y2: ey, stroke: COL.sage, 'stroke-dasharray': '5,3', 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: ox, cy: oy, r: 5, fill: COL.teal }, g);
+  svg('circle', { cx: ex, cy: ey, r: 5, fill: COL.terra }, g);
+}
+[ra, rd].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

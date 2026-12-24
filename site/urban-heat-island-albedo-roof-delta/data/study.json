@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 547,
+    "slug": "urban-heat-island-albedo-roof-delta",
+    "title": "Black Tar vs Cool White Roof Heat Audit",
+    "question": "How many watts per square meter of brutal noon sun does painting a black roof white bounce straight back to space?",
+    "parent": "NagaraAtlas",
+    "section": "AI",
+    "section_name": "Urban oddities, crowds, traffic & architecture math",
+    "places": [
+      "IN",
+      "US",
+      "EU",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sun_wm2": 800,
+  "roofs": [
+    {
+      "label": "Black asphalt tar",
+      "alpha": 0.08
+    },
+    {
+      "label": "Dark shingle",
+      "alpha": 0.15
+    },
+    {
+      "label": "Weathered concrete",
+      "alpha": 0.3
+    },
+    {
+      "label": "Terracotta tile",
+      "alpha": 0.42
+    },
+    {
+      "label": "Cool white coating",
+      "alpha": 0.75
+    }
+  ]
+}

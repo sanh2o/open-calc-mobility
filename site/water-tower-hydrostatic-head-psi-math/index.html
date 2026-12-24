@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Water Tower Height → Tap PSI Math</title>
+<meta name="description" content="Why are municipal water towers ALWAYS perched 30–50 meters above the rooftops they serve?">
+<meta property="og:title" content="Water Tower Height → Tap PSI Math">
+<meta property="og:description" content="Why are municipal water towers ALWAYS perched 30–50 meters above the rooftops they serve?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #549 · Urban oddities, crowds, traffic &amp; architecture math · HydroAuditSeries · US · CA · IN · GLOBAL</div>
+  <h1>Why are municipal water towers ALWAYS perched 30–50 meters above the rooftops they serve?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Tap pressure (psi) vs tank height above faucet (m)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard residential sweet spot: 40–60 psi (2.8–4.1 bar); &gt; 80 psi needs pressure-reducing valves.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Hydrostatic tap pressure across tower elevations</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>A water tower is literally a giant concrete-and-steel gravity battery! Pumps top it up lazily off-peak; whenever 10,000 people flush toilets or fire hydrants open simultaneously, pure gravity delivers rock-steady psi with zero latency.</p><p>Every 10 meters of height adds almost exactly 1 atmosphere (~1 bar = 14.2 psi)!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Top-floor apartments directly below a rooftop tank only get ~3–5 psi (~2–3 m head) — hence weak drizzle showers without booster pumps.</li><li>Ideal tank-to-tap height is 28–45 m for crisp 40–65 psi.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { pressureKpa, pressurePsi, energyKwh } from './js/model.js';
+renderChrome({"brandMain": "9.81 kPa / m", "brandSub": "Tap Pressure Math", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.heights_m.map(h => ({ h, psi: pressurePsi(h), bar: pressureKpa(h) / 100, kwh: energyKwh(h, 1000) }));
+document.getElementById('thesis').innerHTML = `Every <strong>10 meters</strong> of elevation adds <strong>14.2 psi</strong>. A classic <strong>35 m water tower</strong> delivers a crisp <strong>${fmt.n(rows[3].psi, 1)} psi</strong> with zero grid power — and 1,000 m³ perched there stores <strong>${fmt.n(rows[3].kwh, 0)} kWh</strong> of pure gravity!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(rows[0].psi, 1)} psi</b><span>3 m top floor</span></div><div class="kpi warn"><b>${fmt.n(rows[2].psi, 0)} psi</b><span>20 m mid tank</span></div><div class="kpi good"><b>${fmt.n(rows[3].psi, 0)} psi</b><span>35 m town tower</span></div><div class="kpi bad"><b>${fmt.n(rows[5].psi, 0)} psi</b><span>65 m (needs PRV)</span></div>`;
+const W = 680, H = 215, sx = scale(0, 70, 56, W - 26), sy = scale(0, 100, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('rect', { x: 56, y: sy(60), width: W - 82, height: sy(40) - sy(60), fill: COL.sageS, opacity: 0.7 }, g);
+text(g, W - 30, sy(50) + 4, '40–60 psi sweet spot', { 'text-anchor': 'end', fill: COL.sage, 'font-size': 9.8 });
+svg('path', { d: `M${sx(0)},${sy(0)} L${sx(65)},${sy(pressurePsi(65))}`, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.h), cy: sy(r.psi), r: 5, fill: COL.ochre }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Height (m)</th><th class="n">PSI</th><th class="n">Bar</th><th class="n">1,000 m³ kWh</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.h} m</td><td class="n">${fmt.n(r.psi, 1)}</td><td class="n">${fmt.n(r.bar, 2)}</td><td class="n">${fmt.n(r.kwh, 0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

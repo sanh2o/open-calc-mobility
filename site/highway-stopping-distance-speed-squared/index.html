@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Stopping Distance: Double Speed = 4× Brake</title>
+<meta name="description" content="If you bump highway speed just 20% (100 → 120 km/h), why does your emergency braking zone blow up by +44%?">
+<meta property="og:title" content="Stopping Distance: Double Speed = 4× Brake">
+<meta property="og:description" content="If you bump highway speed just 20% (100 → 120 km/h), why does your emergency braking zone blow up by +44%?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #668 · Quirky transportation, aviation, trains &amp; logistics paradoxes · MargaGrid · GLOBAL · IN · CA · US</div>
+  <h1>If you bump highway speed just 20% (100 → 120 km/h), why does your emergency braking zone blow up by +44%?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total stopping distance (m) by speed (km/h) on dry vs wet pavement</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard g = 9.81 m/s²; perception-reaction t = 1.5 s; μ dry ≈ 0.70, wet ≈ 0.35, ice ≈ 0.15.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Reaction + braking stopping distance (dry μ=0.70 vs wet μ=0.35)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Even scarier than distance is <strong>impact speed</strong>: if a car stops cleanly from 50 km/h, a driver entering the exact same block at 70 km/h hits the pedestrian at **~50 km/h** — still near full speed!</p><p>That&#x27;s why cutting urban zones from 50 → 30 km/h slashes pedestrian fatality risk dramatically.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Use the 3-second rule on dry roads and 6+ seconds on rain-slick asphalt — time gap scales automatically with speed.</li><li>Remember worn tires cut wet friction μ sharply via hydroplaning.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { stopDistM } from './js/model.js';
+renderChrome({"brandMain": "d = v·t + v²/(2μg)", "brandSub": "Stopping Wall", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.speeds.map(v => ({ v, dry: stopDistM(v, 0.70), wet: stopDistM(v, 0.35), ice: stopDistM(v, 0.15) }));
+document.getElementById('thesis').innerHTML = `At <strong>100 km/h</strong>, dry pavement demands <strong>${fmt.n(rows[3].dry, 0)} m</strong> to stop — rain doubles braking to <strong>${fmt.n(rows[3].wet, 0)} m</strong>, and black ice explodes past <strong>${fmt.n(rows[3].ice, 0)} m</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].dry, 0)} m</b><span>30 km/h dry</span></div><div class="kpi warn"><b>${fmt.n(rows[1].dry, 0)} m</b><span>50 km/h dry</span></div><div class="kpi bad"><b>${fmt.n(rows[3].dry, 0)} m</b><span>100 km/h dry</span></div><div class="kpi bad"><b>${fmt.n(rows[3].wet, 0)} m</b><span>100 km/h wet</span></div>`;
+const W = 680, H = 205, sx = scale(25, 145, 56, W - 26), sy = scale(0, 290, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.v)},${sy(r.wet)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.v)},${sy(r.dry)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Speed</th><th class="n">Dry (0.70)</th><th class="n">Wet (0.35)</th><th class="n">Ice (0.15)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.v} km/h</td><td class="n">${fmt.n(r.dry, 1)} m</td><td class="n">${fmt.n(r.wet, 1)} m</td><td class="n">${fmt.n(r.ice, 1)} m</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

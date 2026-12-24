@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Parking Lot Geometry: 45° vs 60° vs 90°</title>
+<meta name="description" content="Sweep stall angle (30–90°) and lot size (m²)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #544 · Urban oddities, crowds, traffic &amp; architecture math</div>
+  <h1>Sweep stall angle (30–90°) and lot size (m²)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Stall angle (°) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="30" max="90" step="5" value="60"></div>
+<div class="ctl"><label>Lot area (m²) <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="500" max="5000" step="250" value="1000"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Total cars fitting inside lot across angles</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { areaPerCarM2, carsPer1000M2 } from './js/model.js';
+renderChrome({"brandMain": "90° vs 45°", "brandSub": "Stall Geometry", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra = document.getElementById('r-a'), rl = document.getElementById('r-l');
+function render() {
+  const a = +ra.value, area = +rl.value;
+  const aisle = a === 90 ? 7.0 : 3.5 + (a - 30) * 0.04;
+  const cap = Math.floor((area / 1000) * carsPer1000M2(a, aisle)), m2 = areaPerCarM2(a, aisle);
+  document.getElementById('l-a').textContent = `${a}°`;
+  document.getElementById('l-l').textContent = `${area.toLocaleString()} m²`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${cap} cars</b><span>Total capacity</span></div><div class="kpi"><b>${fmt.n(m2, 1)} m²</b><span>Area per bay</span></div><div class="kpi warn"><b>${fmt.n(aisle, 1)} m</b><span>Aisle width</span></div><div class="kpi"><b>${a >= 85 ? 'Two-way' : 'One-way'}</b><span>Traffic</span></div>`;
+  document.getElementById('cc-note').textContent = `Compare module density only — pillars and entry ramps trim real garage yield ~10–15%.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(30, 90, 48, W - 24), sy = scale(0, (area / 1000) * 52, 155, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let d = 30; d <= 90; d += 5) { const ai = d === 90 ? 7.0 : 3.5 + (d - 30) * 0.04; pts.push(`${d === 30 ? 'M' : 'L'}${sx(d)},${sy((area / 1000) * carsPer1000M2(d, ai))}`); }
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(a), cy: sy(cap), r: 6, fill: COL.ochre, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[ra, rl].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

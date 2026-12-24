@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 670,
+    "slug": "container-stacking-teu-ship-stability-gm",
+    "title": "Mega-Ship Stability: Metacentric Height GM",
+    "question": "How can a steel container ship stack 10 boxes high above the deck without flipping straight upside down in a storm?",
+    "parent": "ChokepointAtlas",
+    "section": "AU",
+    "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "kgs": [
+    15,
+    17,
+    18.5,
+    19.5,
+    19.9,
+    20.5
+  ]
+}

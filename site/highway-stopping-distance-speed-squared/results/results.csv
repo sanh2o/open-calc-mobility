@@ -1,0 +1,7 @@
+index,study_num,slug,param,value
+1,668,highway-stopping-distance-speed-squared,speeds,30
+2,668,highway-stopping-distance-speed-squared,speeds,50
+3,668,highway-stopping-distance-speed-squared,speeds,70
+4,668,highway-stopping-distance-speed-squared,speeds,100
+5,668,highway-stopping-distance-speed-squared,speeds,120
+6,668,highway-stopping-distance-speed-squared,speeds,140

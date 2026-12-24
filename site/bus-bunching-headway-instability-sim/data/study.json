@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "num": 550,
+    "slug": "bus-bunching-headway-instability-sim",
+    "title": "Why Three Buses Always Arrive Together",
+    "question": "If city buses start spaced evenly 10 minutes apart, why do three always show up bumper-to-bumper?",
+    "parent": "MargaGrid",
+    "section": "AI",
+    "section_name": "Urban oddities, crowds, traffic & architecture math",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "GB",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "base_headway": 10,
+  "init_lag": 1.0,
+  "alpha": 0.25,
+  "stops": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12
+  ]
+}

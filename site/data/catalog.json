@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "sanh2o/open-calc-mobility",
   "theme": "Mobility & cities",
-  "title": "Mobility & Cities Studies (22)",
-  "count": 22,
+  "title": "Mobility & Cities Studies (42)",
+  "count": 42,
   "studies": [
     {
       "num": 101,
@@ -545,6 +545,538 @@
       "tone": "terra",
       "status": "staged",
       "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 541,
+      "slug": "phantom-traffic-jam-wave-speed-math",
+      "chunk": 45,
+      "section": "AI",
+      "section_name": "Urban oddities, crowds, traffic & architecture math",
+      "title": "Phantom Traffic Jam Shockwave Speed",
+      "question": "With zero crashes or lane closures, how fast does a single tap on the brakes ripple backward through highway traffic?",
+      "hook": "Lighthill–Whitham–Richards (LWR) shockwave math w = Δq/Δk shows braking waves propagate *backward*",
+      "key_stat": "Lighthill–Whitham–Richards (LWR) shockwave math w = Δq/Δk shows braking waves propagate *backward* at ~15–20 km/h regardless of whether cars creep forward — turning one tiny flinch into a kilometer-long phantom jam!",
+      "blurb": "Exact LWR kinematic shockwave speed w = (q₂ − q₁) / (k₂ − k₁) using Greenshields fundamental traffic diagram.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 542,
+      "slug": "pedestrian-crowd-crush-density-wall",
+      "chunk": 45,
+      "section": "AI",
+      "section_name": "Urban oddities, crowds, traffic & architecture math",
+      "title": "Crowd Crush Density Cliff (ppl/m²)",
+      "question": "At how many humans per square meter does a walking crowd suddenly behave like a crushing fluid?",
+      "hook": "Fruin’s crowd-safety scale shows free walking stalls past 2.0 ppl/m², involuntary contact starts at",
+      "key_stat": "Fruin’s crowd-safety scale shows free walking stalls past 2.0 ppl/m², involuntary contact starts at 4.0 ppl/m², and crowd-crush fluid waves erupt past 5–6 ppl/m² — where ribs absorb hundreds of kilograms!",
+      "blurb": "Fruin / Helbing crowd-density safety model computing walking speed collapse and total headcount inside a plaza or exit bottleneck.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "JP"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 543,
+      "slug": "public-restroom-queue-gender-parity-math",
+      "chunk": 45,
+      "section": "AI",
+      "section_name": "Urban oddities, crowds, traffic & architecture math",
+      "title": "Restroom Queue Parity: Equal Area Fails",
+      "question": "If a concert hall splits floor area 50/50 between men’s and women’s restrooms, why is one line 5× longer?",
+      "hook": "Urinal spacing fits ~30% more fixtures per m², AND average stall dwell is ~2× longer (illustrative",
+      "key_stat": "Urinal spacing fits ~30% more fixtures per m², AND average stall dwell is ~2× longer (illustrative 90 s vs 45 s)! Under M/M/c queueing math, equal floor space produces a brutal 5–10× wait-time asymmetry!",
+      "blurb": "Erlang-C multi-server queueing wait-time calculator proving why true 'potty parity' requires ~2:1 stall counts, not 50/50 square footage.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 544,
+      "slug": "parking-lot-angle-45-vs-90-capacity-math",
+      "chunk": 45,
+      "section": "AI",
+      "section_name": "Urban oddities, crowds, traffic & architecture math",
+      "title": "Parking Lot Geometry: 45° vs 60° vs 90°",
+      "question": "Why do big Costco/mall lots love 90° parking while tight downtowns use 45° or 60° diagonal stalls?",
+      "hook": "Standard 2.6 m × 5.2 m stalls show 90° fits the MOST cars per module (~3.1 cars per 100 m²) thanks",
+      "key_stat": "Standard 2.6 m × 5.2 m stalls show 90° fits the MOST cars per module (~3.1 cars per 100 m²) thanks to shared two-way aisles — while 45° trades ~16% capacity for effortless one-way pull-in!",
+      "blurb": "Exact parking-module geometry comparing stall pitch w/sin(θ), row depth, one-way/two-way aisle width, and net m² per parked car.",
+      "parent": "MargaGrid",
+      "places": [
+        "US",
+        "CA",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 545,
+      "slug": "sidewalk-width-platooning-capacity-math",
+      "chunk": 45,
+      "section": "AI",
+      "section_name": "Urban oddities, crowds, traffic & architecture math",
+      "title": "Sidewalk vs Car-Lane People Capacity",
+      "question": "How many MORE humans per hour fit down one 3-meter sidewalk than one 3-meter car lane?",
+      "hook": "One 3 m urban car lane moves ~1,200–1,800 people/hour (1.2 occupants/car). One 3 m sidewalk moves",
+      "key_stat": "One 3 m urban car lane moves ~1,200–1,800 people/hour (1.2 occupants/car). One 3 m sidewalk moves ~9,000+ pedestrians/hour smoothly — roughly 6–8× more humans per meter of street width!",
+      "blurb": "Compares hourly person-throughput across urban car lanes, bus lanes, bike lanes, and pedestrian sidewalks (NACTO / HCM benchmarks).",
+      "parent": "NagaraAtlas",
+      "places": [
+        "IN",
+        "JP",
+        "EU",
+        "US"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 546,
+      "slug": "elevator-lobby-wait-tall-building-core",
+      "chunk": 45,
+      "section": "AI",
+      "section_name": "Urban oddities, crowds, traffic & architecture math",
+      "title": "Why Skyscrapers Hit an Elevator Wall",
+      "question": "Why can’t architects just stack 200 office floors on a normal lot without filling the ground floor with elevators?",
+      "hook": "Floor count raises BOTH demand AND shaft footprint per elevator: going from 10 to 80 floors",
+      "key_stat": "Floor count raises BOTH demand AND shaft footprint per elevator: going from 10 to 80 floors balloons required elevator shafts from ~2% to ~25–35% of the lobby — until sky-lobbies split the building into stacked towers!",
+      "blurb": "Approximates elevator shaft core fraction as building height scales, contrasting single-zone shafts against express sky-lobby zoning.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "US",
+        "JP",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 547,
+      "slug": "urban-heat-island-albedo-roof-delta",
+      "chunk": 45,
+      "section": "AI",
+      "section_name": "Urban oddities, crowds, traffic & architecture math",
+      "title": "Black Tar vs Cool White Roof Heat Audit",
+      "question": "How many watts per square meter of brutal noon sun does painting a black roof white bounce straight back to space?",
+      "hook": "Black asphalt (albedo 0.08) soaks up 736 W/m² of an 800 W/m² noon sun, baking rooftops past 65–70",
+      "key_stat": "Black asphalt (albedo 0.08) soaks up 736 W/m² of an 800 W/m² noon sun, baking rooftops past 65–70 °C! Cool reflective white (albedo 0.75) reflects 600 W/m² — rejecting 536 W/m² before it touches the AC!",
+      "blurb": "Absorbed solar flux (1 − α)·I_sun comparing black tar, dark shingles, concrete, terracotta, and white cool-roof coatings.",
+      "parent": "NagaraAtlas",
+      "places": [
+        "IN",
+        "US",
+        "EU",
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 548,
+      "slug": "street-grid-manhattan-vs-euclidean-ratio",
+      "chunk": 45,
+      "section": "AI",
+      "section_name": "Urban oddities, crowds, traffic & architecture math",
+      "title": "Manhattan Grid Detour: 4/π = 1.273×",
+      "question": "If you walk across a perfectly square Manhattan street grid at random, how much extra distance do blocks add?",
+      "hook": "Worst-case 45° diagonal costs √2 = 1.414× (+41.4% extra). Averaged uniformly across all compass",
+      "key_stat": "Worst-case 45° diagonal costs √2 = 1.414× (+41.4% extra). Averaged uniformly across all compass headings, a square grid adds exact 4/π = 1.273× (+27.3%) detour — zero traffic needed!",
+      "blurb": "Exact L₁/L₂ Manhattan-vs-crow-flies ratio |cos θ| + |sin θ| comparing random headings, worst-case 45° diagonal, and ring-radial cities.",
+      "parent": "MargaGrid",
+      "places": [
+        "US",
+        "IN",
+        "JP",
+        "EU"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 549,
+      "slug": "water-tower-hydrostatic-head-psi-math",
+      "chunk": 45,
+      "section": "AI",
+      "section_name": "Urban oddities, crowds, traffic & architecture math",
+      "title": "Water Tower Height → Tap PSI Math",
+      "question": "Why are municipal water towers ALWAYS perched 30–50 meters above the rooftops they serve?",
+      "hook": "Pure gravity converts height straight into pressure: 1 meter of water = 9.81 kPa (0.098 bar = 1.42",
+      "key_stat": "Pure gravity converts height straight into pressure: 1 meter of water = 9.81 kPa (0.098 bar = 1.42 psi). A 35 m tower delivers 50 psi (3.4 bar) smoothly to every faucet — even during a total grid blackout!",
+      "blurb": "Exact hydrostatic head P = ρgh converting overhead tank elevation into kPa, bar, psi, and blackout backup energy storage (kWh).",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "US",
+        "CA",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 550,
+      "slug": "bus-bunching-headway-instability-sim",
+      "chunk": 45,
+      "section": "AI",
+      "section_name": "Urban oddities, crowds, traffic & architecture math",
+      "title": "Why Three Buses Always Arrive Together",
+      "question": "If city buses start spaced evenly 10 minutes apart, why do three always show up bumper-to-bumper?",
+      "hook": "Positive feedback destroys equal headways: with boarding-delay gain α = 0.25, a tiny 1-minute delay",
+      "key_stat": "Positive feedback destroys equal headways: with boarding-delay gain α = 0.25, a tiny 1-minute delay grows exponentially as (1 + α)ⁿ — collapsing a 10 min gap into 14.9 vs 5.1 min in just 10 stops!",
+      "blurb": "Discrete headway-instability simulation h_{n+1} = h_n + α·(h_n − h₀) demonstrating why even schedules self-destruct without active holding.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "GB",
+        "US"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 661,
+      "slug": "elevator-look-vs-fcfs-shaft-travel-ratio",
+      "chunk": 57,
+      "section": "AU",
+      "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+      "title": "Elevator Dispatch: FCFS Wastes 5× Travel",
+      "question": "Why does an elevator refuse to go straight to people in exact button-press order — and how many floors does sweeping save?",
+      "hook": "Serving the exact same 8 calls [2, 18, 4, 19, 3, 17, 5, 16] from floor 1: naive FCFS thrashes 99",
+      "key_stat": "Serving the exact same 8 calls [2, 18, 4, 19, 3, 17, 5, 16] from floor 1: naive FCFS thrashes 99 total floors back and forth — sorted LOOK sweep visits them all in exact 18 floors (5.5× less travel & energy)!",
+      "blurb": "Exact discrete shaft-travel simulator comparing naive FCFS vs sorted LOOK/SCAN elevator dispatch.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 662,
+      "slug": "jet-stream-eastbound-vs-westbound-time-tax",
+      "chunk": 57,
+      "section": "AU",
+      "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+      "title": "Jet Stream Asymmetry: Wind Always Hurts Roundtrip",
+      "question": "Why does flying New York → London take 6 hours while London → New York takes 7.5 — and why does wind ALWAYS add roundtrip time?",
+      "hook": "Tailwinds never fully repay headwinds! On 5,560 km at 880 km/h airspeed with a 120 km/h jet stream",
+      "key_stat": "Tailwinds never fully repay headwinds! On 5,560 km at 880 km/h airspeed with a 120 km/h jet stream, eastbound takes 5.56 h and westbound 7.32 h (+1.76 h gap) — making the roundtrip 1.9% slower than zero wind!",
+      "blurb": "Exact harmonic-mean wind penalty proof comparing eastbound, westbound, and roundtrip flight durations.",
+      "parent": "ApronSim",
+      "places": [
+        "US",
+        "EU",
+        "JP",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 663,
+      "slug": "high-speed-rail-vs-flight-door-to-door-km",
+      "chunk": 57,
+      "section": "AU",
+      "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+      "title": "High-Speed Rail vs Flight Crossover Distance",
+      "question": "If an airplane cruises 2.7× faster than a bullet train, why does rail STILL beat flying door-to-door up to ~960 km?",
+      "hook": "City-center boarding beats airport security by ~2 full hours (30 min vs 150 min overhead)! At 300",
+      "key_stat": "City-center boarding beats airport security by ~2 full hours (30 min vs 150 min overhead)! At 300 km/h HSR vs 800 km/h jet, exact door-to-door crossover lands at 960 km (Mumbai–Ahmedabad, Paris–Marseille, Tokyo–Osaka all belong to rail!).",
+      "blurb": "Door-to-door travel-time crossover solver comparing high-speed rail vs commercial flights including terminal overhead.",
+      "parent": "MumbaiRailSim",
+      "places": [
+        "IN",
+        "JP",
+        "EU",
+        "US"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 664,
+      "slug": "zipper-merge-late-vs-early-lane-queue",
+      "chunk": 57,
+      "section": "AU",
+      "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+      "title": "Zipper Merge: Why Late Mergers Are Right",
+      "question": "When a highway lane closes ahead, why do DOT traffic engineers beg drivers to use BOTH lanes right up to the cones?",
+      "hook": "Both strategies drain through the single bottleneck at the exact same rate — yet early merging",
+      "key_stat": "Both strategies drain through the single bottleneck at the exact same rate — yet early merging wastes an entire lane, doubling physical queue backup length (+100%!) and blocking upstream highway exits twice as fast!",
+      "blurb": "Geometric queue-length simulator comparing 1-lane early merge vs balanced 2-lane zipper merge at identical bottleneck capacity.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CA",
+        "EU"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 665,
+      "slug": "ev-regenerative-braking-hill-roundtrip-cap",
+      "chunk": 57,
+      "section": "AU",
+      "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+      "title": "EV Regen Braking: Can a Hill Pay Itself Back?",
+      "question": "If an EV climbs a 1,000 m mountain pass and rolls right back down using regen braking, how much of that climb energy returns?",
+      "hook": "Second-Law reality caps roundtrip recovery strictly at η_up × η_regen! At 90% drive efficiency and",
+      "key_stat": "Second-Law reality caps roundtrip recovery strictly at η_up × η_regen! At 90% drive efficiency and 70% regen recovery, climbing 1,000 m (2,000 kg EV = 6.06 kWh drawn) yields back 3.81 kWh — a 37% roundtrip loss even with zero air drag!",
+      "blurb": "Exact potential-energy roundtrip ledger tracking EV battery draw climbing vs regenerative braking return.",
+      "parent": "UrbanAVSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CA"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 666,
+      "slug": "cargo-drone-vs-van-last-mile-energy-cliff",
+      "chunk": 57,
+      "section": "AU",
+      "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+      "title": "Delivery Drone vs Electric Van Energy Crossover",
+      "question": "Can a nimble quadcopter drone beat an electric delivery van on energy per package — or does batching 100 parcels crush drones?",
+      "hook": "Illustrative last-mile audit (Stolaroff et al. 2018): a drone burns ~0.12 kWh per light solo drop",
+      "key_stat": "Illustrative last-mile audit (Stolaroff et al. 2018): a drone burns ~0.12 kWh per light solo drop, while a 40 km electric van route burns ~10 kWh total. Batch 100 stops together and the van drops to 0.10 kWh/parcel — beating drones!",
+      "blurb": "Last-mile energy-per-package crossover comparing solo quadcopter flights against multi-stop electric delivery vans.",
+      "parent": "CanadaLogisticsSim",
+      "places": [
+        "US",
+        "CA",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 667,
+      "slug": "train-steel-wheel-rolling-resistance-edge",
+      "chunk": 57,
+      "section": "AU",
+      "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+      "title": "Steel-on-Steel Magic: 10× Less Rolling Drag",
+      "question": "Why can one single freight locomotive haul 4,000 tonnes effortlessly on steel rails — where rubber truck tires burn mountains of diesel?",
+      "hook": "Deforming rubber wastes energy every rotation! Rolling coefficient C_rr: steel wheel on rail ≈",
+      "key_stat": "Deforming rubber wastes energy every rotation! Rolling coefficient C_rr: steel wheel on rail ≈ 0.001, heavy truck tire ≈ 0.007 (7× higher!), car tire ≈ 0.012 (12×), and dry beach sand ≈ 0.150 (150×)!",
+      "blurb": "Rolling-resistance force F_rr = C_rr·m·g and power comparison across steel rails, asphalt, gravel, and sand.",
+      "parent": "MumbaiRailSim",
+      "places": [
+        "IN",
+        "CA",
+        "EU",
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 668,
+      "slug": "highway-stopping-distance-speed-squared",
+      "chunk": 57,
+      "section": "AU",
+      "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+      "title": "Stopping Distance: Double Speed = 4× Brake",
+      "question": "If you bump highway speed just 20% (100 → 120 km/h), why does your emergency braking zone blow up by +44%?",
+      "hook": "Reaction distance grows linearly (v·t), but kinetic energy brakes as v²/(2μg)! On dry asphalt (μ =",
+      "key_stat": "Reaction distance grows linearly (v·t), but kinetic energy brakes as v²/(2μg)! On dry asphalt (μ = 0.70, 1.5 s reaction), 100 km/h takes 98 m — on wet rain (μ = 0.35), it jumps straight to 154 m (1.5 football pitches!)",
+      "blurb": "Exact physics stopping distance combining perception-reaction (v·t) plus friction braking (v²/2μg) on dry, wet, and icy roads.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CA",
+        "US"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 669,
+      "slug": "green-wave-traffic-signal-offset-speed",
+      "chunk": 57,
+      "section": "AU",
+      "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+      "title": "Green Wave: Exact Speed to Never Hit Red",
+      "question": "Why does racing 15 km/h over the speed limit down a synchronized avenue trap you at EVERY single red light?",
+      "hook": "Traffic engineers stagger successive green lights by exact Δt = L / v_design! With 400 m blocks",
+      "key_stat": "Traffic engineers stagger successive green lights by exact Δt = L / v_design! With 400 m blocks timed at 45 km/h (32.0 s offset), speeding at 60 km/h puts you at each light 8 seconds EARLY — staring straight at red!",
+      "blurb": "Exact signal-coordination offset calculator translating block length and green-wave design speed into arrival error.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 670,
+      "slug": "container-stacking-teu-ship-stability-gm",
+      "chunk": 57,
+      "section": "AU",
+      "section_name": "Quirky transportation, aviation, trains & logistics paradoxes",
+      "title": "Mega-Ship Stability: Metacentric Height GM",
+      "question": "How can a steel container ship stack 10 boxes high above the deck without flipping straight upside down in a storm?",
+      "hook": "Initial stability depends strictly on metacentric height GM = KM − KG: stack heavy containers high",
+      "key_stat": "Initial stability depends strictly on metacentric height GM = KM − KG: stack heavy containers high and KG climbs toward KM, collapsing the righting arm GZ = GM·sin(θ)! Hit GM ≤ 0 and even a tiny wave rolls the ship past no return!",
+      "blurb": "Exact initial naval stability model computing GM = KM − KG and righting arm GZ = GM · sin(θ) across cargo CG heights.",
+      "parent": "ChokepointAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
       "tab_labels": [
         "Overview",
         "Calculator",

@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Delivery Drone vs Electric Van Energy Crossover</title>
+<meta name="description" content="Can a nimble quadcopter drone beat an electric delivery van on energy per package — or does batching 100 parcels crush drones?">
+<meta property="og:title" content="Delivery Drone vs Electric Van Energy Crossover">
+<meta property="og:description" content="Can a nimble quadcopter drone beat an electric delivery van on energy per package — or does batching 100 parcels crush drones?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #666 · Quirky transportation, aviation, trains &amp; logistics paradoxes · CanadaLogisticsSim · US · CA · IN · GLOBAL</div>
+  <h1>Can a nimble quadcopter drone beat an electric delivery van on energy per package — or does batching 100 parcels crush drones?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Energy per parcel (kWh): Electric van route (10 kWh) vs Drone (0.12 kWh)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative order-of-magnitude model inspired by Stolaroff et al. (2018) Nature Communications.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">kWh per parcel delivered vs route stop density</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>For ONE urgent medicine bottle flying 8 km to a remote cabin, a drone beats hauling a 2.5-ton metal van hands down!</p><p>Inside dense apartment blocks where one van drops 150 parcels in 40 km, sharing that battery across 150 boxes makes drones lose decisively!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Crossover stops N* = E_van_route / E_drone_drop (here 10 / 0.12 ≈ 83 parcels!).</li><li>Heavy cargo crushes drones even harder because hover power scales super-linearly with payload mass.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { vanKwhPerPkg, crossoverStops } from './js/model.js';
+renderChrome({"brandMain": "E_van / N vs E_drone", "brandSub": "Drone vs Van", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.stops.map(n => ({ n, v: vanKwhPerPkg(n, 10), d: 0.12 }));
+document.getElementById('thesis').innerHTML = `For <strong>1 urgent drop</strong>, a drone beats an electric van by <strong>83×</strong>! Once a van batches past <strong>${fmt.n(crossoverStops(), 0)} parcels</strong> (e.g., 120 drops = <strong>${fmt.n(rows[5].v, 3)} kWh/pkg</strong>), the van wins decisively!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>10.0 kWh</b><span>1-drop van</span></div><div class="kpi warn"><b>0.12 kWh</b><span>Solo drone</span></div><div class="kpi"><b>83 stops</b><span>Crossover N*</span></div><div class="kpi good"><b>0.05 kWh</b><span>200-drop van</span></div>`;
+const W = 680, H = 205, sx = scale(0, 210, 56, W - 26), sy = scale(0, 0.5, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(0.12), x2: W - 26, y2: sy(0.12), stroke: COL.terra, 'stroke-dasharray': '5 3', 'stroke-width': 2 }, g);
+const pts = []; for (let n = 20; n <= 200; n += 10) pts.push(`${n === 20 ? 'M' : 'L'}${sx(n)},${sy(vanKwhPerPkg(n, 10))}`);
+svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Stops / Route</th><th class="n">Van kWh/pkg</th><th class="n">Drone kWh/pkg</th><th class="n">Winner</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.n}</td><td class="n">${r.v.toFixed(3)}</td><td class="n">0.120</td><td class="n">${r.v < 0.12 ? 'Van' : 'Drone'}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

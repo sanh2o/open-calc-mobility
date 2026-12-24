@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Zipper Merge: Why Late Mergers Are Right</title>
+<meta name="description" content="When a highway lane closes ahead, why do DOT traffic engineers beg drivers to use BOTH lanes right up to the cones?">
+<meta property="og:title" content="Zipper Merge: Why Late Mergers Are Right">
+<meta property="og:description" content="When a highway lane closes ahead, why do DOT traffic engineers beg drivers to use BOTH lanes right up to the cones?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #664 · Quirky transportation, aviation, trains &amp; logistics paradoxes · MargaGrid · GLOBAL · US · CA · EU</div>
+  <h1>When a highway lane closes ahead, why do DOT traffic engineers beg drivers to use BOTH lanes right up to the cones?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Physical backup length (km) for N waiting cars: Early vs Zipper</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Assumes 7.5 m effective bumper-to-bumper jam spacing per vehicle.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Queue backup length by number of queued vehicles</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Moral outrage (&#x27;that jerk cut in line!&#x27;) literally doubles highway traffic jams! Empty asphalt in front of a lane closure is wasted storage capacity.</p><p>Zipper merge keeps both lanes moving at identical speed — eliminating dangerous 60 km/h speed gaps between stopped and flying lanes.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>In congested stop-and-go merges, fill both lanes evenly and alternate 1-for-1 right at the cone point.</li><li>In light free-flowing traffic, merging early smoothly avoids sudden braking.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { backupKm } from './js/model.js';
+renderChrome({"brandMain": "L_zip = ½ · L_early", "brandSub": "Zipper Merge", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.cars.map(n => ({ n, e: backupKm(n, 1), z: backupKm(n, 2) }));
+document.getElementById('thesis').innerHTML = `With <strong>400 waiting cars</strong>, early merging spills <strong>${fmt.n(rows[3].e, 1)} km</strong> down the highway — filling both lanes via <strong>zipper merge</strong> slashes the backup exact in HALF to <strong>${fmt.n(rows[3].z, 1)} km</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>3.0 km</b><span>400 cars early</span></div><div class="kpi good"><b>1.5 km</b><span>400 cars zipper</span></div><div class="kpi bad"><b>6.0 km</b><span>800 cars early</span></div><div class="kpi good"><b>−50%</b><span>Roadway saved</span></div>`;
+const W = 680, H = 205, sx = scale(0, 840, 56, W - 26), sy = scale(0, 6.5, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.n)},${sy(r.e)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.n)},${sy(r.z)}`).join(' '), fill: 'none', stroke: COL.sage, 'stroke-width': 2.5 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Queued Cars</th><th class="n">Early (1 lane)</th><th class="n">Zipper (2 lanes)</th><th class="n">Km Saved</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.n}</td><td class="n">${fmt.n(r.e, 2)} km</td><td class="n">${fmt.n(r.z, 2)} km</td><td class="n">${fmt.n(r.e - r.z, 2)} km</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

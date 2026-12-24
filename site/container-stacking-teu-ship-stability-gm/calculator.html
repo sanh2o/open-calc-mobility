@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Mega-Ship Stability: Metacentric Height GM</title>
+<meta name="description" content="Dial cargo center-of-gravity KG (m) and storm heel angle (°)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #670 · Quirky transportation, aviation, trains &amp; logistics paradoxes</div>
+  <h1>Dial cargo center-of-gravity KG (m) and storm heel angle (°)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Center of gravity KG (m) <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="14" max="21" step="0.2" value="18.2"></div>
+<div class="ctl"><label>Heel angle θ (°) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="5" max="30" step="1" value="15"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Righting lever GZ across heel angles 0°–30°</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { metaGM, rightingGZ } from './js/model.js';
+renderChrome({"brandMain": "GZ = GM · sin(θ)", "brandSub": "Ship Capsize GM", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rk = document.getElementById('r-k'), rt = document.getElementById('r-t');
+function render() {
+  const kg = +rk.value, th = +rt.value, gm = metaGM(kg, 20), gz = rightingGZ(kg, th, 20);
+  document.getElementById('l-k').textContent = `${kg.toFixed(1)} m`;
+  document.getElementById('l-t').textContent = `${th}°`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${gm <= 0 ? 'bad' : gm < 0.15 ? 'warn' : 'good'}"><b>${gm.toFixed(2)} m</b><span>GM height</span></div><div class="kpi ${gz <= 0 ? 'bad' : 'good'}"><b>${gz.toFixed(2)} m</b><span>GZ lever</span></div><div class="kpi"><b>${gm >= 0.15 ? 'PASS' : 'FAIL'}</b><span>IMO 0.15 m</span></div><div class="kpi"><b>20.0 m</b><span>KM hull</span></div>`;
+  document.getElementById('cc-note').textContent = gm <= 0 ? `NEGATIVE GM! Any small wave pushes the ship past stability!` : gm > 3.5 ? `Very stiff — rapid violent snapping rolls can shear cargo lashings.` : `Healthy upright restoring torque.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(0, 30, 48, W - 24), sy = scale(-0.6, 3.2, 155, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 48, y1: sy(0), x2: W - 24, y2: sy(0), stroke: COL.terra, 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }, g);
+  const pts = []; for (let a = 0; a <= 30; a += 2) pts.push(`${a === 0 ? 'M' : 'L'}${sx(a)},${sy(rightingGZ(kg, a, 20))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: gm >= 0 ? COL.teal : COL.terra, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(th), cy: sy(gz), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rk, rt].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

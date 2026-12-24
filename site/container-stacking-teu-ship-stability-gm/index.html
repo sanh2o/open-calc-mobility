@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Mega-Ship Stability: Metacentric Height GM</title>
+<meta name="description" content="How can a steel container ship stack 10 boxes high above the deck without flipping straight upside down in a storm?">
+<meta property="og:title" content="Mega-Ship Stability: Metacentric Height GM">
+<meta property="og:description" content="How can a steel container ship stack 10 boxes high above the deck without flipping straight upside down in a storm?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #670 · Quirky transportation, aviation, trains &amp; logistics paradoxes · ChokepointAtlas · GLOBAL</div>
+  <h1>How can a steel container ship stack 10 boxes high above the deck without flipping straight upside down in a storm?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Righting lever GZ (m) at 15° heel vs center-of-gravity height KG (m)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative Panamax reference KM = 20.0 m; IMO intact stability minimum requires GM ≥ 0.15 m.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Stability regimes from bottom-heavy ballast to capsize risk</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Wait — if huge GM makes a ship super stable, why don&#x27;t captains stack all heavy boxes at the bottom? Because huge GM makes the ship snap back violently (&#x27;stiff ship&#x27;), shearing deck lashings and throwing cargo overboard!</p><p>That&#x27;s why stowage planners thread a golden needle: heavy steel in the hold, light pillows on top, targeting gentle ~1–3 m GM.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Never put heavy loads on top shelves — raising CG hurts BOTH ships and SUV rollover margins identically!</li><li>IMO rules strictly require minimum initial GM ≥ 0.15 m (after free-surface liquid slosh correction).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { metaGM, rightingGZ } from './js/model.js';
+renderChrome({"brandMain": "GZ = GM · sin(θ)", "brandSub": "Ship Capsize GM", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.kgs.map(kg => ({ kg, gm: metaGM(kg, 20), gz: rightingGZ(kg, 15, 20) }));
+document.getElementById('thesis').innerHTML = `With <strong>KM = 20.0 m</strong>, a balanced ship (<strong>KG = 18.5 m</strong>) keeps a safe <strong>GM = 1.50 m</strong> — push heavy boxes high past <strong>20.0 m</strong> and righting arm flips <strong>negative (capsize!)</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>5.0 m</b><span>Stiff (KG=15)</span></div><div class="kpi good"><b>1.5 m</b><span>Sweet (KG=18.5)</span></div><div class="kpi bad"><b>0.1 m</b><span>Below IMO 0.15</span></div><div class="kpi bad"><b>−0.5 m</b><span>UNSTABLE!</span></div>`;
+const W = 680, H = 205, sx = scale(14.5, 21.0, 56, W - 26), sy = scale(-0.3, 1.5, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(0), x2: W - 26, y2: sy(0), stroke: COL.terra, 'stroke-dasharray': '5 3', 'stroke-width': 2 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.kg)},${sy(r.gz)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.kg), cy: sy(r.gz), r: 5, fill: r.gm < 0.15 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">KG (m)</th><th class="n">GM (m)</th><th class="n">GZ @ 15°</th><th>Status</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.kg.toFixed(1)}</td><td class="n">${r.gm.toFixed(2)}</td><td class="n">${r.gz.toFixed(2)} m</td><td>${r.gm <= 0 ? 'CAPSIZE' : r.gm < 0.15 ? 'Fail IMO' : r.gm > 3.5 ? 'Stiff roll' : 'Healthy'}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>
