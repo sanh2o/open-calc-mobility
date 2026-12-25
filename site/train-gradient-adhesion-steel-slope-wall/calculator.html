@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Steel-on-Steel Grade Wall: Why Freight Trains Hate 2% Hills</title>
+<meta name="description" content="Adjust rail gradient and wheel-rail friction μ to size helper locomotives">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #913 · Aviation, Rail, Maritime, Bridges &amp; Traffic Flow Physics</div>
+  <h1>Adjust rail gradient and wheel-rail friction μ to size helper locomotives</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Track grade (%) <span class="v" id="l-g"></span></label><input id="r-g" type="range" min="0" max="8" step="0.1" value="2.0"></div>
+<div class="ctl"><label>Adhesion μ (dry 0.22, wet 0.10) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="0.06" max="0.35" step="0.01" value="0.22"></div>
+<div class="ctl"><label>Trailing freight (tons) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="500" max="6000" step="100" value="3000"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Max trailing multiple vs. track grade (0% → 8%)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { railGradeResistanceN, totalRailResistanceN, maxHaulRatio } from './js/model.js';
+renderChrome({"brandMain": "g·sinθ / μ", "brandSub": "Rail Grade Wall", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rg=document.getElementById('r-g'), rm=document.getElementById('r-m'), rt=document.getElementById('r-t');
+function render() {
+  const grade=+rg.value, mu=+rm.value, freight=+rt.value;
+  const rat=maxHaulRatio(mu,120,grade), locos=Math.ceil(freight/(Math.max(0.1,rat)*120));
+  document.getElementById('l-g').textContent=`${grade.toFixed(1)}%`; document.getElementById('l-m').textContent=mu.toFixed(2); document.getElementById('l-t').textContent=`${freight.toLocaleString()} t`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${rat<10?'bad':'good'}"><b>${rat.toFixed(1)}×</b><span>Haul ratio</span></div><div class="kpi warn"><b>${locos}</b><span>120 t locos needed</span></div><div class="kpi"><b>${Math.round(railGradeResistanceN(grade))} N/t</b><span>Slope drag</span></div><div class="kpi"><b>${Math.round(totalRailResistanceN(grade))} N/t</b><span>Total drag</span></div>`;
+  document.getElementById('cc-note').textContent = `This is why mountain railways bore multi-kilometer base tunnels like Gotthard (57 km) just to stay under 1%!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(0,8,48,W-20), sy=scale(0,100,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let gr=0;gr<=8;gr+=0.2) d+=`${gr===0?'M':'L'}${sx(gr)},${sy(Math.min(100,maxHaulRatio(mu,120,gr)))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(grade),cy:sy(Math.min(100,rat)),r:5.5,fill:COL.terra},g);
+  text(g,W/2,165,'Track grade (0% → 8%)',{'text-anchor':'middle','font-size':10});
+}
+[rg,rm,rt].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

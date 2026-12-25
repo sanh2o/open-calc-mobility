@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 911,
+    "slug": "greenshields-traffic-flow-capacity-cliff",
+    "title": "Greenshields Traffic Parabola: Why Packing More Cars Slows Everyone",
+    "question": "If you cram more cars onto a freeway lane, at what exact density does throughput collapse instead of rise?",
+    "parent": "MargaGrid",
+    "section": "BT",
+    "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "roads": [
+    {
+      "name": "City arterial (50 km/h)",
+      "vf": 50,
+      "kj": 150
+    },
+    {
+      "name": "Urban expressway (80 km/h)",
+      "vf": 80,
+      "kj": 145
+    },
+    {
+      "name": "Freeway lane (100 km/h)",
+      "vf": 100,
+      "kj": 140
+    },
+    {
+      "name": "Autobahn lane (130 km/h)",
+      "vf": 130,
+      "kj": 130
+    },
+    {
+      "name": "Tunnel / bridge (60 km/h)",
+      "vf": 60,
+      "kj": 160
+    },
+    {
+      "name": "Foggy highway (40 km/h)",
+      "vf": 40,
+      "kj": 110
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Bridge Span Physics: Parabolic Sag &amp; Cable Tension Explosion</title>
+<meta name="description" content="Adjust main span, tower sag, and uniform deck load">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #919 · Aviation, Rail, Maritime, Bridges &amp; Traffic Flow Physics</div>
+  <h1>Adjust main span, tower sag, and uniform deck load</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Main span L (m) <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="300" max="2500" step="50" value="1280"></div>
+<div class="ctl"><label>Cable sag f (m) <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="40" max="350" step="5" value="143"></div>
+<div class="ctl"><label>Load w (kN/m) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="150" max="450" step="10" value="300"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Max cable tension vs. sag f (shorter towers make cables explode!)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { horizontalTensionMN, maxCableTensionMN, sagRatio } from './js/model.js';
+renderChrome({"brandMain": "T = wL² / (8f)", "brandSub": "Bridge Tension", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rl=document.getElementById('r-l'), rf=document.getElementById('r-f'), rw=document.getElementById('r-w');
+function render() {
+  const L=+rl.value, f=+rf.value, w=+rw.value;
+  const H=horizontalTensionMN(L,f,w), T=maxCableTensionMN(L,f,w), steelAreaM2=T/700; // 700 MPa working stress
+  document.getElementById('l-l').textContent=`${L} m`; document.getElementById('l-f').textContent=`${f} m`; document.getElementById('l-w').textContent=`${w} kN/m`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${Math.round(T).toLocaleString()} MN</b><span>Max tension T</span></div><div class="kpi"><b>${Math.round(H).toLocaleString()} MN</b><span>Mid-span H</span></div><div class="kpi"><b>1:${(L/f).toFixed(1)}</b><span>Sag ratio</span></div><div class="kpi good"><b>${steelAreaM2.toFixed(2)} m²</b><span>Steel area @700MPa</span></div>`;
+  document.getElementById('cc-note').textContent = `That explains why iconic suspension bridges converge near a 1:9 to 1:11 sag-to-span ratio!`;
+  const host=clear(document.getElementById('cc')), W=560, Hc=180, sx=scale(40,350,48,W-20), maxT=Math.min(3000, Math.max(T*1.6, 500)), sy=scale(0,maxT,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${Hc}`,class:'chart'},host);
+  let d=''; for(let fx=40;fx<=350;fx+=10) d+=`${fx===40?'M':'L'}${sx(fx)},${sy(Math.min(maxT,maxCableTensionMN(L,fx,w)))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(f),cy:sy(Math.min(maxT,T)),r:5.5,fill:COL.terra},g);
+  text(g,W/2,165,'Cable sag f (40 → 350 m)',{'text-anchor':'middle','font-size':10});
+}
+[rl,rf,rw].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

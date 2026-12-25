@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Bridge Span Physics: Parabolic Sag &amp; Cable Tension Explosion</title>
+<meta name="description" content="Why does halving a suspension bridge’s cable sag double the colossal tension inside its main cables?">
+<meta property="og:title" content="Bridge Span Physics: Parabolic Sag &amp; Cable Tension Explosion">
+<meta property="og:description" content="Why does halving a suspension bridge’s cable sag double the colossal tension inside its main cables?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #919 · Aviation, Rail, Maritime, Bridges &amp; Traffic Flow Physics · MargaGrid · GLOBAL · JP · CN · IN</div>
+  <h1>Why does halving a suspension bridge’s cable sag double the colossal tension inside its main cables?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Max main-cable tension (MN) across 6 iconic long-span bridges</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative uniform deck+cable load w ≈ 260–340 kN/m total across both cables.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Span, sag ratio, and main cable tension (MN)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>You can feel this equation in a clothesline: pull it dead flat (f → 0) and even a wet shirt tries to snap the rope! Towers on a 2 km bridge rise taller than skyscrapers purely to buy sag so cables don't tear themselves apart.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>H = w·L² / (8f)</strong> forces tall towers just to keep cable tension survivable.</li><li>Real suspension bridges cluster near a <strong>1:9 to 1:11</strong> sag ratio.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { horizontalTensionMN, maxCableTensionMN, sagRatio } from './js/model.js';
+renderChrome({"brandMain": "T = wL² / (8f)", "brandSub": "Bridge Tension", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const tGG = maxCableTensionMN(1280, 143, 300), tAK = maxCableTensionMN(1991, 233, 340);
+document.getElementById('thesis').innerHTML = `Scaling from a <strong>500 m</strong> span to <strong>2,023 m</strong> (1915 Çanakkale) explodes main-cable pull from ~<strong>${Math.round(maxCableTensionMN(500,90,260))} MN</strong> to <strong>${Math.round(tAK).toLocaleString()} MN</strong> — because tension grows as <strong>L² / (8f)</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>${Math.round(tGG).toLocaleString()} MN</b><span>Golden Gate</span></div><div class="kpi warn"><b>${Math.round(tAK).toLocaleString()} MN</b><span>Akashi Kaikyō</span></div><div class="kpi good"><b>~1:10</b><span>Optimal sag ratio</span></div><div class="kpi bad"><b>L²</b><span>Span scaling</span></div>`;
+const W = 680, H = 220, sy = scale(0, 900, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.bridges.forEach((b, i) => {
+  const t = maxCableTensionMN(b.spanM, b.sagM, b.loadKnM), x = 52 + i * 102;
+  svg('rect', { x, y: Math.max(24, sy(t)), width: 46, height: Math.max(2, 180 - Math.max(24, sy(t))), rx: 3, fill: t > 600 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, b.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, Math.max(24, sy(t)) - 5, `${Math.round(t)}`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Bridge</th><th class="n">Span (m)</th><th class="n">Sag (m)</th><th class="n">Sag/Span</th><th class="n">H (MN)</th><th class="n">T_max (MN)</th></tr></thead><tbody>` + data.bridges.map(b => `<tr><td>${b.name}</td><td class="n">${b.spanM}</td><td class="n">${b.sagM}</td><td class="n">1:${Math.round(1/sagRatio(b.spanM,b.sagM))}</td><td class="n">${horizontalTensionMN(b.spanM,b.sagM,b.loadKnM).toFixed(0)}</td><td class="n">${maxCableTensionMN(b.spanM,b.sagM,b.loadKnM).toFixed(0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

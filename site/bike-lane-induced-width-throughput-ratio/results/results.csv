@@ -1,0 +1,7 @@
+name,widthM,pplHr,occ
+"Solo car lane",3.5,1600,1.2
+"Mixed car + HOV",3.5,2800,2
+"Dedicated bus / BRT",3.5,12000,60
+"Protected bike lane",2,7500,1
+"Sidewalk (walk)",3,18000,1
+"Heavy rail / metro",3.5,50000,1200

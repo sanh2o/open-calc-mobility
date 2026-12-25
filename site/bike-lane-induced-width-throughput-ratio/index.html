@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>People Per Meter-Hour: Why Sidewalks &amp; Bike Lanes Beat Car Lanes</title>
+<meta name="description" content="Per 3.5-meter strip of city street, how many people actually pass through in cars vs. bikes vs. buses vs. metro?">
+<meta property="og:title" content="People Per Meter-Hour: Why Sidewalks &amp; Bike Lanes Beat Car Lanes">
+<meta property="og:description" content="Per 3.5-meter strip of city street, how many people actually pass through in cars vs. bikes vs. buses vs. metro?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #917 · Aviation, Rail, Maritime, Bridges &amp; Traffic Flow Physics · NagaraAtlas · GLOBAL · NL · IN · US</div>
+  <h1>Per 3.5-meter strip of city street, how many people actually pass through in cars vs. bikes vs. buses vs. metro?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Normalized corridor capacity (people / meter-width / hour)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative NACTO peak design capacities; bike lane uses 2.0 m actual width.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Road width required to move 20,000 people/hour by mode</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Cities are geometrically finite! That simple ratio explains why expanding car lanes in dense metros runs out of physical building width decades before bikes, buses, or metro even break a sweat.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Bike lanes</strong> move <strong>~8×</strong> more people per meter than solo cars.</li><li><strong>Metro rail</strong> beats cars by <strong>>30×</strong> per meter of right-of-way.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { pplPerMeterHr, equivMetersForDemand, efficiencyVsCar } from './js/model.js';
+renderChrome({"brandMain": "ppl / (m·hr)", "brandSub": "Lane Efficiency", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const carPM = pplPerMeterHr(1600, 3.5), bikePM = pplPerMeterHr(7500, 2.0), brtPM = pplPerMeterHr(12000, 3.5);
+document.getElementById('thesis').innerHTML = `Moving <strong>20,000 people/hr</strong> by solo car demands <strong>${equivMetersForDemand(20000,1600,3.5).toFixed(0)} m of asphalt</strong> (~12 highway lanes!). A <strong>protected bike lane</strong> delivers <strong>${(bikePM/carPM).toFixed(1)}×</strong> the people per meter-hour — needing just <strong>${equivMetersForDemand(20000,7500,2.0).toFixed(1)} m</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${Math.round(carPM).toLocaleString()}</b><span>Car ppl/m·hr</span></div><div class="kpi good"><b>${Math.round(bikePM).toLocaleString()}</b><span>Bike ppl/m·hr</span></div><div class="kpi good"><b>${Math.round(brtPM).toLocaleString()}</b><span>BRT ppl/m·hr</span></div><div class="kpi good"><b>${(bikePM/carPM).toFixed(1)}×</b><span>Bike vs car</span></div>`;
+const W = 680, H = 220, sy = scale(0, 15000, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.modes.forEach((m, i) => {
+  const pm = pplPerMeterHr(m.pplHr, m.widthM), x = 52 + i * 102;
+  svg('rect', { x, y: Math.max(24, sy(pm)), width: 46, height: Math.max(2, 180 - Math.max(24, sy(pm))), rx: 3, fill: i < 2 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, m.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, Math.max(24, sy(pm)) - 5, `${Math.round(pm/100)/10}k`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Mode</th><th class="n">Width</th><th class="n">ppl/m·hr</th><th class="n">vs Car</th><th class="n">Width for 20k/hr</th></tr></thead><tbody>` + data.modes.map(m => `<tr><td>${m.name}</td><td class="n">${m.widthM} m</td><td class="n">${Math.round(pplPerMeterHr(m.pplHr,m.widthM)).toLocaleString()}</td><td class="n">${efficiencyVsCar(m.pplHr,m.widthM).toFixed(1)}×</td><td class="n">${equivMetersForDemand(20000,m.pplHr,m.widthM).toFixed(1)} m</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

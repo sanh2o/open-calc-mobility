@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Breguet Range Equation: The Fuel-Carrying-Fuel Logarithm</title>
+<meta name="description" content="Explore how L/D glide ratio, engine efficiency, and fuel fraction drive range">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #912 · Aviation, Rail, Maritime, Bridges &amp; Traffic Flow Physics</div>
+  <h1>Explore how L/D glide ratio, engine efficiency, and fuel fraction drive range</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Cruise L/D <span class="v" id="l-ld"></span></label><input id="r-ld" type="range" min="10" max="26" step="0.5" value="21"></div>
+<div class="ctl"><label>TSFC (g/kN·s) <span class="v" id="l-ts"></span></label><input id="r-ts" type="range" min="10" max="26" step="0.5" value="14"></div>
+<div class="ctl"><label>Fuel fraction (%) <span class="v" id="l-ff"></span></label><input id="r-ff" type="range" min="10" max="65" step="1" value="45"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Range vs. fuel fraction (zero-reserve cruise at 250 m/s)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { breguetRangeKm, fuelFractionForRange } from './js/model.js';
+renderChrome({"brandMain": "R = (v/c)(L/D)ln(W₀/W₁)", "brandSub": "Breguet Range", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rld=document.getElementById('r-ld'), rts=document.getElementById('r-ts'), rff=document.getElementById('r-ff');
+function render() {
+  const ld=+rld.value, ts=+rts.value, ff=+rff.value/100;
+  const rng=breguetRangeKm(250,ld,ts,ff), need15=fuelFractionForRange(15000,250,ld,ts);
+  document.getElementById('l-ld').textContent=ld.toFixed(1); document.getElementById('l-ts').textContent=ts.toFixed(1); document.getElementById('l-ff').textContent=`${+rff.value}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${Math.round(rng).toLocaleString()} km</b><span>Cruise range</span></div><div class="kpi warn"><b>${(need15*100).toFixed(1)}%</b><span>Fuel for 15k km</span></div><div class="kpi"><b>${(1/(1-ff)).toFixed(2)}×</b><span>W₀ / W₁ ratio</span></div><div class="kpi"><b>1:1</b><span>L/D elasticity</span></div>`;
+  document.getElementById('cc-note').textContent = `Every 10% gain in L/D or cut in TSFC adds +10% range LINEARLY — beating heavy extra fuel tanks.`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(0.05,0.65,48,W-20), sy=scale(0,45000,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let f=0.05;f<=0.65;f+=0.02) d+=`${f===0.05?'M':'L'}${sx(f)},${sy(Math.min(45000,breguetRangeKm(250,ld,ts,f)))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(ff),cy:sy(Math.min(45000,rng)),r:5.5,fill:COL.terra},g);
+  text(g,W/2,165,'Fuel weight fraction (5% → 65%)',{'text-anchor':'middle','font-size':10});
+}
+[rld,rts,rff].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

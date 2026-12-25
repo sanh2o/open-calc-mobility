@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 913,
+    "slug": "train-gradient-adhesion-steel-slope-wall",
+    "title": "Steel-on-Steel Grade Wall: Why Freight Trains Hate 2% Hills",
+    "question": "Why can a highway truck cruise up a 6% mountain pass while a heavy freight train stalls past 1.5%?",
+    "parent": "MumbaiRailSim",
+    "section": "BT",
+    "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CH"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "grades": [
+    {
+      "name": "Flat mainline (0%)",
+      "pct": 0
+    },
+    {
+      "name": "Heavy freight max (1%)",
+      "pct": 1.0
+    },
+    {
+      "name": "Bhor Ghat (2.7%)",
+      "pct": 2.7
+    },
+    {
+      "name": "High-speed rail (3.5%)",
+      "pct": 3.5
+    },
+    {
+      "name": "Highway pass (6%)",
+      "pct": 6.0
+    },
+    {
+      "name": "Steep street (10%)",
+      "pct": 10.0
+    }
+  ]
+}

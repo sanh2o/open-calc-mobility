@@ -1,0 +1,7 @@
+name,tau,lenM
+"Cautious human (2.0 s)",2,4.5
+"Average human (1.8 s)",1.8,4.5
+"Aggressive human (1.2 s)",1.2,4.5
+"Radar ACC (0.8 s)",0.8,4.5
+"Cooperative CACC (0.5 s)",0.5,4.5
+"Tight V2V platoon (0.3 s)",0.3,4.5

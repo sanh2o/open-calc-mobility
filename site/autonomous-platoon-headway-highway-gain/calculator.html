@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Autonomous Platoons: How Shaving Reaction Time Triples a Lane</title>
+<meta name="description" content="Vary cruise speed and headway reaction lag τ">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #918 · Aviation, Rail, Maritime, Bridges &amp; Traffic Flow Physics</div>
+  <h1>Vary cruise speed and headway reaction lag τ</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Cruise speed (km/h) <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="30" max="130" step="5" value="100"></div>
+<div class="ctl"><label>Time headway τ (s) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="0.2" max="2.5" step="0.1" value="0.6"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Single-lane capacity vs. speed (30 → 130 km/h)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { laneCapacityHr, spacingM } from './js/model.js';
+renderChrome({"brandMain": "C = v / (L + v·τ)", "brandSub": "AV Platooning", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rv=document.getElementById('r-v'), rt=document.getElementById('r-t');
+function render() {
+  const v=+rv.value, t=+rt.value, c=laneCapacityHr(v,t), sp=spacingM(v,t), ch=laneCapacityHr(v,1.8);
+  document.getElementById('l-v').textContent=`${v} km/h`; document.getElementById('l-t').textContent=`${t.toFixed(1)} s`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${Math.round(c).toLocaleString()}</b><span>Cars / hr / lane</span></div><div class="kpi warn"><b>${sp.toFixed(1)} m</b><span>Clear gap</span></div><div class="kpi"><b>${(c/ch).toFixed(2)}×</b><span>vs 1.8 s human</span></div><div class="kpi"><b>${(3600/c).toFixed(2)} s</b><span>Total headway</span></div>`;
+  document.getElementById('cc-note').textContent = `Notice capacity flattens out at high speed once vehicle length L/v shrinks relative to τ!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(30,130,48,W-20), maxY=Math.max(c*1.2, 4500), sy=scale(0,maxY,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let vx=30;vx<=130;vx+=5) d+=`${vx===30?'M':'L'}${sx(vx)},${sy(Math.min(maxY,laneCapacityHr(vx,t)))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(v),cy:sy(Math.min(maxY,c)),r:5.5,fill:COL.terra},g);
+  text(g,W/2,165,'Speed (30 → 130 km/h)',{'text-anchor':'middle','font-size':10});
+}
+[rv,rt].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

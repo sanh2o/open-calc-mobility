@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 920,
+    "slug": "ev-aerodynamic-vs-rolling-crossover-kmh",
+    "title": "EV Range Physics: The Exact Speed Where Air Drag Takes Over",
+    "question": "At what exact highway speed does pushing air out of the way eat more battery than tire rolling resistance?",
+    "parent": "UrbanAVSim",
+    "section": "BT",
+    "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "vehicles": [
+    {
+      "name": "Aero sedan (Model 3-like)",
+      "mass": 1800,
+      "crr": 0.009,
+      "cda": 0.51
+    },
+    {
+      "name": "Compact hatch (Leaf-like)",
+      "mass": 1600,
+      "crr": 0.01,
+      "cda": 0.68
+    },
+    {
+      "name": "Midsize SUV (Model Y-like)",
+      "mass": 2000,
+      "crr": 0.01,
+      "cda": 0.66
+    },
+    {
+      "name": "Boxy EV truck (F150L-like)",
+      "mass": 2900,
+      "crr": 0.012,
+      "cda": 1.15
+    },
+    {
+      "name": "City micro EV",
+      "mass": 900,
+      "crr": 0.011,
+      "cda": 0.55
+    },
+    {
+      "name": "Heavy e-bus",
+      "mass": 14000,
+      "crr": 0.008,
+      "cda": 4.2
+    }
+  ]
+}

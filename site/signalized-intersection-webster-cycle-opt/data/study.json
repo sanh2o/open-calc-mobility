@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 914,
+    "slug": "signalized-intersection-webster-cycle-opt",
+    "title": "Webster’s Signal Formula: Why Long Red Lights Waste Everyone’s Day",
+    "question": "If two crossing roads get busier, why does the optimal traffic-light cycle suddenly balloon past 2 minutes?",
+    "parent": "NagaraAtlas",
+    "section": "BT",
+    "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "junctions": [
+    {
+      "name": "Quiet side street (Y=0.35)",
+      "L": 10,
+      "Y": 0.35
+    },
+    {
+      "name": "Moderate junction (Y=0.55)",
+      "L": 10,
+      "Y": 0.55
+    },
+    {
+      "name": "Busy arterial (Y=0.70)",
+      "L": 10,
+      "Y": 0.7
+    },
+    {
+      "name": "Peak rush hour (Y=0.80)",
+      "L": 12,
+      "Y": 0.8
+    },
+    {
+      "name": "Near-gridlock (Y=0.88)",
+      "L": 12,
+      "Y": 0.88
+    },
+    {
+      "name": "3-phase mega (Y=0.85)",
+      "L": 16,
+      "Y": 0.85
+    }
+  ]
+}

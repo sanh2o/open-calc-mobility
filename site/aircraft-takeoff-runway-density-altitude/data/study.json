@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 916,
+    "slug": "aircraft-takeoff-runway-density-altitude",
+    "title": "Hot & High Takeoffs: Why Heat Steals Runway Length Fast",
+    "question": "Why can a jet take off comfortably in cool sea-level air — and suddenly need 50% more runway in Denver or Phoenix summer?",
+    "parent": "ApronSim",
+    "section": "BT",
+    "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "airports": [
+    {
+      "name": "Sea level ISA (0m, 15°C)",
+      "elev": 0,
+      "tempC": 15
+    },
+    {
+      "name": "Phoenix heat (346m, 47°C)",
+      "elev": 346,
+      "tempC": 47
+    },
+    {
+      "name": "Bengaluru (915m, 34°C)",
+      "elev": 915,
+      "tempC": 34
+    },
+    {
+      "name": "Denver summer (1655m, 36°C)",
+      "elev": 1655,
+      "tempC": 36
+    },
+    {
+      "name": "Mexico City (2230m, 27°C)",
+      "elev": 2230,
+      "tempC": 27
+    },
+    {
+      "name": "Leh / Ladakh (3256m, 22°C)",
+      "elev": 3256,
+      "tempC": 22
+    }
+  ]
+}

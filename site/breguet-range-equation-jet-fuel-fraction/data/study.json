@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "num": 912,
+    "slug": "breguet-range-equation-jet-fuel-fraction",
+    "title": "Breguet Range Equation: The Fuel-Carrying-Fuel Logarithm",
+    "question": "Why does doubling fuel weight on a long-haul jet give nowhere near double the flying range?",
+    "parent": "ApronSim",
+    "section": "BT",
+    "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "aircraft": [
+    {
+      "name": "Regional jet",
+      "v": 220,
+      "ld": 15,
+      "tsfc": 18,
+      "frac": 0.25
+    },
+    {
+      "name": "Narrowbody (A320-like)",
+      "v": 235,
+      "ld": 18,
+      "tsfc": 15,
+      "frac": 0.3
+    },
+    {
+      "name": "Widebody (787-like)",
+      "v": 250,
+      "ld": 21,
+      "tsfc": 14,
+      "frac": 0.45
+    },
+    {
+      "name": "Ultra-long (A350ULR-like)",
+      "v": 250,
+      "ld": 21,
+      "tsfc": 14,
+      "frac": 0.55
+    },
+    {
+      "name": "Legacy 4-engine",
+      "v": 250,
+      "ld": 17,
+      "tsfc": 20,
+      "frac": 0.45
+    },
+    {
+      "name": "Efficient turboprop",
+      "v": 150,
+      "ld": 19,
+      "tsfc": 12,
+      "frac": 0.2
+    }
+  ]
+}

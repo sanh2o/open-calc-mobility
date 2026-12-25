@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Autonomous Platoons: How Shaving Reaction Time Triples a Lane</title>
+<meta name="description" content="If robotaxis cut human reaction headway from 1.8 s to 0.3 s, how many more cars fit on one highway lane?">
+<meta property="og:title" content="Autonomous Platoons: How Shaving Reaction Time Triples a Lane">
+<meta property="og:description" content="If robotaxis cut human reaction headway from 1.8 s to 0.3 s, how many more cars fit on one highway lane?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #918 · Aviation, Rail, Maritime, Bridges &amp; Traffic Flow Physics · UrbanAVSim · GLOBAL · US · EU</div>
+  <h1>If robotaxis cut human reaction headway from 1.8 s to 0.3 s, how many more cars fit on one highway lane?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Single-lane highway capacity (cars/hr at 100 km/h) by headway lag τ</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Assumes 4.5 m vehicle length + 2.0 m standstill buffer.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Bumper-to-bumper spacing and hourly lane flow at 100 km/h</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>There is a huge catch! Tight V2V platoons crush highway bottlenecks — yet if everyone swaps transit for solo AVs (and adds empty deadhead trips), the induced VMT can swallow that entire 3× gain back!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>C = 3,600 / (τ + (L+gap)/v)</strong> is dominated by reaction lag <strong>τ</strong>.</li><li>Watch out for empty deadhead mileage eating platoon gains.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { laneCapacityHr, spacingM } from './js/model.js';
+renderChrome({"brandMain": "C = v / (L + v·τ)", "brandSub": "AV Platooning", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const cHum = laneCapacityHr(100, 1.8), cAv = laneCapacityHr(100, 0.3);
+document.getElementById('thesis').innerHTML = `At 100 km/h, shaving headway from human <strong>1.8 s</strong> to connected AV <strong>0.3 s</strong> vaults a single lane from <strong>${Math.round(cHum).toLocaleString()} → ${Math.round(cAv).toLocaleString()} cars/hr</strong> — a <strong>${(cAv/cHum).toFixed(1)}×</strong> capacity jump on existing asphalt!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${Math.round(cHum).toLocaleString()}</b><span>Human (1.8 s)</span></div><div class="kpi warn"><b>${Math.round(laneCapacityHr(100,0.8)).toLocaleString()}</b><span>ACC (0.8 s)</span></div><div class="kpi good"><b>${Math.round(laneCapacityHr(100,0.5)).toLocaleString()}</b><span>CACC (0.5 s)</span></div><div class="kpi good"><b>${Math.round(cAv).toLocaleString()}</b><span>V2V (0.3 s)</span></div>`;
+const W = 680, H = 220, sy = scale(0, 8000, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.systems.forEach((s, i) => {
+  const c = laneCapacityHr(100, s.tau, s.lenM), x = 58 + i * 100;
+  svg('rect', { x, y: Math.max(24, sy(c)), width: 44, height: Math.max(2, 180 - Math.max(24, sy(c))), rx: 3, fill: s.tau >= 1.2 ? COL.terra : COL.teal }, g);
+  text(g, x + 22, 198, `${s.tau}s`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 22, Math.max(24, sy(c)) - 5, `${Math.round(c/100)/10}k`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Control</th><th class="n">Headway τ</th><th class="n">Gap (m)</th><th class="n">Cars/hr</th><th class="n">vs Human</th></tr></thead><tbody>` + data.systems.map(s => {
+  const c = laneCapacityHr(100, s.tau, s.lenM);
+  return `<tr><td>${s.name}</td><td class="n">${s.tau} s</td><td class="n">${spacingM(100,s.tau).toFixed(1)} m</td><td class="n">${Math.round(c).toLocaleString()}</td><td class="n">${(c/cHum).toFixed(2)}×</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Hot &amp; High Takeoffs: Why Heat Steals Runway Length Fast</title>
+<meta name="description" content="Adjust airport elevation, temperature, and baseline runway roll">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #916 · Aviation, Rail, Maritime, Bridges &amp; Traffic Flow Physics</div>
+  <h1>Adjust airport elevation, temperature, and baseline runway roll</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Elevation (m) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="0" max="4000" step="50" value="1655"></div>
+<div class="ctl"><label>Outside air temp (°C) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="-10" max="50" step="1" value="36"></div>
+<div class="ctl"><label>Sea-level roll (m) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="800" max="2500" step="50" value="1500"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Ground-roll multiplier vs. temperature (−10 → 50 °C)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { airDensityRatio, takeoffRollFactor, densityAltitudeM } from './js/model.js';
+renderChrome({"brandMain": "s ∝ 1 / ρ²", "brandSub": "Hot & High", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const re=document.getElementById('r-e'), rt=document.getElementById('r-t'), rr=document.getElementById('r-r');
+function render() {
+  const e=+re.value, t=+rt.value, base=+rr.value;
+  const f=takeoffRollFactor(e,t), roll=base*f, da=densityAltitudeM(e,t);
+  document.getElementById('l-e').textContent=`${e} m`; document.getElementById('l-t').textContent=`${t}°C`; document.getElementById('l-r').textContent=`${base} m`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${f>1.5?'bad':'good'}"><b>${Math.round(roll).toLocaleString()} m</b><span>Est. ground roll</span></div><div class="kpi warn"><b>${f.toFixed(2)}×</b><span>vs ISA sea level</span></div><div class="kpi"><b>${Math.round(da).toLocaleString()} m</b><span>Density altitude</span></div><div class="kpi"><b>${(airDensityRatio(e,t)*100).toFixed(1)}%</b><span>Air density</span></div>`;
+  document.getElementById('cc-note').textContent = `This is why Denver has a 4,877 m runway and Phoenix cancels heavy afternoon departures in 48 °C heat waves!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(-10,50,48,W-20), sy=scale(0.8,3.0,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let tx=-10;tx<=50;tx+=2) d+=`${tx===-10?'M':'L'}${sx(tx)},${sy(Math.min(3,takeoffRollFactor(e,tx)))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(t),cy:sy(Math.min(3,f)),r:5.5,fill:COL.terra},g);
+  text(g,W/2,165,'Outside air temperature (−10 → 50 °C)',{'text-anchor':'middle','font-size':10});
+}
+[re,rt,rr].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

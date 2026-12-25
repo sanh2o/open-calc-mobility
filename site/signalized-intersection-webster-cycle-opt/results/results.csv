@@ -1,0 +1,7 @@
+name,L,Y
+"Quiet side street (Y=0.35)",10,0.35
+"Moderate junction (Y=0.55)",10,0.55
+"Busy arterial (Y=0.70)",10,0.7
+"Peak rush hour (Y=0.80)",12,0.8
+"Near-gridlock (Y=0.88)",12,0.88
+"3-phase mega (Y=0.85)",16,0.85

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 919,
+    "slug": "cable-stayed-vs-suspension-bridge-span",
+    "title": "Bridge Span Physics: Parabolic Sag & Cable Tension Explosion",
+    "question": "Why does halving a suspension bridge’s cable sag double the colossal tension inside its main cables?",
+    "parent": "MargaGrid",
+    "section": "BT",
+    "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "CN",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "bridges": [
+    {
+      "name": "Golden Gate",
+      "spanM": 1280,
+      "sagM": 143,
+      "loadKnM": 300
+    },
+    {
+      "name": "Bandra-Worli (eq.)",
+      "spanM": 500,
+      "sagM": 90,
+      "loadKnM": 260
+    },
+    {
+      "name": "Humber",
+      "spanM": 1410,
+      "sagM": 115,
+      "loadKnM": 280
+    },
+    {
+      "name": "Storebælt",
+      "spanM": 1624,
+      "sagM": 180,
+      "loadKnM": 310
+    },
+    {
+      "name": "Akashi Kaikyō",
+      "spanM": 1991,
+      "sagM": 233,
+      "loadKnM": 340
+    },
+    {
+      "name": "1915 Çanakkale",
+      "spanM": 2023,
+      "sagM": 225,
+      "loadKnM": 330
+    }
+  ]
+}

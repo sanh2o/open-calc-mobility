@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The Bulbous Bow: How a Underwater Nose Cancels a Ship’s Own Wave</title>
+<meta name="description" content="Why does sticking a giant blunt bulb under a cargo ship’s bow reduce fuel burn by 10–15%?">
+<meta property="og:title" content="The Bulbous Bow: How a Underwater Nose Cancels a Ship’s Own Wave">
+<meta property="og:description" content="Why does sticking a giant blunt bulb under a cargo ship’s bow reduce fuel burn by 10–15%?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #915 · Aviation, Rail, Maritime, Bridges &amp; Traffic Flow Physics · CanadaLogisticsSim · GLOBAL · CA · SG</div>
+  <h1>Why does sticking a giant blunt bulb under a cargo ship’s bow reduce fuel burn by 10–15%?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Illustrative bulbous-bow fuel delta (%) vs. Froude number Fn</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Negative values = net fuel saved by wave cancellation; positive = extra wet-surface drag!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Ship Froude numbers, Kelvin wavelengths, and bulb payoff</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Shipping lines learned this the expensive way after 2008: when diesel tripled and fleets slowed from 22 to 14 knots, high-speed bulbs became dead underwater parachutes — triggering billion-dollar dry-dock bow retrofits!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Bulbous bows cancel crests via <strong>half-wavelength interference</strong> near Fn ≈ 0.26.</li><li>Slow-steaming below design speed triggers <strong>bulb retrofit</strong> economics.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { froudeNumber, kelvinWavelengthM, bulbFuelDeltaPct } from './js/model.js';
+renderChrome({"brandMain": "Fn = V / √(gL)", "brandSub": "Bulbous Bow", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const fnFast = froudeNumber(22, 360), fnSlow = froudeNumber(14, 360);
+document.getElementById('thesis').innerHTML = `A 360 m container ship at <strong>22 knots</strong> cruises near <strong>Fn = ${fnFast.toFixed(2)}</strong> where a bulbous bow cancels wave drag (~<strong>${Math.abs(bulbFuelDeltaPct(fnFast)).toFixed(1)}% fuel saved</strong>). Slow-steam it to <strong>14 knots</strong> (Fn = ${fnSlow.toFixed(2)}) and the same bulb swings toward a <strong>+${bulbFuelDeltaPct(fnSlow).toFixed(1)}% penalty</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fnFast.toFixed(2)}</b><span>Fn @ 22 kt</span></div><div class="kpi good"><b>${bulbFuelDeltaPct(fnFast).toFixed(1)}%</b><span>Fuel Δ @ 22 kt</span></div><div class="kpi warn"><b>${fnSlow.toFixed(2)}</b><span>Fn @ 14 kt</span></div><div class="kpi bad"><b>${Math.round(kelvinWavelengthM(22))} m</b><span>Wave λ @ 22 kt</span></div>`;
+const W = 680, H = 220, sx = scale(0.08, 0.42, 52, W - 24), sy = scale(-15, 5, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 52, y1: sy(0), x2: W - 24, y2: sy(0), stroke: COL.ink2, 'stroke-dasharray': '4 3' }, g);
+let d = ''; for (let f = 0.08; f <= 0.42; f += 0.005) d += `${f===0.08?'M':'L'}${sx(f)},${sy(bulbFuelDeltaPct(f))}`;
+svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+data.ships.forEach(sh => {
+  const fn = Math.min(0.42, froudeNumber(sh.kts, sh.L)), df = bulbFuelDeltaPct(fn);
+  svg('circle', { cx: sx(fn), cy: sy(df), r: 4.5, fill: df < 0 ? COL.teal : COL.terra }, g);
+});
+text(g, W / 2, 202, 'Froude number Fn = V / √(gL)  (below 0 = net fuel saved)', { 'text-anchor': 'middle', 'font-size': 10 });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Vessel</th><th class="n">L (m)</th><th class="n">Speed</th><th class="n">Fn</th><th class="n">Wave λ</th><th class="n">Fuel Δ</th></tr></thead><tbody>` + data.ships.map(sh => {
+  const fn = froudeNumber(sh.kts, sh.L), df = bulbFuelDeltaPct(fn);
+  return `<tr><td>${sh.name}</td><td class="n">${sh.L}</td><td class="n">${sh.kts} kt</td><td class="n">${fn.toFixed(3)}</td><td class="n">${Math.round(kelvinWavelengthM(sh.kts))} m</td><td class="n">${df>0?'+':''}${df.toFixed(1)}%</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

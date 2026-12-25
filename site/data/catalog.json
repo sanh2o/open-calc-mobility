@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-mobility",
   "theme": "Mobility & cities",
-  "title": "Mobility & Cities Studies (52)",
-  "count": 52,
+  "title": "Mobility & Cities Studies (62)",
+  "count": 62,
   "studies": [
     {
       "num": 101,
@@ -1342,6 +1342,269 @@
         "CA"
       ],
       "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 911,
+      "slug": "greenshields-traffic-flow-capacity-cliff",
+      "chunk": 82,
+      "section": "BT",
+      "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+      "title": "Greenshields Traffic Parabola: Why Packing More Cars Slows Everyone",
+      "question": "If you cram more cars onto a freeway lane, at what exact density does throughput collapse instead of rise?",
+      "hook": "Under Greenshields’ classic parabolic flow law, lane capacity peaks at EXACTLY half free-flow",
+      "key_stat": "Under Greenshields’ classic parabolic flow law, lane capacity peaks at EXACTLY half free-flow speed and half jam density (k* = k_j/2, v* = v_f/2)! At 100 km/h and 140 cars/km jam density, capacity tops out at 3,500 cars/hr — then plunges toward 0 in bumper-to-bumper crawl!",
+      "blurb": "Exact Greenshields fundamental-diagram traffic calculator plotting speed, density, and the parabolic throughput collapse past k_j/2.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 912,
+      "slug": "breguet-range-equation-jet-fuel-fraction",
+      "chunk": 82,
+      "section": "BT",
+      "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+      "title": "Breguet Range Equation: The Fuel-Carrying-Fuel Logarithm",
+      "question": "Why does doubling fuel weight on a long-haul jet give nowhere near double the flying range?",
+      "hook": "Because early fuel must carry later fuel! Under Breguet’s law R = (V/g·TSFC)·(L/D)·ln(W₀/W₁)",
+      "key_stat": "Because early fuel must carry later fuel! Under Breguet’s law R = (V/g·TSFC)·(L/D)·ln(W₀/W₁), going from 20% → 40% fuel fraction lifts range from ~4,120 km to ~9,440 km, while hauling 60% fuel reaches ~16,900 km — steep diminishing returns!",
+      "blurb": "Classic Breguet jet-range calculator showing how cruise speed, L/D glide ratio, engine TSFC, and fuel fraction interact logarithmically.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 913,
+      "slug": "train-gradient-adhesion-steel-slope-wall",
+      "chunk": 82,
+      "section": "BT",
+      "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+      "title": "Steel-on-Steel Grade Wall: Why Freight Trains Hate 2% Hills",
+      "question": "Why can a highway truck cruise up a 6% mountain pass while a heavy freight train stalls past 1.5%?",
+      "hook": "Steel wheels on steel rails give 4× lower rolling friction — but also ~3× lower grip (μ ≈ 0.20",
+      "key_stat": "Steel wheels on steel rails give 4× lower rolling friction — but also ~3× lower grip (μ ≈ 0.20 dry, 0.08 wet leaves)! On a tiny 1.5% grade (15 m/km), gravity demands 15 kgf per ton — 6× normal flat rolling drag!",
+      "blurb": "Adhesion and tractive-effort calculator comparing steel-wheel rail grade limits against rubber-tire trucks and cog/rack mountain railways.",
+      "parent": "MumbaiRailSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 914,
+      "slug": "signalized-intersection-webster-cycle-opt",
+      "chunk": 82,
+      "section": "BT",
+      "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+      "title": "Webster’s Signal Formula: Why Long Red Lights Waste Everyone’s Day",
+      "question": "If two crossing roads get busier, why does the optimal traffic-light cycle suddenly balloon past 2 minutes?",
+      "hook": "Webster’s classic 1958 equation C₀ = (1.5·L + 5) / (1 − Y) blows up asymptotically as",
+      "key_stat": "Webster’s classic 1958 equation C₀ = (1.5·L + 5) / (1 − Y) blows up asymptotically as saturation sum Y approaches 1.0! At 10 s lost time, quiet roads (Y=0.40) peak at 33 s — busy junctions (Y=0.85) explode to 133 s!",
+      "blurb": "Exact Webster optimal traffic-signal cycle length calculator demonstrating the 1/(1−Y) congestion asymptote as intersection utilization rises.",
+      "parent": "NagaraAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 915,
+      "slug": "ship-bulbous-bow-froude-wave-drag-cut",
+      "chunk": 82,
+      "section": "BT",
+      "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+      "title": "The Bulbous Bow: How a Underwater Nose Cancels a Ship’s Own Wave",
+      "question": "Why does sticking a giant blunt bulb under a cargo ship’s bow reduce fuel burn by 10–15%?",
+      "hook": "The bulb creates a second bow wave shifted half a wavelength ahead so its trough cancels the",
+      "key_stat": "The bulb creates a second bow wave shifted half a wavelength ahead so its trough cancels the hull’s crest near Froude number Fn ≈ 0.25–0.32! Run the same bulb too slowly (slow steaming) and it adds pure friction drag instead!",
+      "blurb": "Froude-number ship-wave physics model showing when a bulbous bow cancels wave-making resistance — and when slow steaming turns it into a drag penalty.",
+      "parent": "CanadaLogisticsSim",
+      "places": [
+        "GLOBAL",
+        "CA",
+        "SG"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 916,
+      "slug": "aircraft-takeoff-runway-density-altitude",
+      "chunk": 82,
+      "section": "BT",
+      "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+      "title": "Hot & High Takeoffs: Why Heat Steals Runway Length Fast",
+      "question": "Why can a jet take off comfortably in cool sea-level air — and suddenly need 50% more runway in Denver or Phoenix summer?",
+      "hook": "Thinner air cuts BOTH wing lift AND engine thrust! Since takeoff ground roll scales roughly as",
+      "key_stat": "Thinner air cuts BOTH wing lift AND engine thrust! Since takeoff ground roll scales roughly as (ρ₀/ρ)^1.8–2.2, moving from 15 °C sea level to 42 °C at 1,600 m (Denver summer) cuts air density by ~24% and lengthens takeoff roll by ~70%!",
+      "blurb": "Ideal-gas air density and ISA density-altitude takeoff-roll calculator modeling hot-and-high runway penalties.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 917,
+      "slug": "bike-lane-induced-width-throughput-ratio",
+      "chunk": 82,
+      "section": "BT",
+      "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+      "title": "People Per Meter-Hour: Why Sidewalks & Bike Lanes Beat Car Lanes",
+      "question": "Per 3.5-meter strip of city street, how many people actually pass through in cars vs. bikes vs. buses vs. metro?",
+      "hook": "Classic NACTO/Botma corridor capacities per 3.5 m width show solo cars move ~1,600 people/hr",
+      "key_stat": "Classic NACTO/Botma corridor capacities per 3.5 m width show solo cars move ~1,600 people/hr — bikes hit ~7,500 (4.7×), bus lanes ~12,000 (7.5×), sidewalks ~18,000 (11×), and heavy metro ~50,000+ (31×)!",
+      "blurb": "Geometric space-efficiency calculator comparing person-throughput per meter of urban right-of-way width across 5 transport modes.",
+      "parent": "NagaraAtlas",
+      "places": [
+        "GLOBAL",
+        "NL",
+        "IN",
+        "US"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 918,
+      "slug": "autonomous-platoon-headway-highway-gain",
+      "chunk": 82,
+      "section": "BT",
+      "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+      "title": "Autonomous Platoons: How Shaving Reaction Time Triples a Lane",
+      "question": "If robotaxis cut human reaction headway from 1.8 s to 0.3 s, how many more cars fit on one highway lane?",
+      "hook": "Lane capacity C = 3,600 / (τ + L/v)! At 100 km/h (27.8 m/s) with 4.5 m cars, human 1.8 s",
+      "key_stat": "Lane capacity C = 3,600 / (τ + L/v)! At 100 km/h (27.8 m/s) with 4.5 m cars, human 1.8 s headway caps a lane at ~1,835 cars/hr — connected 0.3 s platoons soar to ~7,790 cars/hr (4.2× more capacity without pouring one drop of concrete)!",
+      "blurb": "Exact spacing-headway highway lane capacity calculator comparing human reaction lag, adaptive cruise, and V2V-connected AV platoons.",
+      "parent": "UrbanAVSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 919,
+      "slug": "cable-stayed-vs-suspension-bridge-span",
+      "chunk": 82,
+      "section": "BT",
+      "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+      "title": "Bridge Span Physics: Parabolic Sag & Cable Tension Explosion",
+      "question": "Why does halving a suspension bridge’s cable sag double the colossal tension inside its main cables?",
+      "hook": "Under uniform deck load w, suspension cable tension satisfies H = w·L² / (8f)! Doubling span L",
+      "key_stat": "Under uniform deck load w, suspension cable tension satisfies H = w·L² / (8f)! Doubling span L quadruples cable pull — which is why Akashi Kaikyō (1,991 m span, sag 233 m) needs gargantuan towers and concrete anchorages!",
+      "blurb": "Exact parabolic suspension cable tension calculator quantifying span-squared scaling, sag-to-span ratio, and steel cable cross-section.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "CN",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 920,
+      "slug": "ev-aerodynamic-vs-rolling-crossover-kmh",
+      "chunk": 82,
+      "section": "BT",
+      "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+      "title": "EV Range Physics: The Exact Speed Where Air Drag Takes Over",
+      "question": "At what exact highway speed does pushing air out of the way eat more battery than tire rolling resistance?",
+      "hook": "For a 1,800 kg EV (Crr=0.010, Cd·A=0.60 m²), tire friction holds flat at 176 N — aerodynamic",
+      "key_stat": "For a 1,800 kg EV (Crr=0.010, Cd·A=0.60 m²), tire friction holds flat at 176 N — aerodynamic drag catches it at EXACTLY 78 km/h! By 130 km/h, air eats 73% of your battery and slashes range sharply!",
+      "blurb": "Exact longitudinal EV force-and-range calculator splitting rolling drag vs. cubic aerodynamic power across city and highway speeds.",
+      "parent": "UrbanAVSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
       "status": "published",
       "built_at": "2026-12-25",
       "tab_labels": [

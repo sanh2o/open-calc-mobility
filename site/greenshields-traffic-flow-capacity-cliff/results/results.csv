@@ -1,0 +1,7 @@
+name,vf,kj
+"City arterial (50 km/h)",50,150
+"Urban expressway (80 km/h)",80,145
+"Freeway lane (100 km/h)",100,140
+"Autobahn lane (130 km/h)",130,130
+"Tunnel / bridge (60 km/h)",60,160
+"Foggy highway (40 km/h)",40,110

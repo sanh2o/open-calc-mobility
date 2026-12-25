@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 918,
+    "slug": "autonomous-platoon-headway-highway-gain",
+    "title": "Autonomous Platoons: How Shaving Reaction Time Triples a Lane",
+    "question": "If robotaxis cut human reaction headway from 1.8 s to 0.3 s, how many more cars fit on one highway lane?",
+    "parent": "UrbanAVSim",
+    "section": "BT",
+    "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "systems": [
+    {
+      "name": "Cautious human (2.0 s)",
+      "tau": 2.0,
+      "lenM": 4.5
+    },
+    {
+      "name": "Average human (1.8 s)",
+      "tau": 1.8,
+      "lenM": 4.5
+    },
+    {
+      "name": "Aggressive human (1.2 s)",
+      "tau": 1.2,
+      "lenM": 4.5
+    },
+    {
+      "name": "Radar ACC (0.8 s)",
+      "tau": 0.8,
+      "lenM": 4.5
+    },
+    {
+      "name": "Cooperative CACC (0.5 s)",
+      "tau": 0.5,
+      "lenM": 4.5
+    },
+    {
+      "name": "Tight V2V platoon (0.3 s)",
+      "tau": 0.3,
+      "lenM": 4.5
+    }
+  ]
+}

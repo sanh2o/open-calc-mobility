@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 917,
+    "slug": "bike-lane-induced-width-throughput-ratio",
+    "title": "People Per Meter-Hour: Why Sidewalks & Bike Lanes Beat Car Lanes",
+    "question": "Per 3.5-meter strip of city street, how many people actually pass through in cars vs. bikes vs. buses vs. metro?",
+    "parent": "NagaraAtlas",
+    "section": "BT",
+    "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+    "places": [
+      "GLOBAL",
+      "NL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "modes": [
+    {
+      "name": "Solo car lane",
+      "widthM": 3.5,
+      "pplHr": 1600,
+      "occ": 1.2
+    },
+    {
+      "name": "Mixed car + HOV",
+      "widthM": 3.5,
+      "pplHr": 2800,
+      "occ": 2.0
+    },
+    {
+      "name": "Dedicated bus / BRT",
+      "widthM": 3.5,
+      "pplHr": 12000,
+      "occ": 60
+    },
+    {
+      "name": "Protected bike lane",
+      "widthM": 2.0,
+      "pplHr": 7500,
+      "occ": 1.0
+    },
+    {
+      "name": "Sidewalk (walk)",
+      "widthM": 3.0,
+      "pplHr": 18000,
+      "occ": 1.0
+    },
+    {
+      "name": "Heavy rail / metro",
+      "widthM": 3.5,
+      "pplHr": 50000,
+      "occ": 1200
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 915,
+    "slug": "ship-bulbous-bow-froude-wave-drag-cut",
+    "title": "The Bulbous Bow: How a Underwater Nose Cancels a Ship’s Own Wave",
+    "question": "Why does sticking a giant blunt bulb under a cargo ship’s bow reduce fuel burn by 10–15%?",
+    "parent": "CanadaLogisticsSim",
+    "section": "BT",
+    "section_name": "Aviation, Rail, Maritime, Bridges & Traffic Flow Physics",
+    "places": [
+      "GLOBAL",
+      "CA",
+      "SG"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ships": [
+    {
+      "name": "Slow bulker (L=220m, 12kt)",
+      "L": 220,
+      "kts": 12
+    },
+    {
+      "name": "Tanker (L=300m, 14kt)",
+      "L": 300,
+      "kts": 14
+    },
+    {
+      "name": "Box ship fast (L=360m, 22kt)",
+      "L": 360,
+      "kts": 22
+    },
+    {
+      "name": "Box ship slow (L=360m, 14kt)",
+      "L": 360,
+      "kts": 14
+    },
+    {
+      "name": "Cruise liner (L=310m, 20kt)",
+      "L": 310,
+      "kts": 20
+    },
+    {
+      "name": "Short ferry (L=100m, 18kt)",
+      "L": 100,
+      "kts": 18
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+name,elev,tempC
+"Sea level ISA (0m, 15°C)",0,15
+"Phoenix heat (346m, 47°C)",346,47
+"Bengaluru (915m, 34°C)",915,34
+"Denver summer (1655m, 36°C)",1655,36
+"Mexico City (2230m, 27°C)",2230,27
+"Leh / Ladakh (3256m, 22°C)",3256,22

@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Hot &amp; High Takeoffs: Why Heat Steals Runway Length Fast</title>
+<meta name="description" content="Why can a jet take off comfortably in cool sea-level air — and suddenly need 50% more runway in Denver or Phoenix summer?">
+<meta property="og:title" content="Hot &amp; High Takeoffs: Why Heat Steals Runway Length Fast">
+<meta property="og:description" content="Why can a jet take off comfortably in cool sea-level air — and suddenly need 50% more runway in Denver or Phoenix summer?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #916 · Aviation, Rail, Maritime, Bridges &amp; Traffic Flow Physics · ApronSim · GLOBAL · US · IN</div>
+  <h1>Why can a jet take off comfortably in cool sea-level air — and suddenly need 50% more runway in Denver or Phoenix summer?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Takeoff ground-roll multiplier vs. ISA sea-level (1.0×)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative (ρ₀/ρ)² scaling (lift + thrust both fall with density).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Density altitude and runway penalty across 6 airports</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That is why early-morning flights out of mountain airports haul far more cargo than 2 PM flights — every +10 °C of afternoon baking silently shifts the runway hundreds of meters up into thinner air!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Thinner air lengthens takeoff roll as <strong>≈ (ρ₀/ρ)²</strong>.</li><li>Hot-and-high airports rely on long runways or payload cuts.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { airDensityRatio, takeoffRollFactor, densityAltitudeM } from './js/model.js';
+renderChrome({"brandMain": "s ∝ 1 / ρ²", "brandSub": "Hot & High", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const den = takeoffRollFactor(1655, 36), leh = takeoffRollFactor(3256, 22);
+document.getElementById('thesis').innerHTML = `In <strong>Denver summer</strong> (1,655 m, 36 °C), air density drops to <strong>${fmt.pct(airDensityRatio(1655,36),1)}</strong> of sea level — stretching takeoff roll by <strong>${den.toFixed(2)}×</strong>! At <strong>Leh (3,256 m)</strong>, it leaps to <strong>${leh.toFixed(2)}×</strong>, forcing strict weight limits!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>1.00×</b><span>Sea level ISA</span></div><div class="kpi warn"><b>${takeoffRollFactor(346,47).toFixed(2)}×</b><span>Phoenix 47 °C</span></div><div class="kpi bad"><b>${den.toFixed(2)}×</b><span>Denver summer</span></div><div class="kpi bad"><b>${leh.toFixed(2)}×</b><span>Leh 3,256 m</span></div>`;
+const W = 680, H = 220, sy = scale(0, 2.5, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.airports.forEach((ap, i) => {
+  const f = takeoffRollFactor(ap.elev, ap.tempC), x = 52 + i * 102;
+  svg('rect', { x, y: Math.max(24, sy(f)), width: 46, height: Math.max(2, 180 - Math.max(24, sy(f))), rx: 3, fill: f > 1.5 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, ap.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, Math.max(24, sy(f)) - 5, `${f.toFixed(2)}×`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Airport</th><th class="n">Elev (m)</th><th class="n">Temp</th><th class="n">ρ / ρ₀</th><th class="n">Dens Alt</th><th class="n">Roll ×</th></tr></thead><tbody>` + data.airports.map(ap => `<tr><td>${ap.name}</td><td class="n">${ap.elev}</td><td class="n">${ap.tempC}°C</td><td class="n">${(airDensityRatio(ap.elev,ap.tempC)*100).toFixed(1)}%</td><td class="n">${Math.round(densityAltitudeM(ap.elev,ap.tempC))} m</td><td class="n">${takeoffRollFactor(ap.elev,ap.tempC).toFixed(2)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

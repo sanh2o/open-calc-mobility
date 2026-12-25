@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Webster’s Signal Formula: Why Long Red Lights Waste Everyone’s Day</title>
+<meta name="description" content="If two crossing roads get busier, why does the optimal traffic-light cycle suddenly balloon past 2 minutes?">
+<meta property="og:title" content="Webster’s Signal Formula: Why Long Red Lights Waste Everyone’s Day">
+<meta property="og:description" content="If two crossing roads get busier, why does the optimal traffic-light cycle suddenly balloon past 2 minutes?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #914 · Aviation, Rail, Maritime, Bridges &amp; Traffic Flow Physics · NagaraAtlas · GLOBAL · IN · US</div>
+  <h1>If two crossing roads get busier, why does the optimal traffic-light cycle suddenly balloon past 2 minutes?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Optimal cycle time C₀ (seconds) across 6 junction utilization levels</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Lost time L covers yellow/all-red clearance + startup lag between phases.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Webster cycle length and green-time efficiency</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Notice why adding a dedicated left-turn arrow phase (raising L from 10 s to 16 s) forces every single driver AND pedestrian to wait dramatically longer even at identical traffic volume!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>C₀ = (1.5L + 5) / (1 − Y)</strong> explodes as saturation nears 1.0.</li><li>Long cycles protect car capacity by taxing pedestrians and cross streets.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { websterCycle, effectiveGreen, greenEfficiency } from './js/model.js';
+renderChrome({"brandMain": "C₀ = (1.5L+5)/(1−Y)", "brandSub": "Webster Cycle", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const c35 = websterCycle(10, 0.35), c85 = websterCycle(10, 0.85);
+document.getElementById('thesis').innerHTML = `At 10 seconds of lost clearance time per cycle, a quiet road (Y=0.35) wants a snappy <strong>${c35.toFixed(0)}-second cycle</strong>. Push saturation to 85% and Webster's optimal cycle jumps 4.3× to <strong>${c85.toFixed(0)} seconds</strong> just to stop yellow lights from eating capacity!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${c35.toFixed(0)} s</b><span>Quiet (Y=0.35)</span></div><div class="kpi warn"><b>${websterCycle(10,0.70).toFixed(0)} s</b><span>Busy (Y=0.70)</span></div><div class="kpi bad"><b>${c85.toFixed(0)} s</b><span>Peak (Y=0.85)</span></div><div class="kpi"><b>${(greenEfficiency(c85,10)*100).toFixed(0)}%</b><span>Green share @ 85%</span></div>`;
+const W = 680, H = 220, sy = scale(0, 210, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.junctions.forEach((j, i) => {
+  const c = websterCycle(j.L, j.Y), x = 58 + i * 100;
+  svg('rect', { x, y: Math.max(24, sy(c)), width: 44, height: Math.max(2, 180 - Math.max(24, sy(c))), rx: 3, fill: c > 120 ? COL.terra : COL.teal }, g);
+  text(g, x + 22, 198, `Y=${j.Y}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 22, Math.max(24, sy(c)) - 5, `${Math.round(c)}s`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Junction</th><th class="n">Lost L</th><th class="n">Sum Y</th><th class="n">C₀ (s)</th><th class="n">Green %</th></tr></thead><tbody>` + data.junctions.map(j => {
+  const c = websterCycle(j.L, j.Y);
+  return `<tr><td>${j.name}</td><td class="n">${j.L} s</td><td class="n">${j.Y.toFixed(2)}</td><td class="n">${c.toFixed(1)} s</td><td class="n">${(greenEfficiency(c,j.L)*100).toFixed(1)}%</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>
