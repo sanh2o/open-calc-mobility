@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 811,
+    "slug": "runway-wake-vortex-heavy-plane-headway",
+    "title": "Runway Wake Turbulence: Why a Jumbo Cuts Arrivals",
+    "question": "Why does sliding one tiny regional jet behind a Super Heavy A380 wipe out nearly half the landing slots of a busy runway?",
+    "parent": "ApronSim",
+    "section": "BJ",
+    "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pairs": [
+    {
+      "name": "Medium → Medium",
+      "nm": 3.0,
+      "kts": 140
+    },
+    {
+      "name": "Heavy → Heavy",
+      "nm": 4.0,
+      "kts": 145
+    },
+    {
+      "name": "Heavy → Medium",
+      "nm": 5.0,
+      "kts": 140
+    },
+    {
+      "name": "Heavy → Small",
+      "nm": 6.0,
+      "kts": 125
+    },
+    {
+      "name": "Super → Medium",
+      "nm": 7.0,
+      "kts": 140
+    },
+    {
+      "name": "Super → Small",
+      "nm": 8.0,
+      "kts": 125
+    }
+  ]
+}

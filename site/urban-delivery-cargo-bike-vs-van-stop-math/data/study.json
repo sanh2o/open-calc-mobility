@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 818,
+    "slug": "urban-delivery-cargo-bike-vs-van-stop-math",
+    "title": "Cargo Bike vs. Delivery Van: The Parking Crossover",
+    "question": "In a dense city neighborhood, how close do drops need to be before an e-cargo bike beats a diesel van on stops per hour?",
+    "parent": "CanadaLogisticsSim",
+    "section": "BJ",
+    "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+    "places": [
+      "EU",
+      "US",
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "routes": [
+    {
+      "name": "Dense old town (100 m)",
+      "distKm": 0.1,
+      "vanParkS": 130,
+      "bikeParkS": 18
+    },
+    {
+      "name": "City core (250 m)",
+      "distKm": 0.25,
+      "vanParkS": 110,
+      "bikeParkS": 20
+    },
+    {
+      "name": "Mid-rise ring (500 m)",
+      "distKm": 0.5,
+      "vanParkS": 85,
+      "bikeParkS": 22
+    },
+    {
+      "name": "Inner suburb (1.0 km)",
+      "distKm": 1.0,
+      "vanParkS": 60,
+      "bikeParkS": 25
+    },
+    {
+      "name": "Outer suburb (2.5 km)",
+      "distKm": 2.5,
+      "vanParkS": 35,
+      "bikeParkS": 25
+    },
+    {
+      "name": "Rural sprawl (6.0 km)",
+      "distKm": 6.0,
+      "vanParkS": 25,
+      "bikeParkS": 25
+    }
+  ]
+}

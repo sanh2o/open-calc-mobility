@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ferry Turnaround Math: Why Ramps Beat Bigger Boats</title>
+<meta name="description" content="On a 20-minute river crossing, what carries more cars per hour: a bigger ferry or a drive-through double-ended ramp?">
+<meta property="og:title" content="Ferry Turnaround Math: Why Ramps Beat Bigger Boats">
+<meta property="og:description" content="On a 20-minute river crossing, what carries more cars per hour: a bigger ferry or a drive-through double-ended ramp?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #816 · Runways, Bikes, Signals, Ferries &amp; Transit Geometry · CanadaLogisticsSim · CA · NO · GB · GLOBAL</div>
+  <h1>On a 20-minute river crossing, what carries more cars per hour: a bigger ferry or a drive-through double-ended ramp?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>One-way cars/hr (teal) vs. share of time spent actually moving (ochre %)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Single-vessel continuous shuttle; assumes cars queue continuously and ramps match vessel lanes.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Turnaround time and hourly vehicle throughput across 6 ferry classes</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Same exact rule as Southwest Airlines and container ports: <strong>capital sitting motionless at a dock earns zero</strong>! Short-haul ferries in Norway and BC prioritize double-ended drive-through speed over ornate decks.</p><p>Adding a second deck without doubling ramp lanes hits diminishing returns fast on short hops.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Short hops (&lt;25 min): <strong>faster ramps beat bigger boats</strong> every time.</li><li>Long crossings (&gt;60 min): hull capacity dominates turnaround minutes.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ferryCycle } from './js/model.js';
+renderChrome({"brandMain": "C = N / (t_sail + t_turn)", "brandSub": "Ferry Turnaround", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rev = ferryCycle(100, 20, 7, 8, 2), dbl = ferryCycle(100, 20, 3.5, 4, 2);
+document.getElementById('thesis').innerHTML = `Same <strong>100-car hull</strong>, same <strong>20-min crossing</strong>: switching from reversing to drive-through cuts turnaround from <strong>${fmt.n(rev.turnMin, 1)} → ${fmt.n(dbl.turnMin, 1)} min</strong>, lifting capacity <strong>${Math.round(rev.carsPerHr)} → ${Math.round(dbl.carsPerHr)} cars/hr</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${Math.round(dbl.carsPerHr)}/hr</b><span>Double-ended 100-car</span></div><div class="kpi bad"><b>${Math.round(rev.carsPerHr)}/hr</b><span>Single-ended reverse</span></div><div class="kpi warn"><b>+${fmt.pct(dbl.carsPerHr / rev.carsPerHr - 1, 0)}</b><span>Free throughput gain</span></div><div class="kpi"><b>${fmt.pct(dbl.utilPct, 0)}</b><span>Time underway</span></div>`;
+const W = 680, H = 220, sy = scale(0, 340, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.ferries.forEach((f, i) => {
+  const r = ferryCycle(f.cars, f.sailMin, f.unloadSec, f.loadSec, f.lanes), x = 58 + i * 100;
+  svg('rect', { x, y: sy(r.carsPerHr), width: 48, height: Math.max(2, 180 - sy(r.carsPerHr)), rx: 3, fill: f.name.includes('Single') ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, f.name.slice(0, 12), { 'text-anchor': 'middle', 'font-size': 9 });
+  text(g, x + 24, sy(r.carsPerHr) - 5, String(Math.round(r.carsPerHr)), { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Ferry Class</th><th class="n">Cars</th><th class="n">Sail (m)</th><th class="n">Turn (m)</th><th class="n">Cars/hr</th><th class="n">Moving %</th></tr></thead><tbody>` + data.ferries.map(f => {
+  const r = ferryCycle(f.cars, f.sailMin, f.unloadSec, f.loadSec, f.lanes);
+  return `<tr><td>${f.name}</td><td class="n">${f.cars}</td><td class="n">${f.sailMin}</td><td class="n">${fmt.n(r.turnMin, 1)}</td><td class="n">${Math.round(r.carsPerHr)}</td><td class="n">${fmt.pct(r.utilPct, 0)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

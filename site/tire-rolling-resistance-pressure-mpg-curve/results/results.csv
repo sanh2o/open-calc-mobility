@@ -1,0 +1,7 @@
+name,mass,basePsi,baseCrr
+"Compact EV (1,600 kg)",1600,38,0.0085
+"Midsize sedan (1,500 kg)",1500,33,0.01
+"SUV (2,100 kg)",2100,35,0.011
+"Pickup truck (2,600 kg)",2600,38,0.012
+"City bus (14,000 kg)",14000,110,0.007
+"Heavy semi (36,000 kg)",36000,105,0.0055

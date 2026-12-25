@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "num": 816,
+    "slug": "ferry-turnaround-ramp-lanes-hourly-cars",
+    "title": "Ferry Turnaround Math: Why Ramps Beat Bigger Boats",
+    "question": "On a 20-minute river crossing, what carries more cars per hour: a bigger ferry or a drive-through double-ended ramp?",
+    "parent": "CanadaLogisticsSim",
+    "section": "BJ",
+    "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+    "places": [
+      "CA",
+      "NO",
+      "GB",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ferries": [
+    {
+      "name": "Small cable ferry",
+      "cars": 24,
+      "sailMin": 8,
+      "unloadSec": 4,
+      "loadSec": 5,
+      "lanes": 1
+    },
+    {
+      "name": "Island commuter",
+      "cars": 60,
+      "sailMin": 15,
+      "unloadSec": 3.5,
+      "loadSec": 4.5,
+      "lanes": 2
+    },
+    {
+      "name": "Single-end rev.",
+      "cars": 100,
+      "sailMin": 20,
+      "unloadSec": 7.0,
+      "loadSec": 8.0,
+      "lanes": 2
+    },
+    {
+      "name": "Double-end 2-lane",
+      "cars": 100,
+      "sailMin": 20,
+      "unloadSec": 3.5,
+      "loadSec": 4.0,
+      "lanes": 2
+    },
+    {
+      "name": "Double-end 4-lane",
+      "cars": 160,
+      "sailMin": 25,
+      "unloadSec": 3.5,
+      "loadSec": 4.0,
+      "lanes": 4
+    },
+    {
+      "name": "Major coastal",
+      "cars": 250,
+      "sailMin": 45,
+      "unloadSec": 4.0,
+      "loadSec": 4.5,
+      "lanes": 4
+    }
+  ]
+}

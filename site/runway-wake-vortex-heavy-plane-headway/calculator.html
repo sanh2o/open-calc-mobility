@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Runway Wake Turbulence: Why a Jumbo Cuts Arrivals</title>
+<meta name="description" content="Dial wake separation (NM) and follower approach speed (kt)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #811 · Runways, Bikes, Signals, Ferries &amp; Transit Geometry</div>
+  <h1>Dial wake separation (NM) and follower approach speed (kt)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Separation gap (NM) <span class="v" id="l-nm"></span></label><input id="r-nm" type="range" min="2.5" max="10" step="0.5" value="5"></div>
+<div class="ctl"><label>Approach speed (kt) <span class="v" id="l-kt"></span></label><input id="r-kt" type="range" min="110" max="165" step="5" value="140"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Runway arrival throughput curve vs. separation distance (NM)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { headwaySec, runwayCap, capacityDropPct } from './js/model.js';
+renderChrome({"brandMain": "C = V_app / sep", "brandSub": "Wake Separation", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn = document.getElementById('r-nm'), rk = document.getElementById('r-kt');
+function render() {
+  const nm = +rn.value, kt = +rk.value;
+  const hw = headwaySec(nm, kt), cap = runwayCap(nm, kt), drop = capacityDropPct(3, 140, nm, kt);
+  document.getElementById('l-nm').textContent = `${nm.toFixed(1)} NM`;
+  document.getElementById('l-kt').textContent = `${kt} kt`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(cap, 1)}/hr</b><span>Arrival rate</span></div><div class="kpi warn"><b>${Math.round(hw)} s</b><span>Time headway</span></div><div class="kpi ${drop > 0.3 ? 'bad' : 'good'}"><b>${drop >= 0 ? '−' : '+'}${fmt.pct(Math.abs(drop), 0)}</b><span>vs 3 NM / 140 kt</span></div><div class="kpi"><b>${Math.round(cap * 16)}</b><span>16-hr slot cap</span></div>`;
+  document.getElementById('cc-note').textContent = `Every extra 1 NM of wake spacing at ${kt} kt adds ${(3600 / kt).toFixed(1)} seconds of dead runway air.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(2.5, 10, 48, W - 24), sy = scale(0, 65, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  let d = '';
+  for (let x = 2.5; x <= 10.01; x += 0.25) d += `${x === 2.5 ? 'M' : 'L'}${sx(x)},${sy(runwayCap(x, kt))}`;
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(nm), cy: sy(cap), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Wake separation distance (NM)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rn, rk].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

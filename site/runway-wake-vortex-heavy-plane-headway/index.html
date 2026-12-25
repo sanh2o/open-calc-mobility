@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Runway Wake Turbulence: Why a Jumbo Cuts Arrivals</title>
+<meta name="description" content="Why does sliding one tiny regional jet behind a Super Heavy A380 wipe out nearly half the landing slots of a busy runway?">
+<meta property="og:title" content="Runway Wake Turbulence: Why a Jumbo Cuts Arrivals">
+<meta property="og:description" content="Why does sliding one tiny regional jet behind a Super Heavy A380 wipe out nearly half the landing slots of a busy runway?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #811 · Runways, Bikes, Signals, Ferries &amp; Transit Geometry · ApronSim · GLOBAL · US · IN · EU</div>
+  <h1>Why does sliding one tiny regional jet behind a Super Heavy A380 wipe out nearly half the landing slots of a busy runway?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Single-runway arrivals per hour by ICAO leader → follower wake pair</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Based on 140 kt (M/H) or 125 kt (Small) final approach speed; zero extra buffer for runway exit time.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Headway seconds and hourly capacity across 6 wake pairs</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Wingtip vortices spin hardest behind heavy, slow, dirty-configured jets — and vanish fastest in crosswinds. That's why Heathrow, JFK, and Mumbai cluster heavy arrivals in waves instead of interleaving small props behind jumbos!</p><p>Modern RECAT-EU/FAA time-based wake rules trim 0.5–1.5 NM off overly coarse legacy categories, buying millions in concrete-free runway capacity.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Batching aircraft by weight class avoids dead <strong>7–8 NM wake holes</strong> between landings.</li><li>Strong headwinds shrink ground speed and quietly cut arrival rate under fixed-distance radar rules.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { headwaySec, runwayCap } from './js/model.js';
+renderChrome({"brandMain": "C = V_app / sep", "brandSub": "Wake Separation", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const base = runwayCap(3, 140), sup = runwayCap(8, 125);
+document.getElementById('thesis').innerHTML = `Standard <strong>3 NM spacing at 140 kt</strong> lands <strong>${fmt.n(base, 1)} planes/hr</strong>. Following a Super with a Small jet (<strong>8 NM</strong>) drops the rate to <strong>${fmt.n(sup, 1)}/hr</strong> — a <strong>${fmt.pct(1 - sup / base, 0)} capacity cliff!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(base, 1)}/hr</b><span>3 NM baseline</span></div><div class="kpi bad"><b>${fmt.n(sup, 1)}/hr</b><span>Super → Small (8 NM)</span></div><div class="kpi warn"><b>${Math.round(headwaySec(8, 125))} s</b><span>Wake headway</span></div><div class="kpi"><b>${Math.round(headwaySec(3, 140))} s</b><span>Normal headway</span></div>`;
+const W = 680, H = 220, sy = scale(0, 52, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.pairs.forEach((p, i) => {
+  const cap = runwayCap(p.nm, p.kts), x = 58 + i * 100;
+  svg('rect', { x, y: sy(cap), width: 48, height: Math.max(2, 180 - sy(cap)), rx: 3, fill: cap < 25 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, p.name.replace(' → ', '→').slice(0, 12), { 'text-anchor': 'middle', 'font-size': 9 });
+  text(g, x + 24, sy(cap) - 5, fmt.n(cap, 1), { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Pair</th><th class="n">Gap (NM)</th><th class="n">Speed (kt)</th><th class="n">Headway (s)</th><th class="n">Arrivals/hr</th></tr></thead><tbody>` + data.pairs.map(p => `<tr><td>${p.name}</td><td class="n">${p.nm.toFixed(1)}</td><td class="n">${p.kts}</td><td class="n">${Math.round(headwaySec(p.nm, p.kts))}</td><td class="n">${fmt.n(runwayCap(p.nm, p.kts), 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

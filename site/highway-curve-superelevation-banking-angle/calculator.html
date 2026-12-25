@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Highway Curve Banking: How Steep Saves a Skid?</title>
+<meta name="description" content="Dial curve radius, banking slope, and entry speed to see required tire grip">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #815 · Runways, Bikes, Signals, Ferries &amp; Transit Geometry</div>
+  <h1>Dial curve radius, banking slope, and entry speed to see required tire grip</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Curve radius (m) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="40" max="800" step="10" value="250"></div>
+<div class="ctl"><label>Banking slope e (%) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="0" max="12" step="0.5" value="6"></div>
+<div class="ctl"><label>Entry speed (km/h) <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="30" max="140" step="2" value="90"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Lateral friction demand f grows with v² across entry speeds</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { maxCurveSpeedKmh, requiredFriction } from './js/model.js';
+renderChrome({"brandMain": "v²/(gR) = e + f", "brandSub": "Curve Banking", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rr = document.getElementById('r-r'), re = document.getElementById('r-e'), rv = document.getElementById('r-v');
+function render() {
+  const r = +rr.value, e = +re.value / 100, v = +rv.value;
+  const f = requiredFriction(v, r, e), v0 = maxCurveSpeedKmh(r, e, 0);
+  document.getElementById('l-r').textContent = `${r} m`;
+  document.getElementById('l-e').textContent = `${+re.value}%`;
+  document.getElementById('l-v').textContent = `${v} km/h`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${f > 0.25 ? 'bad' : f > 0.14 ? 'warn' : 'good'}"><b>${f.toFixed(2)} g</b><span>Side friction needed</span></div><div class="kpi"><b>${fmt.n(v0, 0)} km/h</b><span>Zero-grip speed</span></div><div class="kpi warn"><b>${fmt.n(maxCurveSpeedKmh(r, e, 0.14), 0)} km/h</b><span>AASHTO comfort</span></div><div class="kpi"><b>${fmt.n(maxCurveSpeedKmh(r, e, 0.30), 0)} km/h</b><span>Wet skid ceiling</span></div>`;
+  document.getElementById('cc-note').textContent = f <= 0 ? 'Inside zero-grip balance — gravity holds your car safely even on glare ice!' : f > 0.30 ? 'Exceeds typical wet-tire grip (f ≈ 0.30) — high skid risk in rain!' : 'Within wet-tire friction envelope.';
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(30, 140, 48, W - 24), sy = scale(-0.1, 0.8, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 48, y1: sy(0.30), x2: W - 24, y2: sy(0.30), stroke: COL.terra, 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }, g);
+  let d = '';
+  for (let s = 30; s <= 140; s += 2) d += `${s === 30 ? 'M' : 'L'}${sx(s)},${sy(Math.min(0.8, Math.max(-0.1, requiredFriction(s, r, e))))}`;
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(v), cy: sy(Math.min(0.8, Math.max(-0.1, f))), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Entry speed (km/h) — dashed line = wet skid (~0.30 g)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rr, re, rv].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

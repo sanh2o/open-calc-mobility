@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Optimal Metro Station Spacing: Walk vs. Speed</title>
+<meta name="description" content="Dial average rider trip length and per-stop time penalty">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #817 · Runways, Bikes, Signals, Ferries &amp; Transit Geometry</div>
+  <h1>Dial average rider trip length and per-stop time penalty</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Trip length (km) <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="2" max="25" step="1" value="6"></div>
+<div class="ctl"><label>Time lost per stop (s) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="25" max="90" step="5" value="55"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Total door-to-door trip minutes vs. station spacing (dot = minimum S*)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { optimalSpacingM, totalTripMin } from './js/model.js';
+renderChrome({"brandMain": "S* = √(4·v_w·L·t_s)", "brandSub": "Station Spacing", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rl = document.getElementById('r-l'), rt = document.getElementById('r-t');
+function render() {
+  const L = +rl.value * 1000, tS = +rt.value;
+  const sStar = optimalSpacingM(L, tS, 1.25);
+  const tMin = totalTripMin(sStar, L, tS);
+  document.getElementById('l-l').textContent = `${+rl.value} km`;
+  document.getElementById('l-t').textContent = `${tS} s`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${Math.round(sStar)} m</b><span>Optimal spacing S*</span></div><div class="kpi"><b>${fmt.n(tMin, 1)} min</b><span>Fastest trip</span></div><div class="kpi warn"><b>${Math.round(sStar / 4)} m</b><span>Avg walk each end</span></div><div class="kpi"><b>${(L / sStar).toFixed(1)}</b><span>Avg stops passed</span></div>`;
+  document.getElementById('cc-note').textContent = `Notice the flat U-shaped valley — spacing within ±25% of ${Math.round(sStar)} m costs less than 30 extra seconds!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(300, 3500, 48, W - 24);
+  const pts = []; let mx = 0, mn = 1e9;
+  for (let s = 300; s <= 3500; s += 50) { const y = totalTripMin(s, L, tS); pts.push([s, y]); mx = Math.max(mx, y); mn = Math.min(mn, y); }
+  const sy = scale(mn * 0.9, mx * 1.05, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: pts.map(([s, y], i) => `${i === 0 ? 'M' : 'L'}${sx(s)},${sy(y)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(Math.min(3500, sStar)), cy: sy(tMin), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Station spacing (300 m → 3,500 m)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rl, rt].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

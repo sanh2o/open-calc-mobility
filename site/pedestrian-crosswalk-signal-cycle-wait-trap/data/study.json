@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 813,
+    "slug": "pedestrian-crosswalk-signal-cycle-wait-trap",
+    "title": "Crosswalk Signal Delay: Why Long Cycles Punish Walkers",
+    "question": "If a city doubles a traffic signal cycle from 60 s to 120 s (keeping green % the same), what happens to a walker's average wait?",
+    "parent": "NagaraAtlas",
+    "section": "BJ",
+    "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "CA"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "signals": [
+    {
+      "name": "Compact urban (45 s)",
+      "cycle": 45,
+      "walk": 14
+    },
+    {
+      "name": "Balanced city (60 s)",
+      "cycle": 60,
+      "walk": 15
+    },
+    {
+      "name": "Standard arterial (90 s)",
+      "cycle": 90,
+      "walk": 18
+    },
+    {
+      "name": "Wide stroad (120 s)",
+      "cycle": 120,
+      "walk": 20
+    },
+    {
+      "name": "Mega junction (150 s)",
+      "cycle": 150,
+      "walk": 22
+    },
+    {
+      "name": "Indian 4-phase (180 s)",
+      "cycle": 180,
+      "walk": 24
+    }
+  ]
+}

@@ -1,12 +1,12 @@
-# Mobility & Cities Studies (42)
+# Mobility & Cities Studies (52)
 
-42 interactive open-data calculation studies covering transit queues, speed breakers, parking, BRT corridors, ferries, canals, and urban mobility across India, Africa, Latin America, Europe, and North America.
+52 interactive open-data calculation studies covering transit queues, speed breakers, parking, BRT corridors, ferries, canals, and urban mobility across India, Africa, Latin America, Europe, and North America.
 
 - **Live Scrollable Hub:** https://sanh2o.github.io/open-calc-mobility/
 - **Portfolio Index:** https://sanh2o.github.io/
 - **Machine-readable Catalog:** `site/data/catalog.json`
 
-## Studies (42)
+## Studies (52)
 
 | # | Study | Question | Calculator |
 |---:|---|---|---|
@@ -52,7 +52,13 @@
 | #668 | [Stopping Distance: Double Speed = 4× Brake](https://sanh2o.github.io/open-calc-mobility/highway-stopping-distance-speed-squared/) | If you bump highway speed just 20% (100 → 120 km/h), why does your emergency braking zone blow up by +44%? | [highway-stopping-distance-speed-squared](https://sanh2o.github.io/open-calc-mobility/highway-stopping-distance-speed-squared/calculator.html) |
 | #669 | [Green Wave: Exact Speed to Never Hit Red](https://sanh2o.github.io/open-calc-mobility/green-wave-traffic-signal-offset-speed/) | Why does racing 15 km/h over the speed limit down a synchronized avenue trap you at EVERY single red light? | [green-wave-traffic-signal-offset-speed](https://sanh2o.github.io/open-calc-mobility/green-wave-traffic-signal-offset-speed/calculator.html) |
 | #670 | [Mega-Ship Stability: Metacentric Height GM](https://sanh2o.github.io/open-calc-mobility/container-stacking-teu-ship-stability-gm/) | How can a steel container ship stack 10 boxes high above the deck without flipping straight upside down in a storm? | [container-stacking-teu-ship-stability-gm](https://sanh2o.github.io/open-calc-mobility/container-stacking-teu-ship-stability-gm/calculator.html) |
-
-## License & Limits
-
-MIT License. All calculators use static client-side JavaScript and open benchmark parameters; each study includes a *What This Calculation Cannot Say* section in its `results/RESULTS.md`.
+| #811 | [Runway Wake Turbulence: Why a Jumbo Cuts Arrivals](https://sanh2o.github.io/open-calc-mobility/runway-wake-vortex-heavy-plane-headway/) | Why does sliding one tiny regional jet behind a Super Heavy A380 wipe out nearly half the landing slots of a busy runway? | [runway-wake-vortex-heavy-plane-headway](https://sanh2o.github.io/open-calc-mobility/runway-wake-vortex-heavy-plane-headway/calculator.html) |
+| #812 | [Bicycle Aero Drag: Why 80% of Your Effort Fights Air](https://sanh2o.github.io/open-calc-mobility/bicycle-aerodynamic-drag-upright-vs-aero/) | On flat ground at 35 km/h, how much faster does simply tucking low make you — without pedaling a single extra watt? | [bicycle-aerodynamic-drag-upright-vs-aero](https://sanh2o.github.io/open-calc-mobility/bicycle-aerodynamic-drag-upright-vs-aero/calculator.html) |
+| #813 | [Crosswalk Signal Delay: Why Long Cycles Punish Walkers](https://sanh2o.github.io/open-calc-mobility/pedestrian-crosswalk-signal-cycle-wait-trap/) | If a city doubles a traffic signal cycle from 60 s to 120 s (keeping green % the same), what happens to a walker's average wait? | [pedestrian-crosswalk-signal-cycle-wait-trap](https://sanh2o.github.io/open-calc-mobility/pedestrian-crosswalk-signal-cycle-wait-trap/calculator.html) |
+| #814 | [Bus vs. Tram Dwell: The Single-Door Bottleneck](https://sanh2o.github.io/open-calc-mobility/tram-vs-bus-boarding-all-door-dwell-math/) | If 30 passengers board at a busy stop, how fast does adding all-door tap-on turn a sluggish bus into a metro-speed tram? | [tram-vs-bus-boarding-all-door-dwell-math](https://sanh2o.github.io/open-calc-mobility/tram-vs-bus-boarding-all-door-dwell-math/calculator.html) |
+| #815 | [Highway Curve Banking: How Steep Saves a Skid?](https://sanh2o.github.io/open-calc-mobility/highway-curve-superelevation-banking-angle/) | On an icy curve with zero tire grip, how fast can you safely take a banked highway ramp — and why does speed square the danger? | [highway-curve-superelevation-banking-angle](https://sanh2o.github.io/open-calc-mobility/highway-curve-superelevation-banking-angle/calculator.html) |
+| #816 | [Ferry Turnaround Math: Why Ramps Beat Bigger Boats](https://sanh2o.github.io/open-calc-mobility/ferry-turnaround-ramp-lanes-hourly-cars/) | On a 20-minute river crossing, what carries more cars per hour: a bigger ferry or a drive-through double-ended ramp? | [ferry-turnaround-ramp-lanes-hourly-cars](https://sanh2o.github.io/open-calc-mobility/ferry-turnaround-ramp-lanes-hourly-cars/calculator.html) |
+| #817 | [Optimal Metro Station Spacing: Walk vs. Speed](https://sanh2o.github.io/open-calc-mobility/metro-station-spacing-access-vs-speed-opt/) | If you put subway stations too close together, trains crawl; too far apart, riders walk forever — where is the exact math sweet spot? | [metro-station-spacing-access-vs-speed-opt](https://sanh2o.github.io/open-calc-mobility/metro-station-spacing-access-vs-speed-opt/calculator.html) |
+| #818 | [Cargo Bike vs. Delivery Van: The Parking Crossover](https://sanh2o.github.io/open-calc-mobility/urban-delivery-cargo-bike-vs-van-stop-math/) | In a dense city neighborhood, how close do drops need to be before an e-cargo bike beats a diesel van on stops per hour? | [urban-delivery-cargo-bike-vs-van-stop-math](https://sanh2o.github.io/open-calc-mobility/urban-delivery-cargo-bike-vs-van-stop-math/calculator.html) |
+| #819 | [Helicopter Hover Power: Why Small Rotors Drain Batteries](https://sanh2o.github.io/open-calc-mobility/helicopter-hover-disk-loading-power-wall/) | Why can a wide slow helicopter rotor hover on a fraction of the power a tiny compact eVTOL drone burns for the same weight? | [helicopter-hover-disk-loading-power-wall](https://sanh2o.github.io/open-calc-mobility/helicopter-hover-disk-loading-power-wall/calculator.html) |
+| #820 | [Underinflated Tires: The Quiet Fuel & Range Tax](https://sanh2o.github.io/open-calc-mobility/tire-rolling-resistance-pressure-mpg-curve/) | If all four tires drop 25% below target PSI, how much extra rolling energy disappears straight into warm rubber? | [tire-rolling-resistance-pressure-mpg-curve](https://sanh2o.github.io/open-calc-mobility/tire-rolling-resistance-pressure-mpg-curve/calculator.html) |

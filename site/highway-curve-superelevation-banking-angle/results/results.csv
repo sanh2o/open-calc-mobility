@@ -1,0 +1,7 @@
+name,r,e
+"City loop ramp (R=60 m)",60,0.06
+"Urban cloverleaf (R=100 m)",100,0.08
+"Suburban exit (R=180 m)",180,0.06
+"Highway curve (R=300 m)",300,0.08
+"Expressway bend (R=500 m)",500,0.06
+"High-speed sweep (R=800 m)",800,0.04

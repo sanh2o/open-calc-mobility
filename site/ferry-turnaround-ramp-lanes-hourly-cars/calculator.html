@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Ferry Turnaround Math: Why Ramps Beat Bigger Boats</title>
+<meta name="description" content="Dial ferry car capacity, crossing time, and ramp lanes">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #816 · Runways, Bikes, Signals, Ferries &amp; Transit Geometry</div>
+  <h1>Dial ferry car capacity, crossing time, and ramp lanes</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Car deck capacity <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="20" max="300" step="10" value="100"></div>
+<div class="ctl"><label>One-way sail time (min) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="5" max="90" step="5" value="20"></div>
+<div class="ctl"><label>Active ramp lanes <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="1" max="6" step="1" value="2"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Throughput vs. ramp lanes (short routes reward fast ramps most!)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ferryCycle } from './js/model.js';
+renderChrome({"brandMain": "C = N / (t_sail + t_turn)", "brandSub": "Ferry Turnaround", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rc = document.getElementById('r-c'), rs = document.getElementById('r-s'), rl = document.getElementById('r-l');
+function render() {
+  const c = +rc.value, s = +rs.value, l = +rl.value;
+  const r = ferryCycle(c, s, 3.5, 4.0, l);
+  document.getElementById('l-c').textContent = c;
+  document.getElementById('l-s').textContent = `${s} min`;
+  document.getElementById('l-l').textContent = l;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${Math.round(r.carsPerHr)}/hr</b><span>Cars per hour</span></div><div class="kpi warn"><b>${fmt.n(r.turnMin, 1)} min</b><span>Turnaround</span></div><div class="kpi"><b>${fmt.n(r.oneWayCycleMin, 1)} min</b><span>Total leg cycle</span></div><div class="kpi"><b>${fmt.pct(r.utilPct, 0)}</b><span>Time sailing</span></div>`;
+  document.getElementById('cc-note').textContent = r.utilPct < 0.6 ? 'Vessel spends over 40% of its life sitting at the dock — widen ramps before buying a bigger boat!' : 'Long crossing dominates cycle time — deck capacity drives throughput.';
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, mx = ferryCycle(c, s, 3.5, 4.0, 6).carsPerHr * 1.2;
+  const sy = scale(0, mx, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  for (let i = 1; i <= 6; i++) {
+    const val = ferryCycle(c, s, 3.5, 4.0, i).carsPerHr, x = 68 + (i - 1) * 76;
+    svg('rect', { x, y: sy(val), width: 52, height: Math.max(2, 145 - sy(val)), rx: 3, fill: i === l ? COL.terra : COL.teal }, g);
+    text(g, x + 26, 162, `${i} lane${i > 1 ? 's' : ''}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  }
+}
+[rc, rs, rl].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

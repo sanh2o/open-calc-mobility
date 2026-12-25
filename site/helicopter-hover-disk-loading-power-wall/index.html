@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Helicopter Hover Power: Why Small Rotors Drain Batteries</title>
+<meta name="description" content="Why can a wide slow helicopter rotor hover on a fraction of the power a tiny compact eVTOL drone burns for the same weight?">
+<meta property="og:title" content="Helicopter Hover Power: Why Small Rotors Drain Batteries">
+<meta property="og:description" content="Why can a wide slow helicopter rotor hover on a fraction of the power a tiny compact eVTOL drone burns for the same weight?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #819 · Runways, Bikes, Signals, Ferries &amp; Transit Geometry · ApronSim · GLOBAL · US</div>
+  <h1>Why can a wide slow helicopter rotor hover on a fraction of the power a tiny compact eVTOL drone burns for the same weight?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Real hover power per kilogram lifted (W/kg, FoM = 0.72) across rotorcraft classes</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Moving a lot of air slowly beats accelerating a tiny column of air brutally fast.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Disk loading and hover power across 6 aircraft</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Why does a jet-pack or tiny hoverbike burn through fuel in minutes? Tiny exhaust area sends disk loading skyrocketing past 1,000 kg/m², demanding kilowatts for every single kilogram of rider!</p><p>That same physics explains why eVTOL air taxis rely on transitioning quickly to fixed wings for cruise.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>4× more rotor area halves hover power</strong> — no motor or battery trick escapes momentum theory.</li><li>Winged eVTOLs hover briefly only at takeoff, then let low-drag wings carry the load.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hoverPower } from './js/model.js';
+renderChrome({"brandMain": "P = T^(3/2) / √(2ρA)", "brandSub": "Hover Power Law", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const r44 = hoverPower(1134, 80), v22 = hoverPower(23860, 210);
+document.getElementById('thesis').innerHTML = `A light <strong>R44 helicopter</strong> hovers on just <strong>${Math.round(r44.wPerKg)} W/kg</strong>. A heavy <strong>V-22 tiltrotor</strong> (8× the disk loading!) demands <strong>${Math.round(v22.wPerKg)} W/kg</strong> — nearly <strong>${fmt.n(v22.wPerKg / r44.wPerKg, 1)}× more power per kilo!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${Math.round(hoverPower(90, 1000).wPerKg)} W/kg</b><span>Human-powered heli</span></div><div class="kpi"><b>${Math.round(r44.wPerKg)} W/kg</b><span>Robinson R44</span></div><div class="kpi warn"><b>${Math.round(hoverPower(2400, 42).wPerKg)} W/kg</b><span>eVTOL air taxi</span></div><div class="kpi bad"><b>${Math.round(v22.wPerKg)} W/kg</b><span>V-22 Osprey</span></div>`;
+const W = 680, H = 220, sy = scale(0, 320, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.craft.forEach((c, i) => {
+  const h = hoverPower(c.massKg, c.areaM2), x = 58 + i * 100;
+  svg('rect', { x, y: sy(Math.min(320, h.wPerKg)), width: 48, height: Math.max(2, 180 - sy(Math.min(320, h.wPerKg))), rx: 3, fill: h.wPerKg > 180 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, c.name.split(' ')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(Math.min(320, h.wPerKg)) - 5, `${Math.round(h.wPerKg)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Aircraft</th><th class="n">Mass (kg)</th><th class="n">Disk (m²)</th><th class="n">kg/m²</th><th class="n">Real kW</th><th class="n">W/kg</th></tr></thead><tbody>` + data.craft.map(c => {
+  const h = hoverPower(c.massKg, c.areaM2);
+  return `<tr><td>${c.name}</td><td class="n">${c.massKg.toLocaleString()}</td><td class="n">${c.areaM2}</td><td class="n">${fmt.n(h.diskLoadingKgM2, 1)}</td><td class="n">${fmt.n(h.realW / 1000, 1)}</td><td class="n">${Math.round(h.wPerKg)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

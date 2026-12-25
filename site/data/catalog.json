@@ -1,9 +1,9 @@
 {
   "schema": "open-calc-theme-v1",
-  "repo": "sanh2o/open-calc-mobility",
+  "repo": "open-calc-mobility",
   "theme": "Mobility & cities",
-  "title": "Mobility & Cities Studies (42)",
-  "count": 42,
+  "title": "Mobility & Cities Studies (52)",
+  "count": 52,
   "studies": [
     {
       "num": 101,
@@ -1077,6 +1077,273 @@
       "tone": "slate",
       "status": "published",
       "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 811,
+      "slug": "runway-wake-vortex-heavy-plane-headway",
+      "chunk": 72,
+      "section": "BJ",
+      "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+      "title": "Runway Wake Turbulence: Why a Jumbo Cuts Arrivals",
+      "question": "Why does sliding one tiny regional jet behind a Super Heavy A380 wipe out nearly half the landing slots of a busy runway?",
+      "hook": "At 140 kt approach speed, standard 3 NM spacing handles 46.7 arrivals/hr. Putting a Small jet",
+      "key_stat": "At 140 kt approach speed, standard 3 NM spacing handles 46.7 arrivals/hr. Putting a Small jet behind a Super (8 NM ICAO wake gap) stretches that gap to 206 seconds — slashing peak single-runway flow down to just 17.5 planes/hr!",
+      "blurb": "ICAO wake-turbulence separation calculator comparing approach speeds, leader-follower weight pairs, and single-runway hourly landing capacity.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 812,
+      "slug": "bicycle-aerodynamic-drag-upright-vs-aero",
+      "chunk": 72,
+      "section": "BJ",
+      "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+      "title": "Bicycle Aero Drag: Why 80% of Your Effort Fights Air",
+      "question": "On flat ground at 35 km/h, how much faster does simply tucking low make you — without pedaling a single extra watt?",
+      "hook": "Aerodynamic drag power scales with v³! At 36 km/h (10 m/s), an upright commuter bike (CdA =",
+      "key_stat": "Aerodynamic drag power scales with v³! At 36 km/h (10 m/s), an upright commuter bike (CdA = 0.55 m²) burns 364 W just pushing air — while a tucked road position (CdA = 0.25 m²) drops it to 180 W, saving 184 watts for free!",
+      "blurb": "Exact cycling power balance separating aerodynamic drag (½ρCdAv³) from rolling resistance (Crr·m·g·v) across riding postures.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "NL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 813,
+      "slug": "pedestrian-crosswalk-signal-cycle-wait-trap",
+      "chunk": 72,
+      "section": "BJ",
+      "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+      "title": "Crosswalk Signal Delay: Why Long Cycles Punish Walkers",
+      "question": "If a city doubles a traffic signal cycle from 60 s to 120 s (keeping green % the same), what happens to a walker's average wait?",
+      "hook": "Under random arrivals, average crosswalk wait W = r² / (2C) scales LINEARLY with cycle length",
+      "key_stat": "Under random arrivals, average crosswalk wait W = r² / (2C) scales LINEARLY with cycle length C! At a 20% walk window, doubling C from 60 s → 120 s doubles your wait from 19.2 s → 38.4 s (and max wait from 48 s → 96 s)!",
+      "blurb": "Uniform-arrival pedestrian signal delay formula proving why oversized car-oriented signal cycles double walking delay and trigger jaywalking.",
+      "parent": "NagaraAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "CA"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 814,
+      "slug": "tram-vs-bus-boarding-all-door-dwell-math",
+      "chunk": 72,
+      "section": "BJ",
+      "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+      "title": "Bus vs. Tram Dwell: The Single-Door Bottleneck",
+      "question": "If 30 passengers board at a busy stop, how fast does adding all-door tap-on turn a sluggish bus into a metro-speed tram?",
+      "hook": "Front-door cash boarding (4 s/pax, 1 door) locks a bus at the curb for 125 seconds — while",
+      "key_stat": "Front-door cash boarding (4 s/pax, 1 door) locks a bus at the curb for 125 seconds — while 4-door level tap-on boarding (1.2 s/pax, 4 doors) clears the exact same 30 riders in just 14 seconds (an 8.9× speedup!)",
+      "blurb": "Compares curb dwell time across door counts and fare-payment friction (cash, swipe, contactless all-door, off-board proof-of-payment).",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "CA",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 815,
+      "slug": "highway-curve-superelevation-banking-angle",
+      "chunk": 72,
+      "section": "BJ",
+      "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+      "title": "Highway Curve Banking: How Steep Saves a Skid?",
+      "question": "On an icy curve with zero tire grip, how fast can you safely take a banked highway ramp — and why does speed square the danger?",
+      "hook": "Highway banking obeys v² / (g·R) = e + f! On a 300 m radius ramp banked at 8%, zero-friction",
+      "key_stat": "Highway banking obeys v² / (g·R) = e + f! On a 300 m radius ramp banked at 8%, zero-friction safe speed is 55 km/h — while dry tires (f=0.14) allow 91 km/h. Entering just 30% faster demands 69% MORE lateral grip!",
+      "blurb": "AASHTO curve superelevation (e) and side-friction (f) calculator showing zero-grip neutral speed vs. dry and icy skid ceilings.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "CA"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 816,
+      "slug": "ferry-turnaround-ramp-lanes-hourly-cars",
+      "chunk": 72,
+      "section": "BJ",
+      "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+      "title": "Ferry Turnaround Math: Why Ramps Beat Bigger Boats",
+      "question": "On a 20-minute river crossing, what carries more cars per hour: a bigger ferry or a drive-through double-ended ramp?",
+      "hook": "When sailing takes 20 min each way, a 100-car vessel turning around in 25 min delivers 154",
+      "key_stat": "When sailing takes 20 min each way, a 100-car vessel turning around in 25 min delivers 154 cars/hr. Halving turnaround to 10 min jumps throughput to 200 cars/hr (+30%) — identical to paying for a 30% bigger ship!",
+      "blurb": "Models ro-ro ferry capacity per hour comparing sailing time, car-deck size, ramp lanes, and single-ended reversing vs. double-ended drive-through.",
+      "parent": "CanadaLogisticsSim",
+      "places": [
+        "CA",
+        "NO",
+        "GB",
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 817,
+      "slug": "metro-station-spacing-access-vs-speed-opt",
+      "chunk": 72,
+      "section": "BJ",
+      "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+      "title": "Optimal Metro Station Spacing: Walk vs. Speed",
+      "question": "If you put subway stations too close together, trains crawl; too far apart, riders walk forever — where is the exact math sweet spot?",
+      "hook": "Minimizing door-to-door trip time (average walk S / 4v_w plus stop delay (L/S)·t_stop) yields",
+      "key_stat": "Minimizing door-to-door trip time (average walk S / 4v_w plus stop delay (L/S)·t_stop) yields S* = √(4 · v_w · L · t_stop)! For a 6 km trip with 55 s stop loss, optimal spacing hits ~1,260 m — right where Tokyo, London, and Delhi outer lines converge!",
+      "blurb": "Closed-form transit optimization balancing walking access distance against per-stop deceleration, dwell, and acceleration penalties.",
+      "parent": "MumbaiRailSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 818,
+      "slug": "urban-delivery-cargo-bike-vs-van-stop-math",
+      "chunk": 72,
+      "section": "BJ",
+      "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+      "title": "Cargo Bike vs. Delivery Van: The Parking Crossover",
+      "question": "In a dense city neighborhood, how close do drops need to be before an e-cargo bike beats a diesel van on stops per hour?",
+      "hook": "A van cruises faster (28 vs 18 km/h) yet burns ~110 s parking/curb time per stop vs ~20 s for",
+      "key_stat": "A van cruises faster (28 vs 18 km/h) yet burns ~110 s parking/curb time per stop vs ~20 s for an e-cargo bike! Below ~1.1 km between drops, the slow bike beats the van handily — delivering 2× the drops/hr in dense blocks!",
+      "blurb": "Compares parcel drops per hour and stem-mileage break-even between an e-cargo bike and an urban delivery van across stop density and curb parking time.",
+      "parent": "CanadaLogisticsSim",
+      "places": [
+        "EU",
+        "US",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 819,
+      "slug": "helicopter-hover-disk-loading-power-wall",
+      "chunk": 72,
+      "section": "BJ",
+      "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+      "title": "Helicopter Hover Power: Why Small Rotors Drain Batteries",
+      "question": "Why can a wide slow helicopter rotor hover on a fraction of the power a tiny compact eVTOL drone burns for the same weight?",
+      "hook": "Momentum theory gives ideal hover power P = T^(3/2) / √(2·ρ·A)! Halving rotor radius slashes",
+      "key_stat": "Momentum theory gives ideal hover power P = T^(3/2) / √(2·ρ·A)! Halving rotor radius slashes disk area 4× and DOUBLES the power needed to lift the exact same kilogram!",
+      "blurb": "Actuator-disk momentum theory calculator comparing disk loading (kg/m²) and specific hover power (W/kg) across helicopters, tiltrotors, and quadcopter eVTOLs.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 820,
+      "slug": "tire-rolling-resistance-pressure-mpg-curve",
+      "chunk": 72,
+      "section": "BJ",
+      "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+      "title": "Underinflated Tires: The Quiet Fuel & Range Tax",
+      "question": "If all four tires drop 25% below target PSI, how much extra rolling energy disappears straight into warm rubber?",
+      "hook": "Rolling resistance scales roughly as Crr ∝ P^(−0.45) on smooth asphalt! Dropping a car’s tires",
+      "key_stat": "Rolling resistance scales roughly as Crr ∝ P^(−0.45) on smooth asphalt! Dropping a car’s tires from 35 → 22 PSI raises Crr by ~23%, cutting city fuel economy/EV range by ~5–8% while shortening tread life!",
+      "blurb": "Models tire hysteresis rolling drag force and highway/city energy loss as a function of inflation pressure (PSI) and vehicle mass.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "CA"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
       "tab_labels": [
         "Overview",
         "Calculator",

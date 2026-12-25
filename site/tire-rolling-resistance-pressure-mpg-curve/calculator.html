@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Underinflated Tires: The Quiet Fuel &amp; Range Tax</title>
+<meta name="description" content="Dial vehicle mass, tire pressure, and cruise speed">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #820 · Runways, Bikes, Signals, Ferries &amp; Transit Geometry</div>
+  <h1>Dial vehicle mass, tire pressure, and cruise speed</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Vehicle mass (kg) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="1000" max="3500" step="100" value="1600"></div>
+<div class="ctl"><label>Tire pressure (PSI) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="18" max="46" step="1" value="26"></div>
+<div class="ctl"><label>Cruise speed (km/h) <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="30" max="130" step="5" value="80"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Rolling drag power (kW) across inflation pressure (18 → 46 PSI)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { crrAtPsi, rollingPowerKw, rollingWhPerKm } from './js/model.js';
+renderChrome({"brandMain": "Crr ∝ P^(−0.45)", "brandSub": "Tire Pressure Drag", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rm = document.getElementById('r-m'), rp = document.getElementById('r-p'), rv = document.getElementById('r-v');
+function render() {
+  const m = +rm.value, psi = +rp.value, v = +rv.value;
+  const crr = crrAtPsi(0.009, 36, psi), kw = rollingPowerKw(m, crr, v), wh = rollingWhPerKm(m, crr);
+  document.getElementById('l-m').textContent = `${m.toLocaleString()} kg`;
+  document.getElementById('l-p').textContent = `${psi} PSI`;
+  document.getElementById('l-v').textContent = `${v} km/h`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${psi < 30 ? 'bad' : 'good'}"><b>${crr.toFixed(4)}</b><span>Effective Crr</span></div><div class="kpi warn"><b>${fmt.n(kw, 2)} kW</b><span>Rolling power</span></div><div class="kpi"><b>${fmt.n(wh, 1)}</b><span>Wh / km</span></div><div class="kpi"><b>${fmt.pct(crr / 0.009 - 1, 1)}</b><span>vs 36 PSI</span></div>`;
+  document.getElementById('cc-note').textContent = `Tire pressure drops ~1 PSI per 5 °C colder weather — check seasonally!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(18, 46, 48, W - 24);
+  const mx = rollingPowerKw(m, crrAtPsi(0.009, 36, 18), v) * 1.15;
+  const sy = scale(0, mx, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  let d = '';
+  for (let p = 18; p <= 46; p++) d += `${p === 18 ? 'M' : 'L'}${sx(p)},${sy(rollingPowerKw(m, crrAtPsi(0.009, 36, p), v))}`;
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(psi), cy: sy(kw), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Tire inflation pressure (PSI)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rm, rp, rv].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

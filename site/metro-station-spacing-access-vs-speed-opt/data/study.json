@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 817,
+    "slug": "metro-station-spacing-access-vs-speed-opt",
+    "title": "Optimal Metro Station Spacing: Walk vs. Speed",
+    "question": "If you put subway stations too close together, trains crawl; too far apart, riders walk forever — where is the exact math sweet spot?",
+    "parent": "MumbaiRailSim",
+    "section": "BJ",
+    "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "trips": [
+    {
+      "name": "Dense downtown (3 km)",
+      "tripM": 3000,
+      "tStop": 45,
+      "walkMs": 1.25
+    },
+    {
+      "name": "Core metro (5 km)",
+      "tripM": 5000,
+      "tStop": 50,
+      "walkMs": 1.25
+    },
+    {
+      "name": "Mid-city rail (6 km)",
+      "tripM": 6000,
+      "tStop": 55,
+      "walkMs": 1.25
+    },
+    {
+      "name": "Suburban trunk (10 km)",
+      "tripM": 10000,
+      "tStop": 60,
+      "walkMs": 1.25
+    },
+    {
+      "name": "Express RER (18 km)",
+      "tripM": 18000,
+      "tStop": 70,
+      "walkMs": 1.25
+    },
+    {
+      "name": "Old streetcar (40s loss)",
+      "tripM": 4000,
+      "tStop": 40,
+      "walkMs": 1.25
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 812,
+    "slug": "bicycle-aerodynamic-drag-upright-vs-aero",
+    "title": "Bicycle Aero Drag: Why 80% of Your Effort Fights Air",
+    "question": "On flat ground at 35 km/h, how much faster does simply tucking low make you — without pedaling a single extra watt?",
+    "parent": "MargaGrid",
+    "section": "BJ",
+    "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "NL"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "postures": [
+    {
+      "name": "Dutch upright (city)",
+      "cda": 0.6,
+      "crr": 0.008
+    },
+    {
+      "name": "Commuter / tops",
+      "cda": 0.45,
+      "crr": 0.006
+    },
+    {
+      "name": "Road bike hoods",
+      "cda": 0.32,
+      "crr": 0.004
+    },
+    {
+      "name": "Road bike drops",
+      "cda": 0.27,
+      "crr": 0.004
+    },
+    {
+      "name": "TT aero tuck",
+      "cda": 0.21,
+      "crr": 0.0035
+    },
+    {
+      "name": "Velomobile shell",
+      "cda": 0.06,
+      "crr": 0.003
+    }
+  ]
+}

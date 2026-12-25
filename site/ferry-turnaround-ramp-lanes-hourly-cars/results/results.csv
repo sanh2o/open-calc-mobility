@@ -1,0 +1,7 @@
+name,cars,sailMin,unloadSec,loadSec,lanes
+"Small cable ferry",24,8,4,5,1
+"Island commuter",60,15,3.5,4.5,2
+"Single-end rev.",100,20,7,8,2
+"Double-end 2-lane",100,20,3.5,4,2
+"Double-end 4-lane",160,25,3.5,4,4
+"Major coastal",250,45,4,4.5,4

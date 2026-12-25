@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Helicopter Hover Power: Why Small Rotors Drain Batteries</title>
+<meta name="description" content="Dial aircraft mass and total rotor swept area">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #819 · Runways, Bikes, Signals, Ferries &amp; Transit Geometry</div>
+  <h1>Dial aircraft mass and total rotor swept area</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Aircraft mass (kg) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="10" max="5000" step="10" value="1200"></div>
+<div class="ctl"><label>Total rotor area (m²) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="2" max="150" step="2" value="45"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Power per kg (W/kg) drops as 1 / √Area</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hoverPower } from './js/model.js';
+renderChrome({"brandMain": "P = T^(3/2) / √(2ρA)", "brandSub": "Hover Power Law", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rm = document.getElementById('r-m'), ra = document.getElementById('r-a');
+function render() {
+  const m = +rm.value, a = +ra.value;
+  const h = hoverPower(m, a);
+  document.getElementById('l-m').textContent = `${m.toLocaleString()} kg`;
+  document.getElementById('l-a').textContent = `${a} m²`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${fmt.n(h.realW / 1000, 1)} kW</b><span>Real hover power</span></div><div class="kpi"><b>${Math.round(h.wPerKg)} W/kg</b><span>Specific power</span></div><div class="kpi"><b>${fmt.n(h.diskLoadingKgM2, 1)}</b><span>Disk load kg/m²</span></div><div class="kpi good"><b>${fmt.n(h.idealW / 1000, 1)} kW</b><span>Physics minimum</span></div>`;
+  document.getElementById('cc-note').textContent = `Doubling rotor area cuts hover power by 29.3% (1 − 1/√2) — physics rewards giant sweeping blades!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(5, 150, 48, W - 24);
+  const mx = hoverPower(m, 5).wPerKg;
+  const sy = scale(0, Math.min(800, mx * 1.1), 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  let d = '';
+  for (let ar = 5; ar <= 150; ar += 3) d += `${ar === 5 ? 'M' : 'L'}${sx(ar)},${sy(Math.min(800, hoverPower(m, ar).wPerKg))}`;
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(Math.max(5, a)), cy: sy(Math.min(800, h.wPerKg)), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Swept rotor area (m²)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rm, ra].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

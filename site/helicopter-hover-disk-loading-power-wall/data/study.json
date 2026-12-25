@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "num": 819,
+    "slug": "helicopter-hover-disk-loading-power-wall",
+    "title": "Helicopter Hover Power: Why Small Rotors Drain Batteries",
+    "question": "Why can a wide slow helicopter rotor hover on a fraction of the power a tiny compact eVTOL drone burns for the same weight?",
+    "parent": "ApronSim",
+    "section": "BJ",
+    "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+    "places": [
+      "GLOBAL",
+      "US"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "craft": [
+    {
+      "name": "Human-powered heli",
+      "massKg": 90,
+      "areaM2": 1000
+    },
+    {
+      "name": "Robinson R44",
+      "massKg": 1134,
+      "areaM2": 80
+    },
+    {
+      "name": "Black Hawk UH-60",
+      "massKg": 9980,
+      "areaM2": 210
+    },
+    {
+      "name": "Joby-style eVTOL",
+      "massKg": 2400,
+      "areaM2": 42
+    },
+    {
+      "name": "Osprey V-22",
+      "massKg": 23860,
+      "areaM2": 210
+    },
+    {
+      "name": "Cargo quad-drone",
+      "massKg": 25,
+      "areaM2": 0.8
+    }
+  ]
+}

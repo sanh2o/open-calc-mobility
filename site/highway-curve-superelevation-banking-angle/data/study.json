@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 815,
+    "slug": "highway-curve-superelevation-banking-angle",
+    "title": "Highway Curve Banking: How Steep Saves a Skid?",
+    "question": "On an icy curve with zero tire grip, how fast can you safely take a banked highway ramp — and why does speed square the danger?",
+    "parent": "MargaGrid",
+    "section": "BJ",
+    "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "CA"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "curves": [
+    {
+      "name": "City loop ramp (R=60 m)",
+      "r": 60,
+      "e": 0.06
+    },
+    {
+      "name": "Urban cloverleaf (R=100 m)",
+      "r": 100,
+      "e": 0.08
+    },
+    {
+      "name": "Suburban exit (R=180 m)",
+      "r": 180,
+      "e": 0.06
+    },
+    {
+      "name": "Highway curve (R=300 m)",
+      "r": 300,
+      "e": 0.08
+    },
+    {
+      "name": "Expressway bend (R=500 m)",
+      "r": 500,
+      "e": 0.06
+    },
+    {
+      "name": "High-speed sweep (R=800 m)",
+      "r": 800,
+      "e": 0.04
+    }
+  ]
+}

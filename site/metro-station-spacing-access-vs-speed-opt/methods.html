@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Optimal Metro Station Spacing: Walk vs. Speed</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #817</div>
+  <h1>How Optimal Metro Station Spacing: Walk vs. Speed is computed</h1>
+  <p class="thesis">Minimizes T(S) = S/(2·v_w) + (L/S)·t_stop + L/v_cruise by setting dT/dS = 0 to solve S* = √(2·v_w·L·t_stop) (with both-ends access walk S/4+S/4 = S/2).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">T(S) = S / (2·v_w) + (L / S) · t_stop + L / v_c<br>Setting dT/dS = 0 gives S* = √(2·v_w·L·t_stop) (or √(4·v_w·L·t_stop) for grid detour)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Vuchic, V. R. (2005), Urban Transit: Operations, Planning, and Economics:</strong> Classic analytical optimization of inter-station spacing.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes uniform rider density along the line; real stops snap to hospitals, transfer hubs, and high-rises.</li><li>Note: uses S/4 avg access walk + √2 urban detour ≈ S/2 per end (effective constant 4 inside √).</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "S* = √(4·v_w·L·t_s)", "brandSub": "Station Spacing", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

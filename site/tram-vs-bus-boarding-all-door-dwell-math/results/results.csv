@@ -1,0 +1,7 @@
+name,doors,secPerPax
+"Cash, 1 front door",1,4.2
+"Smartcard, 1 door",1,2.3
+"Smartcard, 2 doors",2,2
+"BRT pop, 3 doors",3,1.4
+"Low-floor tram, 4 doors",4,1.2
+"Metro, 8 doors",8,0.9

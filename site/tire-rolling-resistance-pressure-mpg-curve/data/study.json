@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 820,
+    "slug": "tire-rolling-resistance-pressure-mpg-curve",
+    "title": "Underinflated Tires: The Quiet Fuel & Range Tax",
+    "question": "If all four tires drop 25% below target PSI, how much extra rolling energy disappears straight into warm rubber?",
+    "parent": "MargaGrid",
+    "section": "BJ",
+    "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "CA"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "vehicles": [
+    {
+      "name": "Compact EV (1,600 kg)",
+      "mass": 1600,
+      "basePsi": 38,
+      "baseCrr": 0.0085
+    },
+    {
+      "name": "Midsize sedan (1,500 kg)",
+      "mass": 1500,
+      "basePsi": 33,
+      "baseCrr": 0.01
+    },
+    {
+      "name": "SUV (2,100 kg)",
+      "mass": 2100,
+      "basePsi": 35,
+      "baseCrr": 0.011
+    },
+    {
+      "name": "Pickup truck (2,600 kg)",
+      "mass": 2600,
+      "basePsi": 38,
+      "baseCrr": 0.012
+    },
+    {
+      "name": "City bus (14,000 kg)",
+      "mass": 14000,
+      "basePsi": 110,
+      "baseCrr": 0.007
+    },
+    {
+      "name": "Heavy semi (36,000 kg)",
+      "mass": 36000,
+      "basePsi": 105,
+      "baseCrr": 0.0055
+    }
+  ]
+}

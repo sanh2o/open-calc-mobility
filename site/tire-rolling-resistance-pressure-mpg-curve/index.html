@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Underinflated Tires: The Quiet Fuel &amp; Range Tax</title>
+<meta name="description" content="If all four tires drop 25% below target PSI, how much extra rolling energy disappears straight into warm rubber?">
+<meta property="og:title" content="Underinflated Tires: The Quiet Fuel &amp; Range Tax">
+<meta property="og:description" content="If all four tires drop 25% below target PSI, how much extra rolling energy disappears straight into warm rubber?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #820 · Runways, Bikes, Signals, Ferries &amp; Transit Geometry · MargaGrid · GLOBAL · US · IN · CA</div>
+  <h1>If all four tires drop 25% below target PSI, how much extra rolling energy disappears straight into warm rubber?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Rolling resistance Wh/km: properly inflated (teal) vs. 30% underinflated (terracotta)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Empirical asphalt hysteresis exponent α ≈ 0.45; real rough roads can invert overinflation benefits.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Rolling drag comparison across 6 vehicle classes at 100% vs. 70% PSI</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time rubber squishes flat against asphalt and springs back, internal polymer hysteresis turns a slice of mechanical work directly into heat — which is why severely underinflated tires fail catastrophically on hot highways!</p><p>That's also why steel-on-steel rail wheels (Crr ≈ 0.001) beat rubber tires (0.009) by nearly 10×.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Check pressure when seasons turn cold — expect <strong>~1 PSI drop per 5 °C</strong>.</li><li>Underinflation wastes energy directly as tire heat; stick to the door-jamb placard PSI.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { crrAtPsi, rollingWhPerKm } from './js/model.js';
+renderChrome({"brandMain": "Crr ∝ P^(−0.45)", "brandSub": "Tire Pressure Drag", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const evOk = rollingWhPerKm(1600, 0.0085), evLow = rollingWhPerKm(1600, crrAtPsi(0.0085, 38, 38 * 0.7));
+document.getElementById('thesis').innerHTML = `On a <strong>1,600 kg EV</strong>, driving at <strong>70% target PSI</strong> lifts rolling energy from <strong>${fmt.n(evOk, 1)} → ${fmt.n(evLow, 1)} Wh/km</strong> — burning <strong>+${fmt.n(evLow - evOk, 1)} Wh/km</strong> straight into tire heat!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(evOk, 1)}</b><span>Wh/km @ 38 PSI (EV)</span></div><div class="kpi bad"><b>${fmt.n(evLow, 1)}</b><span>Wh/km @ 27 PSI (EV)</span></div><div class="kpi warn"><b>+${fmt.pct(evLow / evOk - 1, 1)}</b><span>Extra rolling drag</span></div><div class="kpi"><b>−0.45</b><span>Pressure exponent</span></div>`;
+const W = 680, H = 220, sy = scale(0, 650, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.vehicles.forEach((v, i) => {
+  const ok = rollingWhPerKm(v.mass, v.baseCrr), lo = rollingWhPerKm(v.mass, crrAtPsi(v.baseCrr, v.basePsi, v.basePsi * 0.7)), x = 58 + i * 100;
+  svg('rect', { x, y: sy(lo), width: 26, height: Math.max(2, 180 - sy(lo)), rx: 3, fill: COL.terra }, g);
+  svg('rect', { x: x + 30, y: sy(ok), width: 26, height: Math.max(2, 180 - sy(ok)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 28, 198, v.name.split(' (')[0].slice(0, 11), { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Vehicle</th><th class="n">Mass (kg)</th><th class="n">Target PSI</th><th class="n">Wh/km OK</th><th class="n">Wh/km 70%</th><th class="n">Penalty %</th></tr></thead><tbody>` + data.vehicles.map(v => {
+  const ok = rollingWhPerKm(v.mass, v.baseCrr), lo = rollingWhPerKm(v.mass, crrAtPsi(v.baseCrr, v.basePsi, v.basePsi * 0.7));
+  return `<tr><td>${v.name}</td><td class="n">${v.mass.toLocaleString()}</td><td class="n">${v.basePsi}</td><td class="n">${fmt.n(ok, 1)}</td><td class="n">${fmt.n(lo, 1)}</td><td class="n">+${fmt.pct(lo / ok - 1, 1)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

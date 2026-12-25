@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 814,
+    "slug": "tram-vs-bus-boarding-all-door-dwell-math",
+    "title": "Bus vs. Tram Dwell: The Single-Door Bottleneck",
+    "question": "If 30 passengers board at a busy stop, how fast does adding all-door tap-on turn a sluggish bus into a metro-speed tram?",
+    "parent": "MargaGrid",
+    "section": "BJ",
+    "section_name": "Runways, Bikes, Signals, Ferries & Transit Geometry",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "CA",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "modes": [
+    {
+      "name": "Cash, 1 front door",
+      "doors": 1,
+      "secPerPax": 4.2
+    },
+    {
+      "name": "Smartcard, 1 door",
+      "doors": 1,
+      "secPerPax": 2.3
+    },
+    {
+      "name": "Smartcard, 2 doors",
+      "doors": 2,
+      "secPerPax": 2.0
+    },
+    {
+      "name": "BRT pop, 3 doors",
+      "doors": 3,
+      "secPerPax": 1.4
+    },
+    {
+      "name": "Low-floor tram, 4 doors",
+      "doors": 4,
+      "secPerPax": 1.2
+    },
+    {
+      "name": "Metro, 8 doors",
+      "doors": 8,
+      "secPerPax": 0.9
+    }
+  ]
+}

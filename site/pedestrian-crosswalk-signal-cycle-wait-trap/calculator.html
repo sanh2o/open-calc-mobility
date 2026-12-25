@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Crosswalk Signal Delay: Why Long Cycles Punish Walkers</title>
+<meta name="description" content="Dial signal cycle length and effective walk green duration">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #813 · Runways, Bikes, Signals, Ferries &amp; Transit Geometry</div>
+  <h1>Dial signal cycle length and effective walk green duration</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Signal cycle length (s) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="30" max="210" step="5" value="90"></div>
+<div class="ctl"><label>Walk green share (%) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="10" max="60" step="2" value="25"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Average pedestrian wait scales linearly with cycle length at fixed green %</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { pedDelay } from './js/model.js';
+renderChrome({"brandMain": "W = r² / (2C)", "brandSub": "Crosswalk Delay", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rc = document.getElementById('r-c'), rw = document.getElementById('r-w');
+function render() {
+  const c = +rc.value, wf = +rw.value / 100, ws = c * wf;
+  const d = pedDelay(c, ws);
+  document.getElementById('l-c').textContent = `${c} s`;
+  document.getElementById('l-w').textContent = `${+rw.value}% (${ws.toFixed(0)} s)`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${d.avgWait > 35 ? 'bad' : 'good'}"><b>${fmt.n(d.avgWait, 1)} s</b><span>Avg wait</span></div><div class="kpi warn"><b>${Math.round(d.maxWait)} s</b><span>Worst-case red</span></div><div class="kpi"><b>${fmt.pct(d.probWait, 0)}</b><span>Chance of stopping</span></div><div class="kpi"><b>${fmt.n(d.avgWait * 2, 1)} s</b><span>2-leg crossing</span></div>`;
+  document.getElementById('cc-note').textContent = `Crossing two uncoordinated legs at ${c} s averages ${(d.avgWait * 2).toFixed(1)} s — often triggering impatient mid-block crossings!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(30, 210, 48, W - 24), sy = scale(0, 100, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  let p = '';
+  for (let cc = 30; cc <= 210; cc += 5) p += `${cc === 30 ? 'M' : 'L'}${sx(cc)},${sy(pedDelay(cc, cc * wf).avgWait)}`;
+  svg('path', { d: p, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(c), cy: sy(d.avgWait), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Signal cycle length C (seconds)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rc, rw].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

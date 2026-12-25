@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Highway Curve Banking: How Steep Saves a Skid?</title>
+<meta name="description" content="On an icy curve with zero tire grip, how fast can you safely take a banked highway ramp — and why does speed square the danger?">
+<meta property="og:title" content="Highway Curve Banking: How Steep Saves a Skid?">
+<meta property="og:description" content="On an icy curve with zero tire grip, how fast can you safely take a banked highway ramp — and why does speed square the danger?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #815 · Runways, Bikes, Signals, Ferries &amp; Transit Geometry · MargaGrid · GLOBAL · US · IN · CA</div>
+  <h1>On an icy curve with zero tire grip, how fast can you safely take a banked highway ramp — and why does speed square the danger?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Safe curve speed (km/h): icy zero-grip (ochre), wet comfort f=0.14 (teal), dry emergency f=0.55 (indigo)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard AASHTO design limits side friction f ≈ 0.10–0.17 for comfort, well below dry-rubber skid.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Design vs. zero-friction speeds across 6 curve radii</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Why are highway banks capped at 6–8% instead of steep 40° NASCAR bowls? Because slow trucks stopped on ice would slide <strong>downward toward the inside ditch</strong>!</p><p>Notice how forgiving large radii are: doubling R raises safe curve speed by √2 = 41%.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Slowing down <strong>20% in rain</strong> cuts lateral grip demand by <strong>36%</strong> (square law!).</li><li>Public roads cap banking at 6–8% so slow vehicles never slide sideways on ice.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { maxCurveSpeedKmh } from './js/model.js';
+renderChrome({"brandMain": "v²/(gR) = e + f", "brandSub": "Curve Banking", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const ice300 = maxCurveSpeedKmh(300, 0.08, 0), dry300 = maxCurveSpeedKmh(300, 0.08, 0.14);
+document.getElementById('thesis').innerHTML = `On a <strong>300 m ramp banked 8%</strong>, banking alone holds you at <strong>${fmt.n(ice300, 0)} km/h</strong> with zero tire grip! Standard design grip (f=0.14) lifts it to <strong>${fmt.n(dry300, 0)} km/h</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${fmt.n(ice300, 0)} km/h</b><span>Zero-grip (R=300, e=8%)</span></div><div class="kpi good"><b>${fmt.n(dry300, 0)} km/h</b><span>Design (f=0.14)</span></div><div class="kpi bad"><b>${fmt.n(maxCurveSpeedKmh(60, 0.06, 0), 0)} km/h</b><span>60 m icy ramp</span></div><div class="kpi"><b>v² / (gR)</b><span>Centripetal law</span></div>`;
+const W = 680, H = 220, sy = scale(0, 155, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.curves.forEach((c, i) => {
+  const v0 = maxCurveSpeedKmh(c.r, c.e, 0), vd = maxCurveSpeedKmh(c.r, c.e, 0.14), x = 58 + i * 100;
+  svg('rect', { x, y: sy(vd), width: 26, height: Math.max(2, 180 - sy(vd)), rx: 3, fill: COL.teal }, g);
+  svg('rect', { x: x + 30, y: sy(v0), width: 26, height: Math.max(2, 180 - sy(v0)), rx: 3, fill: COL.ochre }, g);
+  text(g, x + 28, 198, `R=${c.r}m`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Curve</th><th class="n">Radius (m)</th><th class="n">Bank %</th><th class="n">Icy (f=0)</th><th class="n">Design (f=0.14)</th><th class="n">Skid (f=0.55)</th></tr></thead><tbody>` + data.curves.map(c => `<tr><td>${c.name}</td><td class="n">${c.r}</td><td class="n">${(c.e * 100).toFixed(0)}%</td><td class="n">${fmt.n(maxCurveSpeedKmh(c.r, c.e, 0), 0)} km/h</td><td class="n">${fmt.n(maxCurveSpeedKmh(c.r, c.e, 0.14), 0)} km/h</td><td class="n">${fmt.n(maxCurveSpeedKmh(c.r, c.e, 0.55), 0)} km/h</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,7 @@
+name,distKm,vanParkS,bikeParkS
+"Dense old town (100 m)",0.1,130,18
+"City core (250 m)",0.25,110,20
+"Mid-rise ring (500 m)",0.5,85,22
+"Inner suburb (1.0 km)",1,60,25
+"Outer suburb (2.5 km)",2.5,35,25
+"Rural sprawl (6.0 km)",6,25,25

@@ -1,0 +1,7 @@
+name,tripM,tStop,walkMs
+"Dense downtown (3 km)",3000,45,1.25
+"Core metro (5 km)",5000,50,1.25
+"Mid-city rail (6 km)",6000,55,1.25
+"Suburban trunk (10 km)",10000,60,1.25
+"Express RER (18 km)",18000,70,1.25
+"Old streetcar (40s loss)",4000,40,1.25

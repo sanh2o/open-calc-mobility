@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Cargo Bike vs. Delivery Van: The Parking Crossover</title>
+<meta name="description" content="Adjust stop spacing and van curb-parking penalty">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #818 · Runways, Bikes, Signals, Ferries &amp; Transit Geometry</div>
+  <h1>Adjust stop spacing and van curb-parking penalty</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Stop-to-stop distance (km) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0.05" max="4.0" step="0.05" value="0.30"></div>
+<div class="ctl"><label>Van curb/park time (s) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="20" max="180" step="5" value="110"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Drops per hour curve: e-cargo bike (teal) vs. van (ochre)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { dropsPerHour, breakevenDistKm } from './js/model.js';
+renderChrome({"brandMain": "T = d/v + N·t_park", "brandSub": "Cargo Bike vs Van", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd = document.getElementById('r-d'), rp = document.getElementById('r-p');
+function render() {
+  const d = +rd.value, vp = +rp.value;
+  const bk = dropsPerHour(d, 18, 20), vn = dropsPerHour(d, 28, vp), be = breakevenDistKm(28, 18, vp, 20);
+  document.getElementById('l-d').textContent = `${d.toFixed(2)} km`;
+  document.getElementById('l-p').textContent = `${vp} s`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${bk > vn ? 'good' : 'warn'}"><b>${fmt.n(bk, 1)}/hr</b><span>Bike drops/hr</span></div><div class="kpi ${vn > bk ? 'good' : 'warn'}"><b>${fmt.n(vn, 1)}/hr</b><span>Van drops/hr</span></div><div class="kpi"><b>${fmt.n(be, 2)} km</b><span>Crossover gap</span></div><div class="kpi"><b>${bk > vn ? 'Cargo Bike' : 'Van'}</b><span>Faster mode</span></div>`;
+  document.getElementById('cc-note').textContent = `At ${vp} s van parking time, the e-cargo bike wins everywhere denser than ${be.toFixed(2)} km between stops.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0.05, 4.0, 48, W - 24), sy = scale(0, 60, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  let db = '', dv = '';
+  for (let x = 0.05; x <= 4.01; x += 0.1) {
+    db += `${x === 0.05 ? 'M' : 'L'}${sx(x)},${sy(dropsPerHour(x, 18, 20))}`;
+    dv += `${x === 0.05 ? 'M' : 'L'}${sx(x)},${sy(dropsPerHour(x, 28, vp))}`;
+  }
+  svg('path', { d: db, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('path', { d: dv, fill: 'none', stroke: COL.ochre, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(d), cy: sy(bk), r: 5, fill: COL.teal }, g);
+  svg('circle', { cx: sx(d), cy: sy(vn), r: 5, fill: COL.ochre }, g);
+}
+[rd, rp].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

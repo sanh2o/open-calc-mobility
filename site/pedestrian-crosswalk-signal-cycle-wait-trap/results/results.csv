@@ -1,0 +1,7 @@
+name,cycle,walk
+"Compact urban (45 s)",45,14
+"Balanced city (60 s)",60,15
+"Standard arterial (90 s)",90,18
+"Wide stroad (120 s)",120,20
+"Mega junction (150 s)",150,22
+"Indian 4-phase (180 s)",180,24

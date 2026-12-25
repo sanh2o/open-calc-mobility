@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Crosswalk Signal Delay: Why Long Cycles Punish Walkers</title>
+<meta name="description" content="If a city doubles a traffic signal cycle from 60 s to 120 s (keeping green % the same), what happens to a walker&#x27;s average wait?">
+<meta property="og:title" content="Crosswalk Signal Delay: Why Long Cycles Punish Walkers">
+<meta property="og:description" content="If a city doubles a traffic signal cycle from 60 s to 120 s (keeping green % the same), what happens to a walker&#x27;s average wait?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #813 · Runways, Bikes, Signals, Ferries &amp; Transit Geometry · NagaraAtlas · GLOBAL · US · IN · CA</div>
+  <h1>If a city doubles a traffic signal cycle from 60 s to 120 s (keeping green % the same), what happens to a walker&#x27;s average wait?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Average pedestrian wait (teal) and worst-case red wait (ochre) across cycle lengths</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Assumes uniform random walker arrival; formula exact for fixed-time single-stage crossings.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Wait statistics across 6 intersection signal cycles</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Traffic engineers often keep the car green ratio constant and stretch cycle length to trim lost yellow/all-red seconds — forgetting that <strong>every walker's delay rises strictly linearly with C</strong>!</p><p>Empirical studies show jaywalking compliance falls steeply once pedestrian waits exceed ~30–40 seconds.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Keeping cycles at <strong>45–60 s</strong> halves pedestrian wait time versus 120 s arterial cycles.</li><li>Double-stage 'beggar button' crossings double the pain unless the two halves are synchronized.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { pedDelay } from './js/model.js';
+renderChrome({"brandMain": "W = r² / (2C)", "brandSub": "Crosswalk Delay", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const s60 = pedDelay(60, 15), s180 = pedDelay(180, 24);
+document.getElementById('thesis').innerHTML = `At a <strong>60 s cycle (15 s walk)</strong>, average wait is <strong>${fmt.n(s60.avgWait, 1)} s</strong>. Stretch to a <strong>180 s mega-junction</strong> and walkers average <strong>${fmt.n(s180.avgWait, 1)} s</strong> — with a brutal <strong>${s180.maxWait} s</strong> worst case!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(s60.avgWait, 1)} s</b><span>Avg wait (60 s cycle)</span></div><div class="kpi bad"><b>${fmt.n(s180.avgWait, 1)} s</b><span>Avg wait (180 s cycle)</span></div><div class="kpi warn"><b>${fmt.pct(s180.probWait, 0)}</b><span>Hit red at 180 s</span></div><div class="kpi"><b>${s180.maxWait} s</b><span>Max red wait</span></div>`;
+const W = 680, H = 220, sy = scale(0, 170, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.signals.forEach((sg, i) => {
+  const d = pedDelay(sg.cycle, sg.walk), x = 58 + i * 100;
+  svg('rect', { x, y: sy(d.maxWait), width: 26, height: Math.max(2, 180 - sy(d.maxWait)), rx: 3, fill: COL.ochre }, g);
+  svg('rect', { x: x + 30, y: sy(d.avgWait), width: 26, height: Math.max(2, 180 - sy(d.avgWait)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 28, 198, `${sg.cycle}s`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Signal Profile</th><th class="n">Cycle (s)</th><th class="n">Walk (s)</th><th class="n">Hit Red %</th><th class="n">Avg Wait (s)</th><th class="n">Max Wait (s)</th></tr></thead><tbody>` + data.signals.map(sg => {
+  const d = pedDelay(sg.cycle, sg.walk);
+  return `<tr><td>${sg.name}</td><td class="n">${sg.cycle}</td><td class="n">${sg.walk}</td><td class="n">${fmt.pct(d.probWait, 0)}</td><td class="n">${fmt.n(d.avgWait, 1)}</td><td class="n">${d.maxWait}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>
