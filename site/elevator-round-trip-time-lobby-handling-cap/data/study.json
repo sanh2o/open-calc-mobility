@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1013,
+    "slug": "elevator-round-trip-time-lobby-handling-cap",
+    "title": "Elevator Round-Trip Time: Why Skyscrapers Need Sky-Lobbies",
+    "question": "How many passengers can a bank of 6 elevators clear during the 8:55 AM rush — and why does doubling building height cut capacity faster than you expect?",
+    "parent": "FacilityAtlas",
+    "section": "CD",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "towers": [
+    {
+      "name": "Mid-rise (10F)",
+      "floors": 10,
+      "speedMs": 2.5,
+      "lifts": 4
+    },
+    {
+      "name": "Office (20F)",
+      "floors": 20,
+      "speedMs": 4.0,
+      "lifts": 6
+    },
+    {
+      "name": "Tall (30F)",
+      "floors": 30,
+      "speedMs": 5.0,
+      "lifts": 6
+    },
+    {
+      "name": "High-rise (40F)",
+      "floors": 40,
+      "speedMs": 6.0,
+      "lifts": 6
+    },
+    {
+      "name": "Supertall (60F)",
+      "floors": 60,
+      "speedMs": 8.0,
+      "lifts": 6
+    }
+  ]
+}

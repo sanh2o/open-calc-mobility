@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1019,
+    "slug": "ship-hull-speed-waterline-froude-knot-wall",
+    "title": "Ship Hull Speed: Why Longer Ships Sail Faster Effortlessly",
+    "question": "Why does a 300-meter container ship slice effortlessly through 24 knots while a 10-meter sailboat hits an invisible wave wall at 7.7 knots?",
+    "parent": "ChokepointAtlas",
+    "section": "CD",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+    "places": [
+      "GLOBAL",
+      "NL",
+      "NO",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "vessels": [
+    {
+      "name": "Sea kayak (5 m)",
+      "lwlM": 5,
+      "cruiseKn": 4.5
+    },
+    {
+      "name": "Cruising yacht (10 m)",
+      "lwlM": 10,
+      "cruiseKn": 6.8
+    },
+    {
+      "name": "Harbor tug (30 m)",
+      "lwlM": 30,
+      "cruiseKn": 12.0
+    },
+    {
+      "name": "Channel ferry (120 m)",
+      "lwlM": 120,
+      "cruiseKn": 22.0
+    },
+    {
+      "name": "Cruise ship (280 m)",
+      "lwlM": 280,
+      "cruiseKn": 23.0
+    },
+    {
+      "name": "Boxship ULCS (390 m)",
+      "lwlM": 390,
+      "cruiseKn": 21.0
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+name,psi,note
+"Underinflated car",22,"Flat / dangerous"
+"Low passenger",28,"Soft sidewall"
+"Normal sedan",35,"Standard cold"
+"EV / SUV heavy",42,"High load rating"
+"Highway truck",100,"Semi tractor"
+"Jet airliner",200,"Runway landing"

@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Freight Energy Intensity: Why Steel Rails Beat Rubber Tires 4×</title>
+<meta name="description" content="Moving 1 ton of grain 1,000 km — how many liters of diesel separate container ships, freight trains, semi trucks, and cargo jets?">
+<meta property="og:title" content="Freight Energy Intensity: Why Steel Rails Beat Rubber Tires 4×">
+<meta property="og:description" content="Moving 1 ton of grain 1,000 km — how many liters of diesel separate container ships, freight trains, semi trucks, and cargo jets?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1018 · Rail, Aviation, Vehicle &amp; Maritime Dynamics II · CanadaLogisticsSim · GLOBAL · CA · US · IN</div>
+  <h1>Moving 1 ton of grain 1,000 km — how many liters of diesel separate container ships, freight trains, semi trucks, and cargo jets?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Energy intensity (MJ per ton-km) — note how air cargo explodes off the chart!</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative IEA/US-DOT well-to-wheel midpoints; diesel LHV = 36 MJ/L.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Fuel liters and CO₂ (kg) to haul 1 ton for 1,000 km by mode</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That 85× gap between ocean shipping and air cargo explains why shipping wine across an ocean from Chile emits less CO₂ per bottle than trucking it 150 km across a state!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Container ships</strong> beat <strong>air cargo by ~85×</strong> per ton-km.</li><li><strong>Freight rail</strong> beats <strong>diesel semis by ~4.3×</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { shipmentMj, shipmentDieselLiters, shipmentCo2Kg } from './js/model.js';
+renderChrome({"brandMain": "MJ / (ton·km)", "brandSub": "Freight Intensity", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const lRail = shipmentDieselLiters(1, 1000, 0.22), lTrk = shipmentDieselLiters(1, 1000, 0.95), lAir = shipmentDieselLiters(1, 1000, 8.5);
+document.getElementById('thesis').innerHTML = `Moving <strong>1 ton for 1,000 km</strong> burns just <strong>${lRail.toFixed(1)} L of fuel</strong> on freight rail vs. <strong>${lTrk.toFixed(1)} L</strong> on a diesel truck (<strong>4.3× more!</strong>) and an astonishing <strong>${lAir.toFixed(0)} L</strong> by cargo jet (<strong>39× rail!</strong>).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${shipmentDieselLiters(1,1000,0.10).toFixed(1)} L</b><span>Ship (1t·1000km)</span></div><div class="kpi good"><b>${lRail.toFixed(1)} L</b><span>Rail (1t·1000km)</span></div><div class="kpi warn"><b>${lTrk.toFixed(1)} L</b><span>Truck (1t·1000km)</span></div><div class="kpi bad"><b>${lAir.toFixed(0)} L</b><span>Air (1t·1000km)</span></div>`;
+const W = 680, H = 220, sy = scale(0, 9, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.modes.forEach((m, i) => {
+  const x = 52 + i * 102;
+  svg('rect', { x, y: sy(m.mjTkm), width: 46, height: Math.max(2, 180 - sy(m.mjTkm)), rx: 3, fill: m.mjTkm > 1 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, m.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(m.mjTkm) - 5, `${m.mjTkm.toFixed(2)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Mode</th><th class="n">MJ/t·km</th><th class="n">L / (1t·1000km)</th><th class="n">CO₂ kg</th><th class="n">vs Ship</th></tr></thead><tbody>` + data.modes.map(m => `<tr><td>${m.name}</td><td class="n">${m.mjTkm.toFixed(2)}</td><td class="n">${shipmentDieselLiters(1,1000,m.mjTkm).toFixed(1)}</td><td class="n">${shipmentCo2Kg(1,1000,m.co2G).toFixed(1)}</td><td class="n">${(m.mjTkm/0.10).toFixed(1)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Ship Hull Speed: Why Longer Ships Sail Faster Effortlessly</title>
+<meta name="description" content="Vary waterline length (m) and target speed (knots)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1019 · Rail, Aviation, Vehicle &amp; Maritime Dynamics II</div>
+  <h1>Vary waterline length (m) and target speed (knots)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Waterline length (m) <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="4" max="300" step="4" value="20"></div>
+<div class="ctl"><label>Target speed (knots) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="4" max="40" step="1" value="10"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Hull speed curve V_hull = 2.43 · √LWL (knots)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hullSpeedKnots, froudeNumber, hullSpeedKmh } from './js/model.js';
+renderChrome({"brandMain": "V_hull = 1.34·√L_ft", "brandSub": "Hull Speed", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rl=document.getElementById('r-l'), rs=document.getElementById('r-s');
+function render() {
+  const l=+rl.value, s=+rs.value, hs=hullSpeedKnots(l), fn=froudeNumber(s,l);
+  document.getElementById('l-l').textContent=`${l} m`; document.getElementById('l-s').textContent=`${s} kn`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${hs.toFixed(1)} kn</b><span>Hull speed wall</span></div><div class="kpi"><b>${hullSpeedKmh(l).toFixed(1)} km/h</b><span>In km/h</span></div><div class="kpi ${fn>0.4?'bad':'good'}"><b>Fn = ${fn.toFixed(2)}</b><span>${fn>0.4?'Planing / steep wave':'Displacement'}</span></div><div class="kpi"><b>${(hs*1.852/3.6).toFixed(1)} m/s</b><span>Hull m/s</span></div>`;
+  document.getElementById('cc-note').textContent = `Crossing Fn ≈ 0.40 forces a hull to either plane on top of the water (speedboats!) or burn absurd wave-making power.`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(4,300,48,W-20), sy=scale(0,45,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let lx=4;lx<=300;lx+=8) d+=`${lx===4?'M':'L'}${sx(lx)},${sy(hullSpeedKnots(lx))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(l),cy:sy(Math.min(45,s)),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Waterline length LWL (4 → 300 m)',{'text-anchor':'middle','font-size':10});
+}
+[rl,rs].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

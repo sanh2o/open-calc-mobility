@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1014,
+    "slug": "bicycle-rolling-vs-aero-watts-climbing-wall",
+    "title": "Cycling Power: Gravity vs. Wind Drag From Flat Roads to 10% Climbs",
+    "question": "How many watts does it take to ride at 35 km/h on flat ground vs. crawling up an alpine 10% climb at 12 km/h?",
+    "parent": "NagaraAtlas",
+    "section": "CD",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+    "places": [
+      "GLOBAL",
+      "NL",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "City cruise (20 km/h)",
+      "vKmh": 20,
+      "gradePct": 0,
+      "massKg": 85
+    },
+    {
+      "name": "Fast flat (30 km/h)",
+      "vKmh": 30,
+      "gradePct": 0,
+      "massKg": 85
+    },
+    {
+      "name": "Aero race (40 km/h)",
+      "vKmh": 40,
+      "gradePct": 0,
+      "massKg": 85
+    },
+    {
+      "name": "Rolling 3% (20 km/h)",
+      "vKmh": 20,
+      "gradePct": 3,
+      "massKg": 85
+    },
+    {
+      "name": "Steep 6% (15 km/h)",
+      "vKmh": 15,
+      "gradePct": 6,
+      "massKg": 85
+    },
+    {
+      "name": "Alpine 10% (12 km/h)",
+      "vKmh": 12,
+      "gradePct": 10,
+      "massKg": 85
+    }
+  ]
+}

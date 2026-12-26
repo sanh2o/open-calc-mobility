@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Elevator Round-Trip Time: Why Skyscrapers Need Sky-Lobbies</title>
+<meta name="description" content="How many passengers can a bank of 6 elevators clear during the 8:55 AM rush — and why does doubling building height cut capacity faster than you expect?">
+<meta property="og:title" content="Elevator Round-Trip Time: Why Skyscrapers Need Sky-Lobbies">
+<meta property="og:description" content="How many passengers can a bank of 6 elevators clear during the 8:55 AM rush — and why does doubling building height cut capacity faster than you expect?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1013 · Rail, Aviation, Vehicle &amp; Maritime Dynamics II · FacilityAtlas · GLOBAL · US · JP · IN</div>
+  <h1>How many passengers can a bank of 6 elevators clear during the 8:55 AM rush — and why does doubling building height cut capacity faster than you expect?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>5-minute peak handling capacity (passengers per 5 min) across 5 towers</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard Class-A office target: 12–15% of building population cleared in 5 peak morning minutes.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Expected stops, round-trip time, and 5-minute handling capacity</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Even an infinitely fast rocket elevator can't skip door-open/close stops — which is why destination dispatch groups riders going to the same floor into the same cab!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Door stops dominate RTT</strong> — fast motors alone can't fix an unzoned 50-floor tower.</li><li><strong>HC₅ = 300·L·P / RTT</strong> governs peak morning lobby wait queues.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { probableStops, roundTripTimeSec, handlingCap5Min } from './js/model.js';
+renderChrome({"brandMain": "HC₅ = 300·L·P / RTT", "brandSub": "Elevator RTT", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const r20 = roundTripTimeSec(20, 4, 10), r60 = roundTripTimeSec(60, 8, 10);
+document.getElementById('thesis').innerHTML = `Even doubling elevator speed from <strong>4 → 8 m/s</strong>, going from 20 to 60 floors pushes round-trip time from <strong>${r20.toFixed(0)} s</strong> to <strong>${r60.toFixed(0)} s</strong> — because door stops dominate travel time! That's why skyscrapers split shafts into express zones and sky-lobbies.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${r20.toFixed(0)} s</b><span>20F RTT (4 m/s)</span></div><div class="kpi bad"><b>${r60.toFixed(0)} s</b><span>60F RTT (8 m/s)</span></div><div class="kpi warn"><b>${handlingCap5Min(6,10,r20).toFixed(0)}</b><span>20F 5-min cap</span></div><div class="kpi"><b>${probableStops(20,10).toFixed(1)}</b><span>Stops / trip</span></div>`;
+const W = 680, H = 220, sy = scale(0, 140, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.towers.forEach((tw, i) => {
+  const rtt = roundTripTimeSec(tw.floors, tw.speedMs, 10), cap = handlingCap5Min(tw.lifts, 10, rtt), x = 60 + i * 120;
+  svg('rect', { x, y: sy(cap), width: 50, height: Math.max(2, 180 - sy(cap)), rx: 3, fill: cap < 90 ? COL.terra : COL.teal }, g);
+  text(g, x + 25, 198, tw.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 25, sy(cap) - 5, `${cap.toFixed(0)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Tower</th><th class="n">Stops S</th><th class="n">RTT (s)</th><th class="n">5-min Cap</th><th class="n">Interval (s)</th></tr></thead><tbody>` + data.towers.map(tw => {
+  const rtt = roundTripTimeSec(tw.floors, tw.speedMs, 10);
+  return `<tr><td>${tw.name} (${tw.lifts}×${tw.speedMs}m/s)</td><td class="n">${probableStops(tw.floors,10).toFixed(1)}</td><td class="n">${rtt.toFixed(0)}</td><td class="n">${handlingCap5Min(tw.lifts,10,rtt).toFixed(0)}</td><td class="n">${(rtt/tw.lifts).toFixed(1)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

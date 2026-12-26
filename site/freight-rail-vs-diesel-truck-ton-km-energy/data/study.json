@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1018,
+    "slug": "freight-rail-vs-diesel-truck-ton-km-energy",
+    "title": "Freight Energy Intensity: Why Steel Rails Beat Rubber Tires 4×",
+    "question": "Moving 1 ton of grain 1,000 km — how many liters of diesel separate container ships, freight trains, semi trucks, and cargo jets?",
+    "parent": "CanadaLogisticsSim",
+    "section": "CD",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+    "places": [
+      "GLOBAL",
+      "CA",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "modes": [
+    {
+      "name": "Container ship",
+      "mjTkm": 0.1,
+      "co2G": 7.5
+    },
+    {
+      "name": "River barge",
+      "mjTkm": 0.18,
+      "co2G": 13.5
+    },
+    {
+      "name": "Freight rail",
+      "mjTkm": 0.22,
+      "co2G": 16.5
+    },
+    {
+      "name": "Diesel semi truck",
+      "mjTkm": 0.95,
+      "co2G": 70.0
+    },
+    {
+      "name": "Delivery van",
+      "mjTkm": 2.4,
+      "co2G": 180.0
+    },
+    {
+      "name": "Air cargo jet",
+      "mjTkm": 8.5,
+      "co2G": 630.0
+    }
+  ]
+}

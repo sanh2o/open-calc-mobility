@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1017,
+    "slug": "regenerative-braking-kinetic-recovery-limit",
+    "title": "Regenerative Braking: Why EVs Beat Gas Most in Stop-and-Go Traffic",
+    "question": "When an EV brakes from 100 km/h to zero, how much kinetic energy actually makes it back into the battery for the next launch?",
+    "parent": "UrbanAVSim",
+    "section": "CD",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "CN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "stops": [
+    {
+      "name": "Slow crawl (25 km/h)",
+      "vKmh": 25,
+      "massKg": 1800
+    },
+    {
+      "name": "City light (40 km/h)",
+      "vKmh": 40,
+      "massKg": 1800
+    },
+    {
+      "name": "Arterial (60 km/h)",
+      "vKmh": 60,
+      "massKg": 1800
+    },
+    {
+      "name": "Suburban (80 km/h)",
+      "vKmh": 80,
+      "massKg": 1800
+    },
+    {
+      "name": "Highway (100 km/h)",
+      "vKmh": 100,
+      "massKg": 1800
+    },
+    {
+      "name": "Fast autobahn (130)",
+      "vKmh": 130,
+      "massKg": 1800
+    }
+  ]
+}

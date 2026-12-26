@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1015,
+    "slug": "aircraft-glide-ratio-engine-out-radius-km",
+    "title": "Engine-Out Glide Ratio: How Far Can an Airliner Fly Without Fuel?",
+    "question": "If every engine dies at 35,000 feet (10.7 km), why does a commercial jet still glide cleanly over 180 km to land?",
+    "parent": "ApronSim",
+    "section": "CD",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "aircraft": [
+    {
+      "name": "Helicopter (autorot)",
+      "ld": 4,
+      "cruiseKm": 1.5
+    },
+    {
+      "name": "Space Shuttle",
+      "ld": 4.5,
+      "cruiseKm": 10.0
+    },
+    {
+      "name": "Cessna 172",
+      "ld": 9,
+      "cruiseKm": 3.0
+    },
+    {
+      "name": "Airbus A320",
+      "ld": 17,
+      "cruiseKm": 10.7
+    },
+    {
+      "name": "Boeing 787",
+      "ld": 21,
+      "cruiseKm": 11.5
+    },
+    {
+      "name": "Sailplane glider",
+      "ld": 50,
+      "cruiseKm": 2.0
+    }
+  ]
+}

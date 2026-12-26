@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Parking Minimums: When Asphalt Exceeds the Actual Apartment</title>
+<meta name="description" content="Test required stalls per unit and stall footprint (surface vs. garage)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1016 · Rail, Aviation, Vehicle &amp; Maritime Dynamics II</div>
+  <h1>Test required stalls per unit and stall footprint (surface vs. garage)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Unit / store area (m²) <span class="v" id="l-u"></span></label><input id="r-u" type="range" min="40" max="150" step="5" value="80"></div>
+<div class="ctl"><label>Required stalls <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="0" max="6" step="0.25" value="2"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Asphalt parking area (terracotta) vs. usable building floor (teal)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { parkingAreaSqm, parkingToFloorRatio } from './js/model.js';
+renderChrome({"brandMain": "A_park ≈ 30 m² / stall", "brandSub": "Parking Footprint", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ru=document.getElementById('r-u'), rs=document.getElementById('r-s');
+function render() {
+  const u=+ru.value, s=+rs.value, pa=parkingAreaSqm(s,30), rat=parkingToFloorRatio(s,u,30);
+  document.getElementById('l-u').textContent=`${u} m²`; document.getElementById('l-s').textContent=s;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${rat>=1?'bad':'good'}"><b>${fmt.pct(rat,0)}</b><span>Parking / floor</span></div><div class="kpi warn"><b>${pa.toFixed(0)} m²</b><span>Car asphalt</span></div><div class="kpi"><b>${u} m²</b><span>Human floor</span></div><div class="kpi"><b>${Math.round(pa/u*100)/100}×</b><span>Ratio</span></div>`;
+  document.getElementById('cc-note').textContent = `Every underground stall adds $30k–$60k in construction cost — quietly baking car storage straight into rent!`;
+  const host=clear(document.getElementById('cc')), W=560, H=150, sx=scale(0,Math.max(180,pa,u),110,W-30);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  [['Human floor',u,COL.teal],['Car parking',pa,COL.terra]].forEach(([nm,val,col],i)=>{
+    const y=36+i*50;
+    svg('rect',{x:110,y,width:Math.max(2,sx(val)-110),height:28,rx:3,fill:col},g);
+    text(g,102,y+19,nm,{'text-anchor':'end','font-size':11});
+    text(g,sx(val)+6,y+19,`${val.toFixed(0)} m²`,{'font-size':10});
+  });
+}
+[ru,rs].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

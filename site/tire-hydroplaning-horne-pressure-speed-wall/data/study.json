@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1012,
+    "slug": "tire-hydroplaning-horne-pressure-speed-wall",
+    "title": "Horne's Hydroplaning Wall: Why Flat Tires Float Off Wet Roads First",
+    "question": "What exact speed makes a car tire lift completely off standing water — and why is it ruled almost purely by tire pressure?",
+    "parent": "MargaGrid",
+    "section": "CD",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tires": [
+    {
+      "name": "Underinflated car",
+      "psi": 22,
+      "note": "Flat / dangerous"
+    },
+    {
+      "name": "Low passenger",
+      "psi": 28,
+      "note": "Soft sidewall"
+    },
+    {
+      "name": "Normal sedan",
+      "psi": 35,
+      "note": "Standard cold"
+    },
+    {
+      "name": "EV / SUV heavy",
+      "psi": 42,
+      "note": "High load rating"
+    },
+    {
+      "name": "Highway truck",
+      "psi": 100,
+      "note": "Semi tractor"
+    },
+    {
+      "name": "Jet airliner",
+      "psi": 200,
+      "note": "Runway landing"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 1020,
+    "slug": "roundabout-vs-signal-conflict-points-safety",
+    "title": "Roundabouts vs. 4-Way Signals: Why Conflict Points Drop 32 → 8",
+    "question": "Purely from road geometry, why do roundabouts slash fatal crashes by ~90% compared to standard 4-way traffic intersections?",
+    "parent": "MargaGrid",
+    "section": "CD",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US",
+      "AU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "types": [
+    {
+      "name": "3-way T-junction",
+      "crossing": 3,
+      "merge": 3,
+      "diverge": 3,
+      "speedKmh": 45
+    },
+    {
+      "name": "4-way signal/stop",
+      "crossing": 16,
+      "merge": 8,
+      "diverge": 8,
+      "speedKmh": 50
+    },
+    {
+      "name": "1-lane roundabout",
+      "crossing": 0,
+      "merge": 4,
+      "diverge": 4,
+      "speedKmh": 28
+    },
+    {
+      "name": "2-lane roundabout",
+      "crossing": 4,
+      "merge": 8,
+      "diverge": 8,
+      "speedKmh": 34
+    },
+    {
+      "name": "Mini roundabout",
+      "crossing": 0,
+      "merge": 4,
+      "diverge": 4,
+      "speedKmh": 22
+    }
+  ]
+}

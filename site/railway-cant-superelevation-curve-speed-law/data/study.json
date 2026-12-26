@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1011,
+    "slug": "railway-cant-superelevation-curve-speed-law",
+    "title": "Railway Track Cant: How Banking Rails Unlocks 300 km/h Curves",
+    "question": "Why can't a bullet train take a sharp subway bend at highway speed — and how many millimeters of tilted rail keep coffee flat on the table?",
+    "parent": "MumbaiRailSim",
+    "section": "CD",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "JP",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "curves": [
+    {
+      "name": "Metro tight",
+      "rM": 250,
+      "vKmh": 60,
+      "gaugeMm": 1435
+    },
+    {
+      "name": "Urban rapid",
+      "rM": 600,
+      "vKmh": 100,
+      "gaugeMm": 1435
+    },
+    {
+      "name": "Regional express",
+      "rM": 1200,
+      "vKmh": 140,
+      "gaugeMm": 1435
+    },
+    {
+      "name": "Intercity fast",
+      "rM": 2000,
+      "vKmh": 200,
+      "gaugeMm": 1435
+    },
+    {
+      "name": "Shinkansen bend",
+      "rM": 4000,
+      "vKmh": 300,
+      "gaugeMm": 1435
+    },
+    {
+      "name": "High-speed TGV",
+      "rM": 6000,
+      "vKmh": 320,
+      "gaugeMm": 1435
+    }
+  ]
+}

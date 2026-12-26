@@ -1,0 +1,7 @@
+name,vKmh,massKg
+"Slow crawl (25 km/h)",25,1800
+"City light (40 km/h)",40,1800
+"Arterial (60 km/h)",60,1800
+"Suburban (80 km/h)",80,1800
+"Highway (100 km/h)",100,1800
+"Fast autobahn (130)",130,1800

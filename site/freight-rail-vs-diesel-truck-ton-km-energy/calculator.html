@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Freight Energy Intensity: Why Steel Rails Beat Rubber Tires 4×</title>
+<meta name="description" content="Size your freight shipment (tons × distance)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1018 · Rail, Aviation, Vehicle &amp; Maritime Dynamics II</div>
+  <h1>Size your freight shipment (tons × distance)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Cargo mass (metric tons) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="1" max="100" step="1" value="20"></div>
+<div class="ctl"><label>Distance (km) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="100" max="5000" step="100" value="1500"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">CO₂ emitted (metric tons) for your shipment by mode</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { shipmentMj, shipmentDieselLiters, shipmentCo2Kg } from './js/model.js';
+renderChrome({"brandMain": "MJ / (ton·km)", "brandSub": "Freight Intensity", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rt=document.getElementById('r-t'), rd=document.getElementById('r-d');
+function render() {
+  const t=+rt.value, d=+rd.value;
+  document.getElementById('l-t').textContent=`${t} t`; document.getElementById('l-d').textContent=`${d.toLocaleString()} km`;
+  const cS=shipmentCo2Kg(t,d,7.5)/1000, cR=shipmentCo2Kg(t,d,16.5)/1000, cT=shipmentCo2Kg(t,d,70)/1000, cA=shipmentCo2Kg(t,d,630)/1000;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${cS.toFixed(2)} t</b><span>Ship CO₂</span></div><div class="kpi good"><b>${cR.toFixed(2)} t</b><span>Rail CO₂</span></div><div class="kpi warn"><b>${cT.toFixed(2)} t</b><span>Truck CO₂</span></div><div class="kpi bad"><b>${cA.toFixed(1)} t</b><span>Air CO₂</span></div>`;
+  document.getElementById('cc-note').textContent = `Shifting bulk cargo from highway trucks to rail cuts rolling resistance and emissions roughly 4× instantly!`;
+  const host=clear(document.getElementById('cc')), W=560, H=160, sx=scale(0,Math.max(1,cT*1.2),100,W-30);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  [['Ship',cS,COL.teal],['Rail',cR,COL.indigo],['Truck',cT,COL.terra]].forEach(([nm,val,col],i)=>{
+    const y=28+i*40;
+    svg('rect',{x:100,y,width:Math.max(3,sx(val)-100),height:24,rx:3,fill:col},g);
+    text(g,92,y+16,nm,{'text-anchor':'end','font-size':11});
+    text(g,sx(val)+6,y+16,`${val.toFixed(2)} t CO₂`,{'font-size':10});
+  });
+}
+[rt,rd].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

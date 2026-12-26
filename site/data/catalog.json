@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-mobility",
   "theme": "Mobility & cities",
-  "title": "Mobility & Cities Studies (62)",
-  "count": 62,
+  "title": "Mobility & Cities Studies (72)",
+  "count": 72,
   "studies": [
     {
       "num": 101,
@@ -1607,6 +1607,275 @@
       "tone": "teal",
       "status": "published",
       "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1011,
+      "slug": "railway-cant-superelevation-curve-speed-law",
+      "chunk": 92,
+      "section": "CD",
+      "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+      "title": "Railway Track Cant: How Banking Rails Unlocks 300 km/h Curves",
+      "question": "Why can't a bullet train take a sharp subway bend at highway speed — and how many millimeters of tilted rail keep coffee flat on the table?",
+      "hook": "Standard-gauge equilibrium cant e = 11.8 · V² / R (mm, km/h, m). At 300 km/h, even a gentle R =",
+      "key_stat": "Standard-gauge equilibrium cant e = 11.8 · V² / R (mm, km/h, m). At 300 km/h, even a gentle R = 3,500 m curve needs 304 mm of tilt — far past the ~160 mm safety cap for stopped freight trains!",
+      "blurb": "Exact railway superelevation (cant) calculator connecting curve radius R, train speed V, track gauge, and cant deficiency.",
+      "parent": "MumbaiRailSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "JP",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1012,
+      "slug": "tire-hydroplaning-horne-pressure-speed-wall",
+      "chunk": 92,
+      "section": "CD",
+      "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+      "title": "Horne's Hydroplaning Wall: Why Flat Tires Float Off Wet Roads First",
+      "question": "What exact speed makes a car tire lift completely off standing water — and why is it ruled almost purely by tire pressure?",
+      "hook": "NASA's Horne equation V_p = 10.35·√p (mph, psi) = 6.35·√p (km/h, kPa)! An underinflated 22 psi",
+      "key_stat": "NASA's Horne equation V_p = 10.35·√p (mph, psi) = 6.35·√p (km/h, kPa)! An underinflated 22 psi tire hydroplanes at just 78 km/h — pump to 35 psi and the lift-off wall rises to 99 km/h!",
+      "blurb": "NASA Horne dynamic-hydroplaning speed calculator showing tire-pressure sensitivity for passenger cars, trucks, and airliners.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1013,
+      "slug": "elevator-round-trip-time-lobby-handling-cap",
+      "chunk": 92,
+      "section": "CD",
+      "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+      "title": "Elevator Round-Trip Time: Why Skyscrapers Need Sky-Lobbies",
+      "question": "How many passengers can a bank of 6 elevators clear during the 8:55 AM rush — and why does doubling building height cut capacity faster than you expect?",
+      "hook": "Classic CIBSE handling capacity HC₅ = 300 · L · P / RTT! Every intermediate floor stop eats ~10",
+      "key_stat": "Classic CIBSE handling capacity HC₅ = 300 · L · P / RTT! Every intermediate floor stop eats ~10 seconds of door + braking overhead — so 6 fast lifts serving 20 floors clear ~12% of a tower in 5 min, crashing under 5% at 50 floors!",
+      "blurb": "CIBSE-style elevator round-trip time (RTT) and 5-minute peak handling capacity calculator across tower heights and lift speeds.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1014,
+      "slug": "bicycle-rolling-vs-aero-watts-climbing-wall",
+      "chunk": 92,
+      "section": "CD",
+      "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+      "title": "Cycling Power: Gravity vs. Wind Drag From Flat Roads to 10% Climbs",
+      "question": "How many watts does it take to ride at 35 km/h on flat ground vs. crawling up an alpine 10% climb at 12 km/h?",
+      "hook": "Because aero drag scales with V³, cruising a flat road at 40 km/h eats ~270 W of wind — over",
+      "key_stat": "Because aero drag scales with V³, cruising a flat road at 40 km/h eats ~270 W of wind — over 85% of total effort! Hit a 10% hill at 15 km/h and gravity immediately swallows 310 W (90%+) while wind fades to noise!",
+      "blurb": "Exact cycling power-balance calculator splitting rolling resistance, gravitational climbing watts, and cubic aerodynamic drag.",
+      "parent": "NagaraAtlas",
+      "places": [
+        "GLOBAL",
+        "NL",
+        "EU",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1015,
+      "slug": "aircraft-glide-ratio-engine-out-radius-km",
+      "chunk": 92,
+      "section": "CD",
+      "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+      "title": "Engine-Out Glide Ratio: How Far Can an Airliner Fly Without Fuel?",
+      "question": "If every engine dies at 35,000 feet (10.7 km), why does a commercial jet still glide cleanly over 180 km to land?",
+      "hook": "Still-air glide range equals exact height × Lift-to-Drag ratio (L/D)! A Boeing 767 (L/D ≈ 17",
+      "key_stat": "Still-air glide range equals exact height × Lift-to-Drag ratio (L/D)! A Boeing 767 (L/D ≈ 17, Gimli Glider) gliding from 10.7 km reaches ~181 km in every direction — covering over 103,000 km² of emergency landing zone!",
+      "blurb": "Engine-out still-air glide range and landing-zone area calculator across gliders, light planes, helicopters, and airliners.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1016,
+      "slug": "parking-minimums-land-footprint-floor-ratio",
+      "chunk": 92,
+      "section": "CD",
+      "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+      "title": "Parking Minimums: When Asphalt Exceeds the Actual Apartment",
+      "question": "If a zoning code forces 2 surface parking spots per apartment, how much city land vanishes purely into car storage?",
+      "hook": "Counting drive aisles and setbacks, one surface stall consumes ~28–32 m² (~325 ft²)! Require",
+      "key_stat": "Counting drive aisles and setbacks, one surface stall consumes ~28–32 m² (~325 ft²)! Require 2.0 stalls per 60 m² apartment and parking eats 100% of the apartment's entire floor area — doubling land use!",
+      "blurb": "Urban zoning footprint calculator comparing required parking asphalt against usable residential/commercial floor area.",
+      "parent": "NagaraAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "CA"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1017,
+      "slug": "regenerative-braking-kinetic-recovery-limit",
+      "chunk": 92,
+      "section": "CD",
+      "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+      "title": "Regenerative Braking: Why EVs Beat Gas Most in Stop-and-Go Traffic",
+      "question": "When an EV brakes from 100 km/h to zero, how much kinetic energy actually makes it back into the battery for the next launch?",
+      "hook": "Kinetic energy goes through motor → inverter → battery → inverter → motor (~85% one-way, ~70%",
+      "key_stat": "Kinetic energy goes through motor → inverter → battery → inverter → motor (~85% one-way, ~70% round-trip). Braking a 1,800 kg EV from 100 km/h recovers ~0.13 kWh — saving 60–70% of stop-go energy!",
+      "blurb": "EV regenerative-braking round-trip energy recovery calculator comparing city stop-and-go stops against highway cruising.",
+      "parent": "UrbanAVSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "CN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1018,
+      "slug": "freight-rail-vs-diesel-truck-ton-km-energy",
+      "chunk": 92,
+      "section": "CD",
+      "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+      "title": "Freight Energy Intensity: Why Steel Rails Beat Rubber Tires 4×",
+      "question": "Moving 1 ton of grain 1,000 km — how many liters of diesel separate container ships, freight trains, semi trucks, and cargo jets?",
+      "hook": "Classic IEA/US DOT freight energy intensity per ton-km: container ship ~0.10 MJ, freight rail",
+      "key_stat": "Classic IEA/US DOT freight energy intensity per ton-km: container ship ~0.10 MJ, freight rail ~0.22 MJ, diesel truck ~0.95 MJ (4.3× rail!), and air cargo ~8.5 MJ (39× rail — 85× ocean ship!).",
+      "blurb": "Freight energy and CO₂ intensity calculator comparing ocean shipping, rail, barge, diesel semi, and air cargo per ton-km.",
+      "parent": "CanadaLogisticsSim",
+      "places": [
+        "GLOBAL",
+        "CA",
+        "US",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1019,
+      "slug": "ship-hull-speed-waterline-froude-knot-wall",
+      "chunk": 92,
+      "section": "CD",
+      "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+      "title": "Ship Hull Speed: Why Longer Ships Sail Faster Effortlessly",
+      "question": "Why does a 300-meter container ship slice effortlessly through 24 knots while a 10-meter sailboat hits an invisible wave wall at 7.7 knots?",
+      "hook": "When a vessel's bow wave equals its own waterline length (Froude number Fn ≈ 0.40), it gets",
+      "key_stat": "When a vessel's bow wave equals its own waterline length (Froude number Fn ≈ 0.40), it gets trapped climbing its own wave! Hull speed V_knots = 2.43 · √L_m: 10 m boat → 7.7 kn; 100 m ferry → 24.3 kn; 300 m ship → 42.1 kn!",
+      "blurb": "Froude-number hull-speed calculator comparing displacement wave-making walls from kayaks and sailboats to ocean liners.",
+      "parent": "ChokepointAtlas",
+      "places": [
+        "GLOBAL",
+        "NL",
+        "NO",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1020,
+      "slug": "roundabout-vs-signal-conflict-points-safety",
+      "chunk": 92,
+      "section": "CD",
+      "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+      "title": "Roundabouts vs. 4-Way Signals: Why Conflict Points Drop 32 → 8",
+      "question": "Purely from road geometry, why do roundabouts slash fatal crashes by ~90% compared to standard 4-way traffic intersections?",
+      "hook": "A standard 4-way intersection creates 32 vehicle-to-vehicle conflict points (including 16",
+      "key_stat": "A standard 4-way intersection creates 32 vehicle-to-vehicle conflict points (including 16 lethal T-bone crossing points!). A single-lane roundabout cuts that to just 8 total conflicts — and ZERO crossing points!",
+      "blurb": "Geometric intersection safety calculator comparing crossing, merging, diverging, and pedestrian conflicts across intersection types.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US",
+        "AU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-26",
       "tab_labels": [
         "Overview",
         "Calculator",

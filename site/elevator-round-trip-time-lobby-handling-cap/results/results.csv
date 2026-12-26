@@ -1,0 +1,6 @@
+name,floors,speedMs,lifts
+"Mid-rise (10F)",10,2.5,4
+"Office (20F)",20,4,6
+"Tall (30F)",30,5,6
+"High-rise (40F)",40,6,6
+"Supertall (60F)",60,8,6

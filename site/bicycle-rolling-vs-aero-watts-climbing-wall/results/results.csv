@@ -1,0 +1,7 @@
+name,vKmh,gradePct,massKg
+"City cruise (20 km/h)",20,0,85
+"Fast flat (30 km/h)",30,0,85
+"Aero race (40 km/h)",40,0,85
+"Rolling 3% (20 km/h)",20,3,85
+"Steep 6% (15 km/h)",15,6,85
+"Alpine 10% (12 km/h)",12,10,85

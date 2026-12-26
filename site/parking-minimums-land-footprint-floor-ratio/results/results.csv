@@ -1,0 +1,7 @@
+name,unitSqm,stalls
+"Compact transit apt",60,0.25
+"Moderate urban apt",75,1
+"Suburban 2-bed apt",80,2
+"Small cafe (per seat)",2,0.25
+"Standard office",100,3.5
+"Big-box retail",100,4.5

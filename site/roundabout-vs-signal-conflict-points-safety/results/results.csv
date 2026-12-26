@@ -1,0 +1,6 @@
+name,crossing,merge,diverge,speedKmh
+"3-way T-junction",3,3,3,45
+"4-way signal/stop",16,8,8,50
+"1-lane roundabout",0,4,4,28
+"2-lane roundabout",4,8,8,34
+"Mini roundabout",0,4,4,22

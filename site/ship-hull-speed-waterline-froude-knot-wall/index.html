@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ship Hull Speed: Why Longer Ships Sail Faster Effortlessly</title>
+<meta name="description" content="Why does a 300-meter container ship slice effortlessly through 24 knots while a 10-meter sailboat hits an invisible wave wall at 7.7 knots?">
+<meta property="og:title" content="Ship Hull Speed: Why Longer Ships Sail Faster Effortlessly">
+<meta property="og:description" content="Why does a 300-meter container ship slice effortlessly through 24 knots while a 10-meter sailboat hits an invisible wave wall at 7.7 knots?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1019 · Rail, Aviation, Vehicle &amp; Maritime Dynamics II · ChokepointAtlas · GLOBAL · NL · NO · IN</div>
+  <h1>Why does a 300-meter container ship slice effortlessly through 24 knots while a 10-meter sailboat hits an invisible wave wall at 7.7 knots?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Displacement hull-speed wall (knots, teal) vs. typical cruise (terracotta)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Giant ships cruise well below their hull-speed wall (Fn ≈ 0.17–0.22) purely to slash cubic fuel burn!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Waterline length, theoretical hull speed, cruise knots, and Froude number</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That single √L rule shaped naval history: 19th-century tea clippers stretched hulls as long and slender as possible purely to outrun competitors without needing extra sails!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>V_hull = 2.43 · √L_m</strong> (knots) pins every displacement boat to <strong>Fn ≈ 0.40</strong>.</li><li><strong>4× longer ship ⇒ 2× faster</strong> effortless wave speed.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hullSpeedKnots, froudeNumber, hullSpeedKmh } from './js/model.js';
+renderChrome({"brandMain": "V_hull = 1.34·√L_ft", "brandSub": "Hull Speed", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const h10 = hullSpeedKnots(10), h390 = hullSpeedKnots(390);
+document.getElementById('thesis').innerHTML = `Every displacement boat digs a wave proportional to its speed squared. A <strong>10 m yacht</strong> hits the wave wall at <strong>${h10.toFixed(1)} knots</strong>. Stretch the waterline to a <strong>390 m mega-boxship</strong> and the wall jumps to <strong>${h390.toFixed(1)} knots</strong> — letting giant ships glide smoothly at 21 knots!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${hullSpeedKnots(5).toFixed(1)} kn</b><span>5 m kayak</span></div><div class="kpi"><b>${h10.toFixed(1)} kn</b><span>10 m yacht</span></div><div class="kpi good"><b>${hullSpeedKnots(120).toFixed(1)} kn</b><span>120 m ferry</span></div><div class="kpi good"><b>${h390.toFixed(1)} kn</b><span>390 m boxship</span></div>`;
+const W = 680, H = 220, sy = scale(0, 52, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.vessels.forEach((v, i) => {
+  const hs = hullSpeedKnots(v.lwlM), x = 50 + i * 102;
+  svg('rect', { x, y: sy(hs), width: 24, height: Math.max(2, 180 - sy(hs)), rx: 3, fill: COL.teal }, g);
+  svg('rect', { x: x + 28, y: sy(v.cruiseKn), width: 24, height: Math.max(2, 180 - sy(v.cruiseKn)), rx: 3, fill: COL.terra }, g);
+  text(g, x + 26, 198, `${v.lwlM} m`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 12, sy(hs) - 4, `${hs.toFixed(0)}`, { 'text-anchor': 'middle', 'font-size': 9 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Vessel</th><th class="n">LWL (m)</th><th class="n">Hull Speed</th><th class="n">Cruise</th><th class="n">Froude Fn</th></tr></thead><tbody>` + data.vessels.map(v => `<tr><td>${v.name}</td><td class="n">${v.lwlM}</td><td class="n">${hullSpeedKnots(v.lwlM).toFixed(1)} kn</td><td class="n">${v.cruiseKn.toFixed(1)} kn</td><td class="n">${froudeNumber(v.cruiseKn,v.lwlM).toFixed(2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

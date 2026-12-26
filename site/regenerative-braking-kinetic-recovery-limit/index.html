@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Regenerative Braking: Why EVs Beat Gas Most in Stop-and-Go Traffic</title>
+<meta name="description" content="When an EV brakes from 100 km/h to zero, how much kinetic energy actually makes it back into the battery for the next launch?">
+<meta property="og:title" content="Regenerative Braking: Why EVs Beat Gas Most in Stop-and-Go Traffic">
+<meta property="og:description" content="When an EV brakes from 100 km/h to zero, how much kinetic energy actually makes it back into the battery for the next launch?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1017 · Rail, Aviation, Vehicle &amp; Maritime Dynamics II · UrbanAVSim · GLOBAL · US · EU · CN</div>
+  <h1>When an EV brakes from 100 km/h to zero, how much kinetic energy actually makes it back into the battery for the next launch?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Kinetic energy available (slate) vs. recovered into EV battery (teal, Wh @80% eff)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Excludes aerodynamic &amp; rolling drag losses during deceleration (which steal ~10–25% at highway speeds).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Kinetic energy, recovered Wh, and saved Wh per stop (1,800 kg EV)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That explains the upside-down world of EVs vs. gas cars: gas engines hate traffic jams and love steady highways, while EVs shine brightest in stop-and-go city driving!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>1,800 kg @ 100 km/h</strong> recovers <strong>~154 Wh per stop</strong> (at η = 80%).</li><li>Round-trip efficiency follows <strong>η²</strong> — e.g., <strong>64%</strong> at η = 80%.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { kineticWh, recoveredWh, roundTripPct } from './js/model.js';
+renderChrome({"brandMain": "E_rec = η² · ½mV²", "brandSub": "Regen Braking", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const k100 = kineticWh(1800, 100), r100 = recoveredWh(1800, 100, 0.80);
+document.getElementById('thesis').innerHTML = `A <strong>1,800 kg EV</strong> at <strong>100 km/h</strong> carries <strong>${k100.toFixed(0)} Wh</strong> of kinetic energy — enough to boil 1.5 liters of water! At 80% one-way regen efficiency, it catches <strong>${r100.toFixed(0)} Wh</strong> per stop (<strong>${roundTripPct(0.8).toFixed(0)}% round-trip!</strong>).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>${k100.toFixed(0)} Wh</b><span>KE @ 100 km/h</span></div><div class="kpi good"><b>${r100.toFixed(0)} Wh</b><span>Recovered @80%</span></div><div class="kpi warn"><b>${roundTripPct(0.8).toFixed(0)}%</b><span>Round-trip η²</span></div><div class="kpi bad"><b>0%</b><span>Friction brakes</span></div>`;
+const W = 680, H = 220, sy = scale(0, 360, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.stops.forEach((st, i) => {
+  const kw = kineticWh(st.massKg, st.vKmh), rw = recoveredWh(st.massKg, st.vKmh, 0.80), x = 50 + i * 102;
+  svg('rect', { x, y: sy(kw), width: 24, height: Math.max(2, 180 - sy(kw)), rx: 3, fill: COL.line2 }, g);
+  svg('rect', { x: x + 28, y: sy(rw), width: 24, height: Math.max(2, 180 - sy(rw)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 26, 198, `${st.vKmh} km/h`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 40, sy(rw) - 4, `${rw.toFixed(0)}`, { 'text-anchor': 'middle', 'font-size': 9 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Stop speed</th><th class="n">Kinetic Wh</th><th class="n">Captured Wh</th><th class="n">100 stops (kWh)</th></tr></thead><tbody>` + data.stops.map(st => `<tr><td>${st.name}</td><td class="n">${kineticWh(st.massKg,st.vKmh).toFixed(1)}</td><td class="n">${recoveredWh(st.massKg,st.vKmh,0.80).toFixed(1)}</td><td class="n">${(recoveredWh(st.massKg,st.vKmh,0.80)*0.1).toFixed(2)} kWh</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

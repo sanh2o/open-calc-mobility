@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1016,
+    "slug": "parking-minimums-land-footprint-floor-ratio",
+    "title": "Parking Minimums: When Asphalt Exceeds the Actual Apartment",
+    "question": "If a zoning code forces 2 surface parking spots per apartment, how much city land vanishes purely into car storage?",
+    "parent": "NagaraAtlas",
+    "section": "CD",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "CA"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "types": [
+    {
+      "name": "Compact transit apt",
+      "unitSqm": 60,
+      "stalls": 0.25
+    },
+    {
+      "name": "Moderate urban apt",
+      "unitSqm": 75,
+      "stalls": 1.0
+    },
+    {
+      "name": "Suburban 2-bed apt",
+      "unitSqm": 80,
+      "stalls": 2.0
+    },
+    {
+      "name": "Small cafe (per seat)",
+      "unitSqm": 2.0,
+      "stalls": 0.25
+    },
+    {
+      "name": "Standard office",
+      "unitSqm": 100,
+      "stalls": 3.5
+    },
+    {
+      "name": "Big-box retail",
+      "unitSqm": 100,
+      "stalls": 4.5
+    }
+  ]
+}

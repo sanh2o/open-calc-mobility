@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Roundabouts vs. 4-Way Signals: Why Conflict Points Drop 32 → 8</title>
+<meta name="description" content="Purely from road geometry, why do roundabouts slash fatal crashes by ~90% compared to standard 4-way traffic intersections?">
+<meta property="og:title" content="Roundabouts vs. 4-Way Signals: Why Conflict Points Drop 32 → 8">
+<meta property="og:description" content="Purely from road geometry, why do roundabouts slash fatal crashes by ~90% compared to standard 4-way traffic intersections?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1020 · Rail, Aviation, Vehicle &amp; Maritime Dynamics II · MargaGrid · GLOBAL · EU · US · AU</div>
+  <h1>Purely from road geometry, why do roundabouts slash fatal crashes by ~90% compared to standard 4-way traffic intersections?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total vehicle conflict points: 4-way signal (32) vs. 1-lane roundabout (8)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">FHWA/IIHS standard intersection conflict geometry counts (excl. pedestrian crossings).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Crossing, merge, diverge points and kinetic-energy severity proxy</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Traffic signals only separate conflicts in TIME — one red-light runner restores all 16 lethal T-bones instantly! Roundabouts remove the crossing angle permanently in SPACE.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>32 → 8 total conflicts</strong> and <strong>16 → 0 lethal crossing points</strong>.</li><li>Lower entry speed amplifies safety via <strong>(v₁/v₂)²</strong> energy reduction.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { totalConflicts, weightedSeverity } from './js/model.js';
+renderChrome({"brandMain": "32 → 8 conflicts", "brandSub": "Intersection Safety", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const s4 = weightedSeverity(16, 8, 8, 50), sR = weightedSeverity(0, 4, 4, 28);
+document.getElementById('thesis').innerHTML = `Standard 4-way geometry packs <strong>32 conflict points</strong> — 16 of them high-angle T-bone crossings! A single-lane roundabout eliminates <strong>100% of crossing points</strong> (dropping total to <strong>8</strong>) and slows impacts so severity drops <strong>${(s4/sR).toFixed(0)}×</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>32</b><span>4-way conflicts</span></div><div class="kpi good"><b>8</b><span>1-lane roundabout</span></div><div class="kpi good"><b>0</b><span>Crossing T-bones</span></div><div class="kpi warn"><b>${(s4/sR).toFixed(0)}×</b><span>KE severity drop</span></div>`;
+const W = 680, H = 220, sy = scale(0, 36, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.types.forEach((t, i) => {
+  const tot = totalConflicts(t.crossing, t.merge, t.diverge), x = 60 + i * 120;
+  svg('rect', { x, y: sy(tot), width: 52, height: Math.max(2, 180 - sy(tot)), rx: 3, fill: t.crossing >= 16 ? COL.terra : COL.teal }, g);
+  text(g, x + 26, 198, t.name.split(' ')[0] + ' ' + t.name.split(' ')[1].slice(0,5), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 26, sy(tot) - 5, `${tot}`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Intersection</th><th class="n">Crossing</th><th class="n">Merge</th><th class="n">Diverge</th><th class="n">Total</th><th class="n">Severity proxy</th></tr></thead><tbody>` + data.types.map(t => `<tr><td>${t.name}</td><td class="n">${t.crossing}</td><td class="n">${t.merge}</td><td class="n">${t.diverge}</td><td class="n">${totalConflicts(t.crossing,t.merge,t.diverge)}</td><td class="n">${weightedSeverity(t.crossing,t.merge,t.diverge,t.speedKmh).toFixed(1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

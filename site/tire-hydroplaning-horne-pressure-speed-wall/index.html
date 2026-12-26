@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Horne&#x27;s Hydroplaning Wall: Why Flat Tires Float Off Wet Roads First</title>
+<meta name="description" content="What exact speed makes a car tire lift completely off standing water — and why is it ruled almost purely by tire pressure?">
+<meta property="og:title" content="Horne&#x27;s Hydroplaning Wall: Why Flat Tires Float Off Wet Roads First">
+<meta property="og:description" content="What exact speed makes a car tire lift completely off standing water — and why is it ruled almost purely by tire pressure?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1012 · Rail, Aviation, Vehicle &amp; Maritime Dynamics II · MargaGrid · GLOBAL · US · EU · IN</div>
+  <h1>What exact speed makes a car tire lift completely off standing water — and why is it ruled almost purely by tire pressure?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Dynamic hydroplaning lift-off speed (km/h) by tire inflation pressure (psi)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">NASA (1963) empirical dynamic-pressure wedge equation for smooth/flooded pavement.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact Horne lift-off speeds (mph and km/h) across 6 vehicle types</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Notice weight barely matters — a heavy SUV hydroplanes at almost the same speed as a light compact if both run 35 psi, because contact-patch pressure equals tire inflation pressure!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>V_p = 10.35·√psi (mph)</strong> explains why airliners inflate tires to <strong>200 psi</strong>.</li><li>Dropping <strong>35 → 22 psi</strong> cuts safe wet speed from <strong>99 → 78 km/h</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hydroplaneMph, hydroplaneKmh, pressureNeededForKmh } from './js/model.js';
+renderChrome({"brandMain": "V_p = 6.35·√p_kPa", "brandSub": "Hydroplaning", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const v22 = hydroplaneKmh(22), v35 = hydroplaneKmh(35), vJet = hydroplaneKmh(200);
+document.getElementById('thesis').innerHTML = `Standing water builds a dynamic pressure wedge equal to <strong>½·ρ·V²</strong>! At <strong>22 psi</strong>, a tire surfs completely off asphalt at just <strong>${v22.toFixed(0)} km/h</strong>. Proper <strong>35 psi</strong> buys <strong>+${(v35-v22).toFixed(0)} km/h</strong> of wet-road margin!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${v22.toFixed(0)} km/h</b><span>22 psi flat tire</span></div><div class="kpi good"><b>${v35.toFixed(0)} km/h</b><span>35 psi sedan</span></div><div class="kpi"><b>${hydroplaneKmh(100).toFixed(0)} km/h</b><span>100 psi truck</span></div><div class="kpi warn"><b>${vJet.toFixed(0)} km/h</b><span>200 psi jet</span></div>`;
+const W = 680, H = 220, sy = scale(0, 260, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.tires.forEach((t, i) => {
+  const vk = hydroplaneKmh(t.psi), x = 52 + i * 102;
+  svg('rect', { x, y: sy(vk), width: 46, height: Math.max(2, 180 - sy(vk)), rx: 3, fill: vk < 90 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, `${t.psi} psi`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(vk) - 5, `${vk.toFixed(0)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Vehicle</th><th class="n">Pressure</th><th class="n">V_p (mph)</th><th class="n">V_p (km/h)</th><th>Note</th></tr></thead><tbody>` + data.tires.map(t => `<tr><td>${t.name}</td><td class="n">${t.psi} psi</td><td class="n">${hydroplaneMph(t.psi).toFixed(1)}</td><td class="n">${hydroplaneKmh(t.psi).toFixed(1)}</td><td>${t.note}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

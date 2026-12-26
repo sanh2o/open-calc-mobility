@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Cycling Power: Gravity vs. Wind Drag From Flat Roads to 10% Climbs</title>
+<meta name="description" content="How many watts does it take to ride at 35 km/h on flat ground vs. crawling up an alpine 10% climb at 12 km/h?">
+<meta property="og:title" content="Cycling Power: Gravity vs. Wind Drag From Flat Roads to 10% Climbs">
+<meta property="og:description" content="How many watts does it take to ride at 35 km/h on flat ground vs. crawling up an alpine 10% climb at 12 km/h?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1014 · Rail, Aviation, Vehicle &amp; Maritime Dynamics II · NagaraAtlas · GLOBAL · NL · EU · IN</div>
+  <h1>How many watts does it take to ride at 35 km/h on flat ground vs. crawling up an alpine 10% climb at 12 km/h?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total cycling power required (Watts): aero-dominated flats vs. gravity-dominated hills</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Assumes 85 kg rider+bike, CdA = 0.32 m², Crr = 0.005, sea-level air ρ = 1.225 kg/m³.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Power breakdown (Rolling, Gravity, Aero, Total W) across 6 rides</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That's why Tour de France sprinters hide tightly in a peloton on flat stages (cutting aero drag ~30%+) — while featherweight climbers rule 10% alpine summits where CdA stops mattering!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Flat 40 km/h</strong> is <strong>>80% air drag</strong> (V³ wall).</li><li><strong>10% climb @ 12 km/h</strong> is <strong>>90% gravity</strong> — mass rules hills.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { cyclingWatts } from './js/model.js';
+renderChrome({"brandMain": "P = v·(F_roll + F_grav + ½ρCdAv²)", "brandSub": "Cycling Watts", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const f40 = cyclingWatts(40, 0, 85), h10 = cyclingWatts(12, 10, 85);
+document.getElementById('thesis').innerHTML = `At <strong>40 km/h on flat ground</strong>, air drag devours <strong>${f40.pAero.toFixed(0)} W (${fmt.pct(f40.pAero/f40.total,0)})</strong> of your <strong>${f40.total.toFixed(0)} W</strong> effort! Tilt the road to <strong>10% at 12 km/h</strong> and gravity swallows <strong>${h10.pGrav.toFixed(0)} W (${fmt.pct(h10.pGrav/h10.total,0)})</strong> while wind drops to <strong>${h10.pAero.toFixed(0)} W</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${f40.total.toFixed(0)} W</b><span>Flat 40 km/h</span></div><div class="kpi bad"><b>${fmt.pct(f40.pAero/f40.total,0)}</b><span>Aero share @40</span></div><div class="kpi warn"><b>${h10.total.toFixed(0)} W</b><span>10% @ 12 km/h</span></div><div class="kpi good"><b>${fmt.pct(h10.pGrav/h10.total,0)}</b><span>Gravity share</span></div>`;
+const W = 680, H = 220, sy = scale(0, 360, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.scenarios.forEach((sc, i) => {
+  const pw = cyclingWatts(sc.vKmh, sc.gradePct, sc.massKg), x = 52 + i * 102;
+  svg('rect', { x, y: sy(pw.total), width: 46, height: Math.max(2, 180 - sy(pw.total)), rx: 3, fill: sc.gradePct > 0 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, sc.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, sy(pw.total) - 5, `${pw.total.toFixed(0)} W`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Ride</th><th class="n">Rolling W</th><th class="n">Gravity W</th><th class="n">Aero W</th><th class="n">Total W</th></tr></thead><tbody>` + data.scenarios.map(sc => {
+  const pw = cyclingWatts(sc.vKmh, sc.gradePct, sc.massKg);
+  return `<tr><td>${sc.name}</td><td class="n">${pw.pRoll.toFixed(1)}</td><td class="n">${pw.pGrav.toFixed(1)}</td><td class="n">${pw.pAero.toFixed(1)}</td><td class="n">${pw.total.toFixed(0)} W</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>
