@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1116,
+    "slug": "pedestrian-fruin-level-of-service-crush-cap",
+    "title": "Pedestrian Crush Physics: Why Sidewalk Flow Collapses Past 2 People/m²",
+    "question": "At what crowd density does a railway footbridge or festival walkway slow from brisk walking to a dangerous gridlocked shuffle?",
+    "parent": "MumbaiRailSim",
+    "section": "CN",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics III",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "JP",
+      "GB"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "LOS A · Free flow",
+      "density": 0.25,
+      "widthM": 3.0
+    },
+    {
+      "name": "LOS C · Busy street",
+      "density": 0.65,
+      "widthM": 3.0
+    },
+    {
+      "name": "LOS D · Station rush",
+      "density": 1.15,
+      "widthM": 3.0
+    },
+    {
+      "name": "LOS E · Peak capacity",
+      "density": 1.85,
+      "widthM": 3.0
+    },
+    {
+      "name": "LOS F · Shuffle jam",
+      "density": 3.5,
+      "widthM": 3.0
+    },
+    {
+      "name": "Critical crush",
+      "density": 4.8,
+      "widthM": 3.0
+    }
+  ]
+}

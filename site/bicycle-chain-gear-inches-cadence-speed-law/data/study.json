@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1115,
+    "slug": "bicycle-chain-gear-inches-cadence-speed-law",
+    "title": "Bicycle Drivetrain Geometry: Gear Inches, Development & Cadence Speed",
+    "question": "Why does a 34×34 climbing gear feel 4.5× easier than a 52×11 sprint gear — and how fast does 90 RPM take you in each?",
+    "parent": "NagaraAtlas",
+    "section": "CN",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics III",
+    "places": [
+      "GLOBAL",
+      "NL",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Mountain granny (30×50)",
+      "frontT": 30,
+      "rearT": 50,
+      "wheelMm": 700,
+      "cadence": 80
+    },
+    {
+      "name": "Road climb (34×34)",
+      "frontT": 34,
+      "rearT": 34,
+      "wheelMm": 680,
+      "cadence": 85
+    },
+    {
+      "name": "Dutch commuter (42×19)",
+      "frontT": 42,
+      "rearT": 19,
+      "wheelMm": 690,
+      "cadence": 70
+    },
+    {
+      "name": "Fast cruise (50×17)",
+      "frontT": 50,
+      "rearT": 17,
+      "wheelMm": 680,
+      "cadence": 90
+    },
+    {
+      "name": "Peloton sprint (52×11)",
+      "frontT": 52,
+      "rearT": 11,
+      "wheelMm": 680,
+      "cadence": 90
+    },
+    {
+      "name": "Track fixed (50×15)",
+      "frontT": 50,
+      "rearT": 15,
+      "wheelMm": 680,
+      "cadence": 100
+    }
+  ]
+}

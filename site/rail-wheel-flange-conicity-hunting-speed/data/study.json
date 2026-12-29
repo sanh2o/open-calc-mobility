@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1118,
+    "slug": "rail-wheel-flange-conicity-hunting-speed",
+    "title": "Conical Train Wheels & Klingel Hunting: How Trains Steer Without Flanges",
+    "question": "Why are steel train wheels shaped like shallow cones instead of cylinders — and what triggers violent 'hunting oscillation' at high speed?",
+    "parent": "MumbaiRailSim",
+    "section": "CN",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics III",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "JP",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Worn freight (1:10)",
+      "wheelRadM": 0.46,
+      "gaugeM": 1.435,
+      "conicityInv": 10,
+      "speedKmh": 100
+    },
+    {
+      "name": "Standard 1:20 rail",
+      "wheelRadM": 0.46,
+      "gaugeM": 1.435,
+      "conicityInv": 20,
+      "speedKmh": 160
+    },
+    {
+      "name": "Indian Broad 1:20",
+      "wheelRadM": 0.5,
+      "gaugeM": 1.676,
+      "conicityInv": 20,
+      "speedKmh": 160
+    },
+    {
+      "name": "High-speed 1:40 TGV",
+      "wheelRadM": 0.46,
+      "gaugeM": 1.435,
+      "conicityInv": 40,
+      "speedKmh": 300
+    },
+    {
+      "name": "Shinkansen 1:40",
+      "wheelRadM": 0.43,
+      "gaugeM": 1.435,
+      "conicityInv": 40,
+      "speedKmh": 320
+    },
+    {
+      "name": "Metro tight-curve 1:15",
+      "wheelRadM": 0.42,
+      "gaugeM": 1.435,
+      "conicityInv": 15,
+      "speedKmh": 80
+    }
+  ]
+}

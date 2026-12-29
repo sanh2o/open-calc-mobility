@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1114,
+    "slug": "subsonic-turbofan-bypass-propulsive-eff",
+    "title": "Why Fat Jet Engines Beat Skinny Ones: Froude Propulsive Efficiency",
+    "question": "Why did commercial jet engines grow twice as wide between the 1960s Boeing 707 and today's A320neo — slashing fuel burn in half?",
+    "parent": "ApronSim",
+    "section": "CN",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1960s Turbojet (B707)",
+      "cruiseMs": 240,
+      "exhaustMs": 600
+    },
+    {
+      "name": "Low-bypass (B737-200)",
+      "cruiseMs": 240,
+      "exhaustMs": 450
+    },
+    {
+      "name": "Mid-bypass (CFM56)",
+      "cruiseMs": 240,
+      "exhaustMs": 360
+    },
+    {
+      "name": "High-bypass (LEAP/GTF)",
+      "cruiseMs": 240,
+      "exhaustMs": 325
+    },
+    {
+      "name": "Open-rotor / propfan",
+      "cruiseMs": 230,
+      "exhaustMs": 285
+    },
+    {
+      "name": "Regional turboprop",
+      "cruiseMs": 155,
+      "exhaustMs": 185
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1120,
+    "slug": "highway-weaving-lane-change-turbulence-cap",
+    "title": "Highway Weaving Friction: How Short On-Ramp Merges Erase Whole Lanes",
+    "question": "Why does placing an exit ramp just 200 meters after an entry ramp slash a 4-lane expressway's throughput by a third?",
+    "parent": "MargaGrid",
+    "section": "CN",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CA",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Basic freeway (0% weave)",
+      "lanes": 4,
+      "lengthM": 600,
+      "weavePct": 0
+    },
+    {
+      "name": "Long weave (700m, 20%)",
+      "lanes": 4,
+      "lengthM": 700,
+      "weavePct": 20
+    },
+    {
+      "name": "Medium weave (400m, 25%)",
+      "lanes": 4,
+      "lengthM": 400,
+      "weavePct": 25
+    },
+    {
+      "name": "Short cloverleaf (200m, 35%)",
+      "lanes": 4,
+      "lengthM": 200,
+      "weavePct": 35
+    },
+    {
+      "name": "Extreme short (150m, 45%)",
+      "lanes": 3,
+      "lengthM": 150,
+      "weavePct": 45
+    },
+    {
+      "name": "Braided grade-sep (0%)",
+      "lanes": 3,
+      "lengthM": 400,
+      "weavePct": 0
+    }
+  ]
+}

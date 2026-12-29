@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1111,
+    "slug": "ackermann-steering-turning-radius-wheelbase",
+    "title": "Ackermann Steering Geometry: Why Inner Wheels Turn Sharper Than Outer",
+    "question": "Why must your inner front tire turn several degrees sharper than the outer tire to avoid scrubbing rubber on every U-turn?",
+    "parent": "MargaGrid",
+    "section": "CN",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics III",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Kei car / micro EV",
+      "wheelbase": 2.1,
+      "track": 1.4,
+      "innerDeg": 38
+    },
+    {
+      "name": "Compact hatchback",
+      "wheelbase": 2.6,
+      "track": 1.55,
+      "innerDeg": 36
+    },
+    {
+      "name": "Mid-size sedan",
+      "wheelbase": 2.8,
+      "track": 1.6,
+      "innerDeg": 35
+    },
+    {
+      "name": "Full-size pickup",
+      "wheelbase": 3.7,
+      "track": 1.75,
+      "innerDeg": 33
+    },
+    {
+      "name": "12 m city bus",
+      "wheelbase": 6.0,
+      "track": 2.1,
+      "innerDeg": 42
+    },
+    {
+      "name": "London black cab",
+      "wheelbase": 2.9,
+      "track": 1.6,
+      "innerDeg": 55
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1117,
+    "slug": "truck-rollover-static-stability-factor-ssf",
+    "title": "Static Stability Factor: Why Tall Trucks Flip Long Before Their Tires Skid",
+    "question": "At what cornering speed does a top-heavy semi-truck tip onto its side while a low sedan glides safely around the exact same highway exit ramp?",
+    "parent": "CanadaLogisticsSim",
+    "section": "CN",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CA",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sports coupe",
+      "trackM": 1.62,
+      "cgHeightM": 0.48,
+      "curveRadiusM": 60
+    },
+    {
+      "name": "Family sedan",
+      "trackM": 1.58,
+      "cgHeightM": 0.55,
+      "curveRadiusM": 60
+    },
+    {
+      "name": "Mid-size SUV",
+      "trackM": 1.65,
+      "cgHeightM": 0.72,
+      "curveRadiusM": 60
+    },
+    {
+      "name": "High-roof van",
+      "trackM": 1.72,
+      "cgHeightM": 0.95,
+      "curveRadiusM": 60
+    },
+    {
+      "name": "Loaded semi-truck",
+      "trackM": 2.1,
+      "cgHeightM": 2.4,
+      "curveRadiusM": 60
+    },
+    {
+      "name": "Auto-rickshaw",
+      "trackM": 1.15,
+      "cgHeightM": 0.78,
+      "curveRadiusM": 25
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1119,
+    "slug": "airship-buoyancy-helium-vs-hydrogen-lift-m3",
+    "title": "Airship Buoyancy: Why Helium Lifts 93% as Much as Hydrogen (Despite Weighing 2×)",
+    "question": "If helium molecules are twice as heavy as hydrogen, why does a helium blimp lose only 7.4% of hydrogen's lifting power — while hot air needs 4× the envelope?",
+    "parent": "ApronSim",
+    "section": "CN",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics III",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "CA"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Goodyear blimp (He)",
+      "volM3": 8425,
+      "gasMw": 4.0,
+      "altKm": 0.3
+    },
+    {
+      "name": "Cargo airship (He)",
+      "volM3": 60000,
+      "gasMw": 4.0,
+      "altKm": 1.0
+    },
+    {
+      "name": "Hindenburg-scale (H2)",
+      "volM3": 200000,
+      "gasMw": 2.016,
+      "altKm": 0.5
+    },
+    {
+      "name": "Hindenburg on Helium",
+      "volM3": 200000,
+      "gasMw": 4.0,
+      "altKm": 0.5
+    },
+    {
+      "name": "High-alt stratoshp",
+      "volM3": 100000,
+      "gasMw": 4.0,
+      "altKm": 5.0
+    },
+    {
+      "name": "Hot air (100°C eq.)",
+      "volM3": 3000,
+      "gasMw": 22.4,
+      "altKm": 0.5
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "num": 1113,
+    "slug": "bus-rapid-transit-passing-lane-saturation",
+    "title": "BRT Station Saturation: Why One Passing Lane Doubles Corridor Capacity",
+    "question": "How does Bogotá's TransMilenio move 35,000+ passengers/hour/direction on rubber tires — while a single-lane BRT stalls at 9,000?",
+    "parent": "NagaraAtlas",
+    "section": "CN",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics III",
+    "places": [
+      "GLOBAL",
+      "CO",
+      "BR",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Curbside bus (on-board fare)",
+      "dwellSec": 45,
+      "clearSec": 15,
+      "berths": 1,
+      "paxPerBus": 90,
+      "bypass": 0
+    },
+    {
+      "name": "1-lane BRT (level board)",
+      "dwellSec": 25,
+      "clearSec": 12,
+      "berths": 1,
+      "paxPerBus": 150,
+      "bypass": 0
+    },
+    {
+      "name": "2-berth inline (no pass)",
+      "dwellSec": 25,
+      "clearSec": 12,
+      "berths": 2,
+      "paxPerBus": 150,
+      "bypass": 0
+    },
+    {
+      "name": "2-berth + passing lane",
+      "dwellSec": 25,
+      "clearSec": 12,
+      "berths": 2,
+      "paxPerBus": 150,
+      "bypass": 1
+    },
+    {
+      "name": "TransMilenio 3-berth pass",
+      "dwellSec": 22,
+      "clearSec": 10,
+      "berths": 3,
+      "paxPerBus": 240,
+      "bypass": 1
+    },
+    {
+      "name": "Express 4-berth bi-artic",
+      "dwellSec": 20,
+      "clearSec": 10,
+      "berths": 4,
+      "paxPerBus": 250,
+      "bypass": 1
+    }
+  ]
+}

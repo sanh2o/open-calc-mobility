@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "num": 1112,
+    "slug": "urban-intersection-yellow-light-dilemma-zone",
+    "title": "The Yellow-Light Dilemma Zone: When Stopping AND Clearing Are Both Impossible",
+    "question": "If a 70 km/h arterial road sets a short 3.0-second yellow light, how wide is the 'no-win' trap where a driver can neither stop safely nor clear the junction?",
+    "parent": "MargaGrid",
+    "section": "CN",
+    "section_name": "Rail, Aviation, Vehicle & Maritime Dynamics III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "40 km/h · 3.0 s yellow",
+      "speedKmh": 40,
+      "yellowSec": 3.0,
+      "reactSec": 1.0,
+      "decel": 3.0,
+      "interWidth": 15
+    },
+    {
+      "name": "60 km/h · 3.0 s yellow",
+      "speedKmh": 60,
+      "yellowSec": 3.0,
+      "reactSec": 1.0,
+      "decel": 3.0,
+      "interWidth": 20
+    },
+    {
+      "name": "70 km/h · 3.0 s yellow",
+      "speedKmh": 70,
+      "yellowSec": 3.0,
+      "reactSec": 1.0,
+      "decel": 3.0,
+      "interWidth": 20
+    },
+    {
+      "name": "70 km/h · 4.5 s yellow",
+      "speedKmh": 70,
+      "yellowSec": 4.5,
+      "reactSec": 1.0,
+      "decel": 3.0,
+      "interWidth": 20
+    },
+    {
+      "name": "80 km/h · 3.5 s wet",
+      "speedKmh": 80,
+      "yellowSec": 3.5,
+      "reactSec": 1.0,
+      "decel": 2.2,
+      "interWidth": 22
+    },
+    {
+      "name": "50 km/h · 4.0 s ITE",
+      "speedKmh": 50,
+      "yellowSec": 4.0,
+      "reactSec": 1.0,
+      "decel": 3.0,
+      "interWidth": 15
+    }
+  ]
+}
