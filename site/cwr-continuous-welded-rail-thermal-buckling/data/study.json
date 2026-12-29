@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1316,
+    "slug": "cwr-continuous-welded-rail-thermal-buckling",
+    "title": "Continuous Welded Rail Sun Kinks: How 35°C of Summer Heating Locks 1,300 kN Into Track",
+    "question": "Why do railway lines impose emergency heat slow-orders during summer heatwaves even when steel melts above 1,400°C?",
+    "parent": "MumbaiRailSim",
+    "section": "DH",
+    "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "GB",
+      "US"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "UK 27°C neut · 48°C rail",
+      "railC": 48,
+      "neutC": 27,
+      "critKn": 1600
+    },
+    {
+      "name": "Cold-set 20°C · 55°C rail",
+      "railC": 55,
+      "neutC": 20,
+      "critKn": 1400
+    },
+    {
+      "name": "UK 2022 heatwave (62°C)",
+      "railC": 62,
+      "neutC": 27,
+      "critKn": 1450
+    },
+    {
+      "name": "India 40°C neut · 65°C rail",
+      "railC": 65,
+      "neutC": 40,
+      "critKn": 1700
+    },
+    {
+      "name": "Freshly tamped curve (1100)",
+      "railC": 54,
+      "neutC": 24,
+      "critKn": 1100
+    },
+    {
+      "name": "Concrete slab track (2400)",
+      "railC": 65,
+      "neutC": 27,
+      "critKn": 2400
+    }
+  ]
+}

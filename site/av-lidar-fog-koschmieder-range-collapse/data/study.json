@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1312,
+    "slug": "av-lidar-fog-koschmieder-range-collapse",
+    "title": "Autonomous LiDAR in Fog: Why Two-Way Attenuation Collapses 200 m Sensors to 41 m",
+    "question": "When dense winter fog cuts meteorological visibility to 100 meters, how far can an autonomous vehicle's 905 nm LiDAR still see?",
+    "parent": "UrbanAVSim",
+    "section": "DH",
+    "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Clear air (5000m vis)",
+      "clearRangeM": 200,
+      "visM": 5000,
+      "decelMs2": 6.5
+    },
+    {
+      "name": "Light mist (500m vis)",
+      "clearRangeM": 200,
+      "visM": 500,
+      "decelMs2": 6.5
+    },
+    {
+      "name": "Moderate fog (200m vis)",
+      "clearRangeM": 200,
+      "visM": 200,
+      "decelMs2": 6.5
+    },
+    {
+      "name": "Dense fog (100m vis)",
+      "clearRangeM": 200,
+      "visM": 100,
+      "decelMs2": 6.5
+    },
+    {
+      "name": "Pea-soup fog (40m · wet)",
+      "clearRangeM": 200,
+      "visM": 40,
+      "decelMs2": 4.0
+    },
+    {
+      "name": "Long-range 300m · 100m fog",
+      "clearRangeM": 300,
+      "visM": 100,
+      "decelMs2": 6.5
+    }
+  ]
+}

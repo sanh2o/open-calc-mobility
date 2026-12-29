@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1320,
+    "slug": "ship-propeller-cavitation-number-tip-cliff",
+    "title": "Marine Propeller Cavitation: Why Spinning 50% Faster Boils Cold Ocean Water Into Pitting Bubbles",
+    "question": "At what RPM does a 5.5-meter ship propeller drop tip pressure below seawater vapor pressure and trigger destructive cavitation?",
+    "parent": "ChokepointAtlas",
+    "section": "DH",
+    "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+    "places": [
+      "GLOBAL",
+      "SG",
+      "NL",
+      "JP"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow cruise (90 RPM · 5.5m)",
+      "diaM": 5.5,
+      "rpm": 90,
+      "shipKt": 18,
+      "subM": 4.5
+    },
+    {
+      "name": "Full ahead (140 RPM · 5.5m)",
+      "diaM": 5.5,
+      "rpm": 140,
+      "shipKt": 18,
+      "subM": 4.5
+    },
+    {
+      "name": "ULCS 9.5m · 75 RPM deep",
+      "diaM": 9.5,
+      "rpm": 75,
+      "shipKt": 20,
+      "subM": 9.0
+    },
+    {
+      "name": "Shallow draft (2.0m · 110)",
+      "diaM": 5.5,
+      "rpm": 110,
+      "shipKt": 16,
+      "subM": 2.0
+    },
+    {
+      "name": "Quiet submarine (100m deep)",
+      "diaM": 5.0,
+      "rpm": 150,
+      "shipKt": 20,
+      "subM": 100.0
+    },
+    {
+      "name": "Fast patrol (2.2m · 320 RPM)",
+      "diaM": 2.2,
+      "rpm": 320,
+      "shipKt": 28,
+      "subM": 2.5
+    }
+  ]
+}

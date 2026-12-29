@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · High-Speed Rail&#x27;s Overhead Wire Shockwave: Why Trains Can&#x27;t Outrun Their Own Catenary</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1315</div>
+  <h1>How High-Speed Rail&#x27;s Overhead Wire Shockwave: Why Trains Can&#x27;t Outrun Their Own Catenary is computed</h1>
+  <p class="thesis">Applies taut-string transverse wave mechanics c = √(T/m_L) and the 1D moving-load Doppler amplification factor 1/(1 − (v/c)²) used in EN 50119 high-speed catenary engineering.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">c = √(T / m_L)  |  β = v / c  |  Safe Ceiling = 0.70 · c  |  Amplification = 1 / (1 − β²)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Kiessling, F. et al. (2018); European Standard EN 50119:</strong> Contact Lines for Electric Railways: Planning, Design, Implementation, Maintenance, Wiley.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Ignores messenger-wire coupling, dropper spacing reflections, and double-pantograph wake interference.</li><li>Actual pantograph contact loss also depends on aerodynamic uplift calibration and crosswind sway.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Catenary Wave", "brandSub": "Rail Mach Wall", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

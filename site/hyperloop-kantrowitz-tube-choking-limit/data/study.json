@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1319,
+    "slug": "hyperloop-kantrowitz-tube-choking-limit",
+    "title": "The Hyperloop Kantrowitz Limit: Why Pod-in-Tube Air Chokes Even in a Near-Vacuum",
+    "question": "If you pump 99.9% of the air out of a hyperloop tube, why does the pod still slam into a compressible choking wall at 460 km/h?",
+    "parent": "CanadaLogisticsSim",
+    "section": "DH",
+    "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CA",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Subway tunnel (60% block)",
+      "blockPct": 60,
+      "podMach": 0.12,
+      "soundKmh": 1225
+    },
+    {
+      "name": "Tight tube (40% · M=0.45)",
+      "blockPct": 40,
+      "podMach": 0.45,
+      "soundKmh": 1225
+    },
+    {
+      "name": "Hyperloop Alpha (20% · M=0.55)",
+      "blockPct": 20,
+      "podMach": 0.55,
+      "soundKmh": 1225
+    },
+    {
+      "name": "Wide tube (10% · M=0.65)",
+      "blockPct": 10,
+      "podMach": 0.65,
+      "soundKmh": 1225
+    },
+    {
+      "name": "Mach 0.80 free (3.6% block)",
+      "blockPct": 3.6,
+      "podMach": 0.8,
+      "soundKmh": 1225
+    },
+    {
+      "name": "High-speed rail tunnel (22%)",
+      "blockPct": 22,
+      "podMach": 0.28,
+      "soundKmh": 1225
+    }
+  ]
+}

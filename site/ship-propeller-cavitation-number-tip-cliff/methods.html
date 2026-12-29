@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Marine Propeller Cavitation: Why Spinning 50% Faster Boils Cold Ocean Water Into Pitting Bubbles</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1320</div>
+  <h1>How Marine Propeller Cavitation: Why Spinning 50% Faster Boils Cold Ocean Water Into Pitting Bubbles is computed</h1>
+  <p class="thesis">Evaluates classical Thoma/marine blade-tip cavitation number σ = (P_atm + ρgh − P_v) / (½·ρ·V_tip²) in 20°C seawater (ρ = 1,025 kg/m³, P_v = 2,338 Pa) against a σ_crit = 0.30 inception threshold.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">V_tip = √[V_ship² + (π·D·RPM/60)²]  |  σ = (P_atm + ρgh − P_v) / (½·ρ·V_tip²)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Carlton, J. (2018); Breslin, J. P. &amp; Andersen, P. (1994):</strong> Marine Propellers and Propulsion, Butterworth-Heinemann; Hydrodynamics of Ship Propellers, Cambridge University Press.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Uses shaft-centerline depth rather than the upper 12-o&#x27;clock blade tip position (where hydrostatic head is lower by D/2 and inception begins slightly earlier).</li><li>Actual σ_crit varies with blade-area ratio, skew angle, and hull wake non-uniformity.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Cavitation", "brandSub": "Blade Tip Cliff", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-mobility",
   "theme": "Mobility & cities",
-  "title": "Mobility & Cities Studies (92)",
-  "count": 92,
+  "title": "Mobility & Cities Studies (102)",
+  "count": 102,
   "studies": [
     {
       "num": 101,
@@ -2418,6 +2418,276 @@
         "EU"
       ],
       "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1311,
+      "slug": "hydrofoil-lift-drag-power-crossover-knots",
+      "chunk": 122,
+      "section": "DH",
+      "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+      "title": "Hydrofoil vs. Displacement Hulls: Why Flying Above Water Slashes Ferry Power by 71%",
+      "question": "Above what speed does lifting a passenger ferry onto submerged hydrofoils beat a conventional hull in shaft power?",
+      "hook": "Lifting a 25-tonne commuter ferry onto hydrofoils (L/D = 14, η = 68%) cuts 30-knot shaft",
+      "key_stat": "Lifting a 25-tonne commuter ferry onto hydrofoils (L/D = 14, η = 68%) cuts 30-knot shaft power from 1,358 kW down to 398 kW — a 70.7% energy reduction that triples electric battery range once speed crosses the 16.2-knot foil crossover!",
+      "blurb": "Marine hydrofoil vs. displacement/Admiralty hull power calculator computing foil-borne kW, wave-drag power, percentage energy saved, and crossover speed.",
+      "parent": "ChokepointAtlas",
+      "places": [
+        "GLOBAL",
+        "NO",
+        "SG",
+        "NZ"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1312,
+      "slug": "av-lidar-fog-koschmieder-range-collapse",
+      "chunk": 122,
+      "section": "DH",
+      "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+      "title": "Autonomous LiDAR in Fog: Why Two-Way Attenuation Collapses 200 m Sensors to 41 m",
+      "question": "When dense winter fog cuts meteorological visibility to 100 meters, how far can an autonomous vehicle's 905 nm LiDAR still see?",
+      "hook": "Because laser pulses suffer two-way Beer-Lambert extinction exp(−2σR) where σ =",
+      "key_stat": "Because laser pulses suffer two-way Beer-Lambert extinction exp(−2σR) where σ = 3.912/V_vis, a 200 m clear-air automotive LiDAR collapses to just 40.7 m in 100 m dense fog — capping safe autonomous stopping speed at 75.0 km/h even on dry asphalt!",
+      "blurb": "Koschmieder + two-way Beer-Lambert LiDAR range solver computing foggy detection distance, range-retention percentage, and safe stopping-distance speed limit.",
+      "parent": "UrbanAVSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1313,
+      "slug": "runway-crosswind-crab-angle-tire-limit",
+      "chunk": 122,
+      "section": "DH",
+      "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+      "title": "Runway Crosswind Landings: How Wet Asphalt Cuts Safe Wind Limits in Half",
+      "question": "When a 35-knot gale blows 60° across an airport runway, what crab angle must a jetliner hold — and when does tire friction fail?",
+      "hook": "A 35-knot wind 60° off runway heading produces a 30.3-knot crosswind component requiring a",
+      "key_stat": "A 35-knot wind 60° off runway heading produces a 30.3-knot crosswind component requiring a 13.0° crab angle at 135 kt approach — safely within a 38-knot dry-runway limit, yet 11.3 knots beyond an icy runway's 19.0-knot lateral friction ceiling!",
+      "blurb": "Aviation crosswind trigonometry and decrab tire-friction calculator computing crosswind/headwind vectors, crab angle, groundspeed, and runway-surface limit margins.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "JP",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1314,
+      "slug": "aircraft-coffin-corner-stall-mach-squeeze",
+      "chunk": 122,
+      "section": "DH",
+      "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+      "title": "Aircraft Coffin Corner: How Thin Stratospheric Air Squeezes Stall Into Mach Buffet",
+      "question": "Why can't a commercial jetliner simply keep climbing to 17 km where air drag is lower?",
+      "hook": "For a jet with 5,500 N/m² wing loading (C_Lmax = 1.2, M_crit = 0.82), climbing from 11 km",
+      "key_stat": "For a jet with 5,500 N/m² wing loading (C_Lmax = 1.2, M_crit = 0.82), climbing from 11 km to 15 km collapses the safe speed window between aerodynamic stall and transonic Mach buffet from 162 knots down to just 48 knots — pinching completely shut at 16.4 km!",
+      "blurb": "ISA stratospheric flight-envelope calculator computing true stall speed, stall Mach, Mach-buffet ceiling, speed margin in knots, and absolute coffin-corner altitude.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "CN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1315,
+      "slug": "pantograph-catenary-wave-speed-rail-limit",
+      "chunk": 122,
+      "section": "DH",
+      "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+      "title": "High-Speed Rail's Overhead Wire Shockwave: Why Trains Can't Outrun Their Own Catenary",
+      "question": "Why did France's 574 km/h TGV world-record run have to crank overhead wire tension from 20 kN to 40 kN?",
+      "hook": "A conventional copper contact wire tensioned at 15 kN (1.07 kg/m) propagates mechanical",
+      "key_stat": "A conventional copper contact wire tensioned at 15 kN (1.07 kg/m) propagates mechanical ripples at just 426 km/h — capping safe commercial speeds at 298 km/h (0.70c) until wire tension is cranked to 40 kN (696 km/h wave speed) to keep the pantograph from hitting a resonant shockwave!",
+      "blurb": "Overhead-catenary transverse wave-speed calculator computing wire wave velocity c = √(T/m_L), Doppler speed ratio β = v/c, dynamic uplift amplification, and safe rail speed.",
+      "parent": "MumbaiRailSim",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "FR",
+        "CN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1316,
+      "slug": "cwr-continuous-welded-rail-thermal-buckling",
+      "chunk": 122,
+      "section": "DH",
+      "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+      "title": "Continuous Welded Rail Sun Kinks: How 35°C of Summer Heating Locks 1,300 kN Into Track",
+      "question": "Why do railway lines impose emergency heat slow-orders during summer heatwaves even when steel melts above 1,400°C?",
+      "hook": "Every 1°C rise above a UIC-60 track's stress-free neutral temperature locks 37.0 kN of",
+      "key_stat": "Every 1°C rise above a UIC-60 track's stress-free neutral temperature locks 37.0 kN of axial thrust across two welded rails — so a 55°C sun-baked rail laid at 20°C neutral builds 1,297 kN of compression, pushing weakened or curved ballast right onto the lateral sun-kink buckling cliff!",
+      "blurb": "Continuous Welded Rail (CWR) thermoelastic stress calculator computing axial compression force, buckling safety margin, and critical sun-kink rail temperature.",
+      "parent": "MumbaiRailSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "GB",
+        "US"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1317,
+      "slug": "highway-curve-stopping-sight-distance-wall",
+      "chunk": 122,
+      "section": "DH",
+      "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+      "title": "Blind Highway Bends: Why Inside-Curve Clearance Explodes as Speed to the Fourth Power",
+      "question": "When highway design speed rises from 80 to 120 km/h on a 250 m radius curve, how much wider must the inside shoulder stay clear of walls or trees?",
+      "hook": "Because AASHTO curve sight clearance M = R·[1 − cos(SSD / 2R)] scales as SSD²/(8R) — nearly",
+      "key_stat": "Because AASHTO curve sight clearance M = R·[1 − cos(SSD / 2R)] scales as SSD²/(8R) — nearly the fourth power of speed — boosting speed from 80 to 120 km/h on a 250 m bend explodes required inside clearance from 8.1 m to 29.4 m (3.6× wider)!",
+      "blurb": "AASHTO Green Book horizontal-curve sight-distance calculator computing stopping sight distance (SSD), middle-ordinate clearance M, and safe curve speed for a given barrier offset.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "CA"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1318,
+      "slug": "ev-battery-mass-compounding-range-ceiling",
+      "chunk": 122,
+      "section": "DH",
+      "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+      "title": "The EV Battery Mass Spiral: Why Doubling Pack Size Only Adds 78% More Range",
+      "question": "If you bolt twice as many kilowatt-hours of lithium batteries into an electric car, why doesn't driving range double?",
+      "hook": "Because every extra kWh of LFP battery (140 Wh/kg pack) adds 8.9 kg of cells and structural",
+      "key_stat": "Because every extra kWh of LFP battery (140 Wh/kg pack) adds 8.9 kg of cells and structural chassis weight, doubling an EV pack from 75 to 150 kWh increases 110 km/h highway range by just +77.6% (415 → 737 km) — and on a 4% mountain climb, range gains collapse to +60.6%!",
+      "blurb": "EV battery mass-compounding physics calculator quantifying secondary chassis mass, rolling/grade drag penalty, marginal km per kWh, and theoretical range ceiling.",
+      "parent": "UrbanAVSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CN",
+        "EU"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1319,
+      "slug": "hyperloop-kantrowitz-tube-choking-limit",
+      "chunk": 122,
+      "section": "DH",
+      "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+      "title": "The Hyperloop Kantrowitz Limit: Why Pod-in-Tube Air Chokes Even in a Near-Vacuum",
+      "question": "If you pump 99.9% of the air out of a hyperloop tube, why does the pod still slam into a compressible choking wall at 460 km/h?",
+      "hook": "Because the isentropic Kantrowitz area-Mach choking limit depends ONLY on blockage ratio β",
+      "key_stat": "Because the isentropic Kantrowitz area-Mach choking limit depends ONLY on blockage ratio β = A_pod/A_tube (not air pressure!), a pod filling 40% of its tunnel chokes the gap flow at Mach 0.378 (463 km/h) — forcing pods down to 20% blockage or huge nose compressors just to reach Mach 0.553 (678 km/h)!",
+      "blurb": "Exact 1D isentropic compressible duct-flow Kantrowitz calculator solving critical choking Mach number, speed ceiling, blockage margin, and gap flow choking state.",
+      "parent": "CanadaLogisticsSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CA",
+        "EU"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1320,
+      "slug": "ship-propeller-cavitation-number-tip-cliff",
+      "chunk": 122,
+      "section": "DH",
+      "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+      "title": "Marine Propeller Cavitation: Why Spinning 50% Faster Boils Cold Ocean Water Into Pitting Bubbles",
+      "question": "At what RPM does a 5.5-meter ship propeller drop tip pressure below seawater vapor pressure and trigger destructive cavitation?",
+      "hook": "Spinning a 5.5 m merchant propeller from 90 to 140 RPM drives blade-tip speed from 27.5 to",
+      "key_stat": "Spinning a 5.5 m merchant propeller from 90 to 140 RPM drives blade-tip speed from 27.5 to 41.4 m/s and slashes the cavitation number σ from 0.37 down to 0.16 — plunging past the 0.30 inception cliff where collapsing vapor bubbles erode bronze blades and spike ocean noise by 20+ dB!",
+      "blurb": "Marine hydrodynamics propeller-tip cavitation calculator computing resultant blade-tip velocity, cavitation number σ, cavitation-free RPM ceiling, and safety margin.",
+      "parent": "ChokepointAtlas",
+      "places": [
+        "GLOBAL",
+        "SG",
+        "NL",
+        "JP"
+      ],
+      "tone": "teal",
       "status": "published",
       "built_at": "2026-12-29",
       "tab_labels": [

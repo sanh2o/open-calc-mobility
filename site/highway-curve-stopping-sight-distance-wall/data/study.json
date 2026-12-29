@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1317,
+    "slug": "highway-curve-stopping-sight-distance-wall",
+    "title": "Blind Highway Bends: Why Inside-Curve Clearance Explodes as Speed to the Fourth Power",
+    "question": "When highway design speed rises from 80 to 120 km/h on a 250 m radius curve, how much wider must the inside shoulder stay clear of walls or trees?",
+    "parent": "MargaGrid",
+    "section": "DH",
+    "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "CA"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "City arterial (60 km/h · 150m)",
+      "speedKmh": 60,
+      "radiusM": 150,
+      "fric": 0.35,
+      "clearAvailM": 6.0
+    },
+    {
+      "name": "Highway 80 km/h · R=250m",
+      "speedKmh": 80,
+      "radiusM": 250,
+      "fric": 0.35,
+      "clearAvailM": 8.5
+    },
+    {
+      "name": "Fast 120 km/h · R=250m",
+      "speedKmh": 120,
+      "radiusM": 250,
+      "fric": 0.35,
+      "clearAvailM": 8.5
+    },
+    {
+      "name": "Expressway 120 · R=800m",
+      "speedKmh": 120,
+      "radiusM": 800,
+      "fric": 0.35,
+      "clearAvailM": 10.0
+    },
+    {
+      "name": "Mountain pass 60 · R=80m",
+      "speedKmh": 60,
+      "radiusM": 80,
+      "fric": 0.3,
+      "clearAvailM": 4.0
+    },
+    {
+      "name": "Wet flyover 90 · R=200m",
+      "speedKmh": 90,
+      "radiusM": 200,
+      "fric": 0.24,
+      "clearAvailM": 4.5
+    }
+  ]
+}

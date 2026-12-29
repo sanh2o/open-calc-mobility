@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1318,
+    "slug": "ev-battery-mass-compounding-range-ceiling",
+    "title": "The EV Battery Mass Spiral: Why Doubling Pack Size Only Adds 78% More Range",
+    "question": "If you bolt twice as many kilowatt-hours of lithium batteries into an electric car, why doesn't driving range double?",
+    "parent": "UrbanAVSim",
+    "section": "DH",
+    "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CN",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "75 kWh LFP · flat 110 km/h",
+      "packKwh": 75,
+      "packWhKg": 140,
+      "gradePct": 0.0,
+      "speedKmh": 110
+    },
+    {
+      "name": "150 kWh LFP · flat 110 km/h",
+      "packKwh": 150,
+      "packWhKg": 140,
+      "gradePct": 0.0,
+      "speedKmh": 110
+    },
+    {
+      "name": "75 kWh LFP · 4% climb",
+      "packKwh": 75,
+      "packWhKg": 140,
+      "gradePct": 4.0,
+      "speedKmh": 110
+    },
+    {
+      "name": "150 kWh LFP · 4% climb",
+      "packKwh": 150,
+      "packWhKg": 140,
+      "gradePct": 4.0,
+      "speedKmh": 110
+    },
+    {
+      "name": "150 kWh NMC (200 Wh/kg)",
+      "packKwh": 150,
+      "packWhKg": 200,
+      "gradePct": 0.0,
+      "speedKmh": 110
+    },
+    {
+      "name": "200 kWh heavy pickup (0%)",
+      "packKwh": 200,
+      "packWhKg": 145,
+      "gradePct": 0.0,
+      "speedKmh": 110
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1315,
+    "slug": "pantograph-catenary-wave-speed-rail-limit",
+    "title": "High-Speed Rail's Overhead Wire Shockwave: Why Trains Can't Outrun Their Own Catenary",
+    "question": "Why did France's 574 km/h TGV world-record run have to crank overhead wire tension from 20 kN to 40 kN?",
+    "parent": "MumbaiRailSim",
+    "section": "DH",
+    "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "FR",
+      "CN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Legacy 15 kN · 250 km/h",
+      "tensionKn": 15,
+      "massKgM": 1.07,
+      "trainKmh": 250
+    },
+    {
+      "name": "Standard HSR 25 kN · 320",
+      "tensionKn": 25,
+      "massKgM": 1.07,
+      "trainKmh": 320
+    },
+    {
+      "name": "Heavy CuAg 30 kN · 350",
+      "tensionKn": 30,
+      "massKgM": 1.35,
+      "trainKmh": 350
+    },
+    {
+      "name": "Over-sped 15 kN · 380 km/h",
+      "tensionKn": 15,
+      "massKgM": 1.07,
+      "trainKmh": 380
+    },
+    {
+      "name": "TGV Record 40 kN · 574",
+      "tensionKn": 40,
+      "massKgM": 1.07,
+      "trainKmh": 574
+    },
+    {
+      "name": "Light alloy 35 kN · 400",
+      "tensionKn": 35,
+      "massKgM": 0.95,
+      "trainKmh": 400
+    }
+  ]
+}

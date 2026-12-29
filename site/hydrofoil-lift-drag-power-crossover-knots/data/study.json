@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1311,
+    "slug": "hydrofoil-lift-drag-power-crossover-knots",
+    "title": "Hydrofoil vs. Displacement Hulls: Why Flying Above Water Slashes Ferry Power by 71%",
+    "question": "Above what speed does lifting a passenger ferry onto submerged hydrofoils beat a conventional hull in shaft power?",
+    "parent": "ChokepointAtlas",
+    "section": "DH",
+    "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+    "places": [
+      "GLOBAL",
+      "NO",
+      "SG",
+      "NZ"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Harbor slow (12 kt · 25t)",
+      "massT": 25,
+      "speedKt": 12,
+      "foilLD": 14,
+      "admC": 170
+    },
+    {
+      "name": "Crossover (16.2 kt · 25t)",
+      "massT": 25,
+      "speedKt": 16.2,
+      "foilLD": 14,
+      "admC": 170
+    },
+    {
+      "name": "Fast commuter (25 kt · 25t)",
+      "massT": 25,
+      "speedKt": 25,
+      "foilLD": 14,
+      "admC": 170
+    },
+    {
+      "name": "30-kt electric ferry (25t)",
+      "massT": 25,
+      "speedKt": 30,
+      "foilLD": 14,
+      "admC": 170
+    },
+    {
+      "name": "High-aspect race foil (35kt)",
+      "massT": 10,
+      "speedKt": 35,
+      "foilLD": 20,
+      "admC": 160
+    },
+    {
+      "name": "Heavy 80t fast cat (30kt)",
+      "massT": 80,
+      "speedKt": 30,
+      "foilLD": 13,
+      "admC": 195
+    }
+  ]
+}

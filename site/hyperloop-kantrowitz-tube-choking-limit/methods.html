@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · The Hyperloop Kantrowitz Limit: Why Pod-in-Tube Air Chokes Even in a Near-Vacuum</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1319</div>
+  <h1>How The Hyperloop Kantrowitz Limit: Why Pod-in-Tube Air Chokes Even in a Near-Vacuum is computed</h1>
+  <p class="thesis">Solves the exact 1D isentropic compressible duct-flow area-Mach choking relation 1 − β = A*/A(M) for diatomic air (γ = 1.4) via deterministic bisection.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">1 − β = M · [(γ+1)/2]^((γ+1)/(2(γ−1))) · [1 + ((γ−1)/2)M²]^(−(γ+1)/(2(γ−1)))</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Kantrowitz, A. &amp; Donaldson, C. (1945); Chin, J. C. et al. (2015):</strong> Preliminary Investigation of Supersonic Diffusers, NACA; Open-Source Conceptual Sizing Models for the Hyperloop Passenger Pod, AIAA.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes 1D inviscid continuum flow; at ultra-low pressures (&lt;10 Pa) rarefied slip flow and boundary-layer growth modify effective blockage.</li><li>Does not model active onboard nose-compressor mass bypass, which relaxes the passive choking limit.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Kantrowitz", "brandSub": "Tube Choking", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

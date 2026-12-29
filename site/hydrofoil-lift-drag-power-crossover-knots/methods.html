@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Hydrofoil vs. Displacement Hulls: Why Flying Above Water Slashes Ferry Power by 71%</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1311</div>
+  <h1>How Hydrofoil vs. Displacement Hulls: Why Flying Above Water Slashes Ferry Power by 71% is computed</h1>
+  <p class="thesis">Contrasts foil-borne hydrodynamic lift-drag propulsion power (P = m·g·v / (L/D · η)) at η = 0.68 against classical Admiralty-coefficient hull power (P = m^(2/3)·V³ / C).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">P_foil = (m·g·v) / (L/D · η)  |  P_hull = m^(2/3) · V_kt³ / C_adm  |  V_cross ∝ m^(1/6) · √(C / L/D)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Hoerner, S. F. (1965); Molland, A. F. (2017):</strong> Fluid-Dynamic Drag; Ship Resistance and Propulsion, Cambridge University Press.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Omits takeoff hump drag below ~14 knots where submerged foils and hull both drag simultaneously.</li><li>At speeds above ~45 knots, hydrofoil suction-side cavitation abruptly degrades L/D.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Hydrofoil", "brandSub": "Power Crossover", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Blind Highway Bends: Why Inside-Curve Clearance Explodes as Speed to the Fourth Power</title>
+<meta name="description" content="When highway design speed rises from 80 to 120 km/h on a 250 m radius curve, how much wider must the inside shoulder stay clear of walls or trees?">
+<meta property="og:title" content="Blind Highway Bends: Why Inside-Curve Clearance Explodes as Speed to the Fourth Power">
+<meta property="og:description" content="When highway design speed rises from 80 to 120 km/h on a 250 m radius curve, how much wider must the inside shoulder stay clear of walls or trees?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1317 · Mobility, Aerospace, Maritime &amp; Rail Physics V · MargaGrid · GLOBAL · US · IN · CA</div>
+  <h1>When highway design speed rises from 80 to 120 km/h on a 250 m radius curve, how much wider must the inside shoulder stay clear of walls or trees?</h1>
+  <p class="thesis" id="thesis">Because AASHTO curve sight clearance M = R·[1 − cos(SSD / 2R)] scales as SSD²/(8R) — nearly the fourth power of speed — boosting speed from 80 to 120 km/h on a 250 m bend explodes required inside clearance from 8.1 m to 29.4 m (3.6× wider)!</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Required inside-curve sight clearance M (meters) across 6 highway designs</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Any cliff wall, bridge parapet, concrete median, or hedge inside this horizontal offset hides stalled traffic until it is too late to brake.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Stopping sight distance, required clearance M, and sight-limited safe speed</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Highway engineers often discover that concrete Jersey medians or acoustic sound walls retrofitted onto existing urban expressways cut inside-lane sight clearance to just 2–3 meters — silently turning a 100 km/h left-hand curve into a 65 km/h blind trap even when banking and tire grip remain plenty safe.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style="margin:0;padding-left:18px"><li><strong>The M ≈ SSD²/(8R) shortcut:</strong> doubling stopping distance quadruples the width of forest or hillside you must clear inside a bend.</li><li><strong>Keep left-hand expressway curves wide:</strong> R ≥ 750 m is required at 120 km/h to fit inside a standard 10 m median shoulder.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "Blind Bend", "brandSub": "AASHTO Sight", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenarios.map((sc) => ({ ...sc, ...compute(sc) }));
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const kpiCfg = [{"idx": 1, "key": "reqClearM", "label": "80 km/h R=250m clear", "fmt": "n1", "suffix": " m", "cls": "good"}, {"idx": 2, "key": "reqClearM", "label": "120 km/h R=250m clear", "fmt": "n1", "suffix": " m", "cls": "bad"}, {"idx": 5, "key": "safeSpeedKmh", "label": "Wet flyover safe speed", "fmt": "n0", "suffix": " km/h", "cls": "bad"}, {"idx": 3, "key": "reqClearM", "label": "120 km/h R=800m clear", "fmt": "n1", "suffix": " m", "cls": "good"}];
+document.getElementById('kpis').innerHTML = kpiCfg.map((k) => {
+  const r = rows[k.idx];
+  const val = fmtVal(r[k.key], k.fmt) + (k.suffix || '');
+  return `<div class="kpi ${k.cls || ''}"><b>${val}</b><span>${k.label}</span></div>`;
+}).join('');
+const chartKey = "reqClearM";
+const chartFmt = "n1";
+const chartSuffix = " m";
+const vals = rows.map((r) => Number(r[chartKey]) || 0);
+const loV = Math.min(0, ...vals);
+const hiV = Math.max(1e-6, ...vals) * 1.15;
+const W = 680, H = 230, sy = scale(loV, hiV, 184, 26), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 42, y1: y0, x2: W - 18, y2: y0, stroke: COL.line2 }, g);
+const stepX = (W - 76) / rows.length;
+const barW = Math.min(54, stepX * 0.56);
+rows.forEach((r, i) => {
+  const v = Number(r[chartKey]) || 0;
+  const x = 48 + i * stepX + (stepX - barW) / 2;
+  const top = v >= 0 ? sy(v) : y0;
+  const h = Math.max(3, Math.abs(sy(v) - y0));
+  const fill = v < 0 ? COL.terra : (i === rows.length - 1 ? COL.ochre : COL.teal);
+  svg('rect', { x, y: top, width: barW, height: h, rx: 3, fill }, g);
+  const shortLbl = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+  text(g, x + barW / 2, 206, shortLbl, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + barW / 2, v >= 0 ? top - 5 : top + h + 12, fmtVal(v, chartFmt) + chartSuffix, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+const cols = [["Curve Profile", "name", "str", false, ""], ["Speed", "speedKmh", "n0", true, " km/h"], ["SSD", "ssdM", "n0", true, " m"], ["Req. Clear", "reqClearM", "n1", true, " m"], ["Avail.", "clearAvailM", "n1", true, " m"], ["Safe Spd", "safeSpeedKmh", "n0", true, " km/h"]];
+document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([h, , , isN]) => `<th${isN ? ' class="n"' : ''}>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + cols.map(([, key, kind, isN, suf]) => `<td${isN ? ' class="n"' : ''}>${fmtVal(r[key], kind)}${suf || ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+</body></html>

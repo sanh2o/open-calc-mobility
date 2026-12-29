@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1313,
+    "slug": "runway-crosswind-crab-angle-tire-limit",
+    "title": "Runway Crosswind Landings: How Wet Asphalt Cuts Safe Wind Limits in Half",
+    "question": "When a 35-knot gale blows 60° across an airport runway, what crab angle must a jetliner hold — and when does tire friction fail?",
+    "parent": "ApronSim",
+    "section": "DH",
+    "section_name": "Mobility, Aerospace, Maritime & Rail Physics V",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "JP",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dry · 35kt at 60° (jet)",
+      "windKt": 35,
+      "angleDeg": 60,
+      "appKt": 135,
+      "mu": 0.5
+    },
+    {
+      "name": "Wet · 35kt at 60° (jet)",
+      "windKt": 35,
+      "angleDeg": 60,
+      "appKt": 135,
+      "mu": 0.28
+    },
+    {
+      "name": "Icy · 35kt at 60° (divert)",
+      "windKt": 35,
+      "angleDeg": 60,
+      "appKt": 135,
+      "mu": 0.125
+    },
+    {
+      "name": "Direct 90° · 30kt wet",
+      "windKt": 30,
+      "angleDeg": 90,
+      "appKt": 135,
+      "mu": 0.28
+    },
+    {
+      "name": "Turboprop · 25kt at 70°",
+      "windKt": 25,
+      "angleDeg": 70,
+      "appKt": 100,
+      "mu": 0.45
+    },
+    {
+      "name": "Near-headwind 20° · 40kt",
+      "windKt": 40,
+      "angleDeg": 20,
+      "appKt": 135,
+      "mu": 0.5
+    }
+  ]
+}
