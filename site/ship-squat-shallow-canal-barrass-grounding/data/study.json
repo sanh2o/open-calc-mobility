@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1211,
+    "slug": "ship-squat-shallow-canal-barrass-grounding",
+    "title": "Ship Squat in Shallow Canals: Why Speeding Up Sinks a Hull Into the Seabed",
+    "question": "How does speeding up from 10 to 15 knots in a narrow canal sink a giant tanker straight into the channel floor?",
+    "parent": "ChokepointAtlas",
+    "section": "CX",
+    "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+    "places": [
+      "GLOBAL",
+      "EG",
+      "PA",
+      "SG"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Suezmax · 10 kt safe",
+      "blockCoef": 0.82,
+      "blockage": 0.22,
+      "speedKts": 10,
+      "staticUkcM": 2.0
+    },
+    {
+      "name": "Suezmax · 15 kt ground",
+      "blockCoef": 0.82,
+      "blockage": 0.22,
+      "speedKts": 15,
+      "staticUkcM": 2.0
+    },
+    {
+      "name": "ULCV Ever Given · 13 kt",
+      "blockCoef": 0.68,
+      "blockage": 0.25,
+      "speedKts": 13,
+      "staticUkcM": 1.8
+    },
+    {
+      "name": "Panamax bulk · 9 kt",
+      "blockCoef": 0.84,
+      "blockage": 0.2,
+      "speedKts": 9,
+      "staticUkcM": 1.5
+    },
+    {
+      "name": "Open shallow bay · 14 kt",
+      "blockCoef": 0.78,
+      "blockage": 0.08,
+      "speedKts": 14,
+      "staticUkcM": 2.2
+    },
+    {
+      "name": "Fast ferry · 18 kt",
+      "blockCoef": 0.55,
+      "blockage": 0.14,
+      "speedKts": 18,
+      "staticUkcM": 2.5
+    }
+  ]
+}

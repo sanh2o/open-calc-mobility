@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Maglev Eddy-Current Drag Peak: Why Levitation Resistance Drops at 500 km/h</title>
+<meta name="description" content="Why does a superconducting EDS Maglev train suffer its WORST magnetic drag at just 45 km/h — and shed 82% of that drag by 500 km/h?">
+<meta property="og:title" content="Maglev Eddy-Current Drag Peak: Why Levitation Resistance Drops at 500 km/h">
+<meta property="og:description" content="Why does a superconducting EDS Maglev train suffer its WORST magnetic drag at just 45 km/h — and shed 82% of that drag by 500 km/h?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1213 · Mobility, Aerospace, Rail &amp; Traffic Physics IV · MumbaiRailSim · GLOBAL · JP · CN · DE</div>
+  <h1>Why does a superconducting EDS Maglev train suffer its WORST magnetic drag at just 45 km/h — and shed 82% of that drag by 500 km/h?</h1>
+  <p class="thesis" id="thesis">In electrodynamic suspension (EDS) guideway coils, inductive reactance overtakes coil resistance as speed rises: magnetic drag follows 2·u/(1+u²) — peaking at v_c = 45 km/h (60 kN) and plunging 82% to just 10.7 kN at 500 km/h, where 88% of the 12.1 MW cruise burn is pure air drag!</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total Maglev drag force (kN) across 6 operating speeds and regimes</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Because magnetic drag peaks near 45 km/h and then falls as 1/v, a Maglev faces a strange low-speed resistance hump before gliding into the aero-dominated regime.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Eddy-current magnetic drag, aerodynamic drag, and cruise power (MW)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>This inverse-speed magnetic drag curve explains a visual quirk of Japan&#x27;s 500 km/h Chuo Shinkansen: it actually deploys retractable aircraft-style rubber tires below 150 km/h so it doesn&#x27;t waste energy plowing through its own 45 km/h eddy-current drag peak.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style="margin:0;padding-left:18px"><li><strong>2u / (1 + u²) hump:</strong> EDS levitation gets MORE magnetically efficient the faster you fly, with lift-to-magnetic-drag rising linearly with speed.</li><li>At <strong>500 km/h</strong> in open air, eliminating wheels saves rolling friction but leaves <strong>88%</strong> of resistance in the atmosphere.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "Maglev Drag", "brandSub": "Eddy Peak", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenarios.map((sc) => ({ ...sc, ...compute(sc) }));
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const kpiCfg = [{"idx": 0, "key": "magDragKn", "label": "45 km/h eddy peak", "fmt": "n1", "suffix": " kN", "cls": "bad"}, {"idx": 3, "key": "magDragKn", "label": "500 km/h mag drag", "fmt": "n1", "suffix": " kN", "cls": "good"}, {"idx": 3, "key": "aeroSharePct", "label": "500 km/h aero share", "fmt": "pct0", "suffix": "", "cls": "warn"}, {"idx": 3, "key": "powerMw", "label": "500 km/h cruise power", "fmt": "n1", "suffix": " MW", "cls": ""}];
+document.getElementById('kpis').innerHTML = kpiCfg.map((k) => {
+  const r = rows[k.idx];
+  const val = fmtVal(r[k.key], k.fmt) + (k.suffix || '');
+  return `<div class="kpi ${k.cls || ''}"><b>${val}</b><span>${k.label}</span></div>`;
+}).join('');
+const chartKey = "totalDragKn";
+const chartFmt = "n1";
+const chartSuffix = " kN";
+const vals = rows.map((r) => Number(r[chartKey]) || 0);
+const loV = Math.min(0, ...vals);
+const hiV = Math.max(1e-6, ...vals) * 1.15;
+const W = 680, H = 230, sy = scale(loV, hiV, 184, 26), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 42, y1: y0, x2: W - 18, y2: y0, stroke: COL.line2 }, g);
+const stepX = (W - 76) / rows.length;
+const barW = Math.min(54, stepX * 0.56);
+rows.forEach((r, i) => {
+  const v = Number(r[chartKey]) || 0;
+  const x = 48 + i * stepX + (stepX - barW) / 2;
+  const top = v >= 0 ? sy(v) : y0;
+  const h = Math.max(3, Math.abs(sy(v) - y0));
+  const fill = v < 0 ? COL.terra : (i === rows.length - 1 ? COL.ochre : COL.teal);
+  svg('rect', { x, y: top, width: barW, height: h, rx: 3, fill }, g);
+  const shortLbl = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+  text(g, x + barW / 2, 206, shortLbl, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + barW / 2, v >= 0 ? top - 5 : top + h + 12, fmtVal(v, chartFmt) + chartSuffix, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+const cols = [["Regime", "name", "str", false, ""], ["Speed", "speedKmh", "n0", true, " km/h"], ["Mag Drag", "magDragKn", "n1", true, " kN"], ["Aero Drag", "aeroDragKn", "n1", true, " kN"], ["Aero Share", "aeroSharePct", "pct0", true, ""], ["Power", "powerMw", "n1", true, " MW"]];
+document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([h, , , isN]) => `<th${isN ? ' class="n"' : ''}>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + cols.map(([, key, kind, isN, suf]) => `<td${isN ? ' class="n"' : ''}>${fmtVal(r[key], kind)}${suf || ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+</body></html>

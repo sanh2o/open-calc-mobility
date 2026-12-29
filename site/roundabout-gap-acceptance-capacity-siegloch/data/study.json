@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1217,
+    "slug": "roundabout-gap-acceptance-capacity-siegloch",
+    "title": "Roundabout Capacity Cliff: Siegloch Gap-Acceptance Math vs. Traffic Signals",
+    "question": "Why does a single-lane roundabout beat a traffic light at moderate flow — then abruptly collapse under heavy circulating traffic?",
+    "parent": "MargaGrid",
+    "section": "CX",
+    "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+    "places": [
+      "GLOBAL",
+      "FR",
+      "GB",
+      "US",
+      "AU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Quiet loop (200 veh/hr)",
+      "circFlow": 200,
+      "critSec": 5.0,
+      "followSec": 2.6,
+      "sigCap": 750
+    },
+    {
+      "name": "Moderate (400 veh/hr)",
+      "circFlow": 400,
+      "critSec": 5.0,
+      "followSec": 2.6,
+      "sigCap": 750
+    },
+    {
+      "name": "Crossover (~600 veh/hr)",
+      "circFlow": 600,
+      "critSec": 5.0,
+      "followSec": 2.6,
+      "sigCap": 750
+    },
+    {
+      "name": "Heavy peak (900 veh/hr)",
+      "circFlow": 900,
+      "critSec": 5.0,
+      "followSec": 2.6,
+      "sigCap": 750
+    },
+    {
+      "name": "Starved entry (1200/hr)",
+      "circFlow": 1200,
+      "critSec": 5.0,
+      "followSec": 2.6,
+      "sigCap": 750
+    },
+    {
+      "name": "Tight urban gaps (4.2 s)",
+      "circFlow": 900,
+      "critSec": 4.2,
+      "followSec": 2.4,
+      "sigCap": 750
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1214,
+    "slug": "cbtc-moving-block-vs-fixed-block-rail-headway",
+    "title": "Moving-Block CBTC Signaling: How Deleting Track Signals Adds +60% Metro Capacity",
+    "question": "How can upgrading a century-old subway from fixed track signals to CBTC moving-block radio run 63% more trains per hour without digging a single tunnel?",
+    "parent": "MumbaiRailSim",
+    "section": "CX",
+    "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "FR",
+      "GB",
+      "JP"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Legacy 1.5 km blocks",
+      "speedKmh": 80,
+      "blockLenM": 1500,
+      "trainLenM": 180,
+      "dwellSec": 35
+    },
+    {
+      "name": "Metro fixed (1.2 km)",
+      "speedKmh": 80,
+      "blockLenM": 1200,
+      "trainLenM": 180,
+      "dwellSec": 35
+    },
+    {
+      "name": "Dense fixed (800 m)",
+      "speedKmh": 72,
+      "blockLenM": 800,
+      "trainLenM": 150,
+      "dwellSec": 30
+    },
+    {
+      "name": "Mumbai 12-car suburban",
+      "speedKmh": 75,
+      "blockLenM": 1100,
+      "trainLenM": 260,
+      "dwellSec": 35
+    },
+    {
+      "name": "Fast dwell Paris L1",
+      "speedKmh": 72,
+      "blockLenM": 900,
+      "trainLenM": 100,
+      "dwellSec": 22
+    },
+    {
+      "name": "Heavy-dwell peak (50 s)",
+      "speedKmh": 75,
+      "blockLenM": 1200,
+      "trainLenM": 180,
+      "dwellSec": 50
+    }
+  ]
+}

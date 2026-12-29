@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-mobility",
   "theme": "Mobility & cities",
-  "title": "Mobility & Cities Studies (82)",
-  "count": 82,
+  "title": "Mobility & Cities Studies (92)",
+  "count": 92,
   "studies": [
     {
       "num": 101,
@@ -2143,6 +2143,281 @@
         "IN"
       ],
       "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1211,
+      "slug": "ship-squat-shallow-canal-barrass-grounding",
+      "chunk": 112,
+      "section": "CX",
+      "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+      "title": "Ship Squat in Shallow Canals: Why Speeding Up Sinks a Hull Into the Seabed",
+      "question": "How does speeding up from 10 to 15 knots in a narrow canal sink a giant tanker straight into the channel floor?",
+      "hook": "Under Bernoulli's principle in confined channels (Barrass III formula), water accelerates",
+      "key_stat": "Under Bernoulli's principle in confined channels (Barrass III formula), water accelerates beneath the hull and pressure drops — pulling the ship downward as V^2.08! Speeding a Suezmax tanker (C_b = 0.82, blockage 0.22) from 10 to 15 knots swells squat from 0.96 m to 2.24 m, erasing a 2.0 m under-keel margin and grounding the hull!",
+      "blurb": "Barrass hydrodynamic ship-squat calculator predicting hull sinkage, dynamic under-keel clearance, and grounding speed cliffs in shallow canals.",
+      "parent": "ChokepointAtlas",
+      "places": [
+        "GLOBAL",
+        "EG",
+        "PA",
+        "SG"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1212,
+      "slug": "helicopter-vortex-ring-state-descent-cliff",
+      "chunk": 112,
+      "section": "CX",
+      "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+      "title": "Helicopter Vortex Ring State: Why Pulling More Power Makes You Fall Faster",
+      "question": "At what vertical descent rate does a hovering helicopter trap itself inside its own recirculating downwash vortex?",
+      "hook": "When a helicopter descends vertically at 0.7× to 1.5× its induced hover velocity v_h = √(DL",
+      "key_stat": "When a helicopter descends vertically at 0.7× to 1.5× its induced hover velocity v_h = √(DL / 2ρ) with near-zero airspeed, rotor blades recirculate their own tip vortices! A light R44 (DL = 140 N/m²) enters Vortex Ring State at just 1,042 ft/min — where pulling MORE collective deepens the vortex and accelerates the crash!",
+      "blurb": "Momentum-theory Vortex Ring State (settling-with-power) calculator predicting induced hover downwash and vertical descent danger envelopes across rotorcraft.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1213,
+      "slug": "maglev-eddy-current-drag-peak-speed",
+      "chunk": 112,
+      "section": "CX",
+      "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+      "title": "Maglev Eddy-Current Drag Peak: Why Levitation Resistance Drops at 500 km/h",
+      "question": "Why does a superconducting EDS Maglev train suffer its WORST magnetic drag at just 45 km/h — and shed 82% of that drag by 500 km/h?",
+      "hook": "In electrodynamic suspension (EDS) guideway coils, inductive reactance overtakes coil",
+      "key_stat": "In electrodynamic suspension (EDS) guideway coils, inductive reactance overtakes coil resistance as speed rises: magnetic drag follows 2·u/(1+u²) — peaking at v_c = 45 km/h (60 kN) and plunging 82% to just 10.7 kN at 500 km/h, where 88% of the 12.1 MW cruise burn is pure air drag!",
+      "blurb": "Electrodynamic suspension (EDS) Maglev physics calculator comparing RL eddy-current magnetic drag against v² aerodynamic drag and cruise power.",
+      "parent": "MumbaiRailSim",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "CN",
+        "DE"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1214,
+      "slug": "cbtc-moving-block-vs-fixed-block-rail-headway",
+      "chunk": 112,
+      "section": "CX",
+      "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+      "title": "Moving-Block CBTC Signaling: How Deleting Track Signals Adds +60% Metro Capacity",
+      "question": "How can upgrading a century-old subway from fixed track signals to CBTC moving-block radio run 63% more trains per hour without digging a single tunnel?",
+      "hook": "Fixed-block rail signaling wastes a full 1,200 m signal block behind every train, capping",
+      "key_stat": "Fixed-block rail signaling wastes a full 1,200 m signal block behind every train, capping an 80 km/h metro (35 s dwell) at 27.2 trains/hour (132 s headway). Replacing rigid blocks with continuous moving-block CBTC collapses the buffer to 60 m — cutting headway to 80.8 s and lifting capacity +63.5% to 44.5 trains/hour!",
+      "blurb": "Rail signaling headway calculator comparing legacy fixed-block track circuits against moving-block CBTC radio control across speeds, dwell times, and train lengths.",
+      "parent": "MumbaiRailSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "FR",
+        "GB",
+        "JP"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1215,
+      "slug": "bicycle-trail-caster-gyroscopic-stability",
+      "chunk": 112,
+      "section": "CX",
+      "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+      "title": "Bicycle Self-Stability: How Fork Trail and Wheel Spin Create a Hands-Free Window",
+      "question": "Why does a riderless bicycle stay upright on its own above 15 km/h — and how does 10 mm of fork offset change steering feel?",
+      "hook": "A standard 700c road bike (R = 340 mm, 73° head angle, 45 mm fork rake) creates 56.9 mm of",
+      "key_stat": "A standard 700c road bike (R = 340 mm, 73° head angle, 45 mm fork rake) creates 56.9 mm of ground trail — generating a self-centering caster torque that steers into every lean and unlocks hands-free weave stability around 15.4 km/h, while a slack 68° Dutch cruiser packs 92.9 mm of trail and self-centers down to 12.1 km/h!",
+      "blurb": "Bicycle steering geometry and Whipple stability calculator computing mechanical fork trail, caster righting torque, wheel gyroscopic precession, and self-stabilizing speed.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "NL",
+        "DE",
+        "US"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1216,
+      "slug": "container-crane-tandem-lift-berth-dwell",
+      "chunk": 112,
+      "section": "CX",
+      "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+      "title": "Tandem-Lift Port Cranes: How Lifting Two 40-ft Boxes Cuts Ship Dwell by 33%",
+      "question": "If a tandem spreader slows every crane cycle by 18%, how much faster does it still unload a 6,000-move megaship?",
+      "hook": "Even with an 18% slower cycle time for heavy twin-40-ft alignment, tandem-lifting 80% of a",
+      "key_stat": "Even with an 18% slower cycle time for heavy twin-40-ft alignment, tandem-lifting 80% of a 6,000-box ship across 5 quay cranes boosts effective throughput from 30 to 44.6 boxes/hr/crane — slashing berth dwell from 40.0 hours down to 26.9 hours (a 32.8% cut)!",
+      "blurb": "Container terminal quay-crane calculator quantifying tandem-lift cycle-time trade-offs, berth turnaround reduction, and vessel charter savings.",
+      "parent": "ChokepointAtlas",
+      "places": [
+        "GLOBAL",
+        "SG",
+        "CN",
+        "NL",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1217,
+      "slug": "roundabout-gap-acceptance-capacity-siegloch",
+      "chunk": 112,
+      "section": "CX",
+      "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+      "title": "Roundabout Capacity Cliff: Siegloch Gap-Acceptance Math vs. Traffic Signals",
+      "question": "Why does a single-lane roundabout beat a traffic light at moderate flow — then abruptly collapse under heavy circulating traffic?",
+      "hook": "Under the HCM/Siegloch exponential gap-acceptance formula (t_c = 5.0 s, t_f = 2.6 s), a",
+      "key_stat": "Under the HCM/Siegloch exponential gap-acceptance formula (t_c = 5.0 s, t_f = 2.6 s), a single-lane roundabout admits 918 veh/hr at 400 veh/hr circulating flow (+22% above a 750 veh/hr traffic signal) — then plunges exponentially past the 597 veh/hr crossover to just 403 veh/hr at 1,200 circulating cars/hr!",
+      "blurb": "Highway Capacity Manual (HCM) Siegloch roundabout entry-capacity calculator pinpointing the exact traffic crossover against signalized intersections.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "FR",
+        "GB",
+        "US",
+        "AU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1218,
+      "slug": "aircraft-bank-angle-load-factor-stall-cliff",
+      "chunk": 112,
+      "section": "CX",
+      "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+      "title": "Aircraft Steep-Turn Stall Cliff: Why a 60° Bank Raises Stall Speed by 41%",
+      "question": "Why does banking steeply from base to final approach stall an airplane even when the airspeed needle sits comfortably above normal stall speed?",
+      "hook": "In a level turn at bank angle φ, vertical lift must still support weight, forcing load",
+      "key_stat": "In a level turn at bank angle φ, vertical lift must still support weight, forcing load factor n = 1/cos(φ) and multiplying stall speed by √n! Banking a trainer (55 kt base stall) from 30° to 60° doubles load to 2.00 g and spikes stall speed +41.4% to 77.8 kt — and at 75° bank, stall speed nearly doubles (+96.6%) to 108.1 kt!",
+      "blurb": "Coordinated-turn aerodynamics calculator computing load factor, accelerated stall speed, stall margin, and turn radius across bank angles.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1219,
+      "slug": "tunnel-ventilation-piston-vs-jet-fan-power",
+      "chunk": 112,
+      "section": "CX",
+      "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+      "title": "Road Tunnel Ventilation Physics: Why Doubling Exhaust Airflow Costs 8× the Power",
+      "question": "Why do long mountain road tunnels need megawatt banks of ceiling jet fans to hold back fire smoke — when gentle daily ventilation takes just 10 kilowatts?",
+      "hook": "Darcy–Weisbach tunnel wall friction scales as v², so fan power P = ΔP·A·v / η explodes with",
+      "key_stat": "Darcy–Weisbach tunnel wall friction scales as v², so fan power P = ΔP·A·v / η explodes with the CUBE of airspeed (v³)! Pushing airflow through a 4 km, 60 m² bore from 2.5 m/s (10.2 kW daily CO purge) to 5.0 m/s fire smoke control multiplies wall drag 4× and jet-fan power exactly 8.0× to 81.8 kW — and a 24.5 km Laerdal-scale bore hits 434 kW!",
+      "blurb": "Darcy–Weisbach longitudinal tunnel ventilation calculator quantifying pressure drop, jet-fan thrust, and cubic electrical power across bore lengths and fire airspeeds.",
+      "parent": "CanadaLogisticsSim",
+      "places": [
+        "GLOBAL",
+        "NO",
+        "EU",
+        "IN",
+        "CA"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1220,
+      "slug": "freight-truck-axle-load-fourth-power-pavement",
+      "chunk": 112,
+      "section": "CX",
+      "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+      "title": "Road Damage Fourth-Power Law: Why One Overloaded Truck Equals 38,000 Cars",
+      "question": "If a 5-axle semi-truck is overloaded by just 25%, why does it inflict +144% more road destruction — matching 38,100 passenger cars?",
+      "hook": "Under the AASHO Road Test fourth-power pavement law (ESAL = N·(W_axle / 8.16 t)⁴), a legal",
+      "key_stat": "Under the AASHO Road Test fourth-power pavement law (ESAL = N·(W_axle / 8.16 t)⁴), a legal 40 t 5-axle truck deals 4.62 ESAL — equal to 15,606 cars! Overloading that same truck by +25% (to 50 t) spikes wear by 1.25⁴ = 2.44× to 38,100 car-equivalents, while adding a 6th axle cuts wear 42% for the exact same cargo!",
+      "blurb": "AASHO fourth-power pavement fatigue calculator comparing truck gross weight, axle count, overloading penalties, and passenger-car damage equivalents.",
+      "parent": "CanadaLogisticsSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CA",
+        "IN",
+        "EU"
+      ],
+      "tone": "slate",
       "status": "published",
       "built_at": "2026-12-29",
       "tab_labels": [

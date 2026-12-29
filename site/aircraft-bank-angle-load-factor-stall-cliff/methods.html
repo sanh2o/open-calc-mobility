@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Aircraft Steep-Turn Stall Cliff: Why a 60° Bank Raises Stall Speed by 41%</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1218</div>
+  <h1>How Aircraft Steep-Turn Stall Cliff: Why a 60° Bank Raises Stall Speed by 41% is computed</h1>
+  <p class="thesis">Applies level coordinated-turn force balance (L·cos φ = W, L·sin φ = m·v²/R) to compute exact load factor, accelerated stall speed, and turn radius.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">n = 1 / cos(φ)  |  V_stall(φ) = V_s1 · √(1 / cos φ)  |  R = v² / (g · tan φ)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Anderson, J. D. (2016) &amp; FAA Pilot&#x27;s Handbook of Aeronautical Knowledge:</strong> Introduction to Flight; Aerodynamics of Flight (Load Factors).</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes constant-altitude coordinated turn; unloading the elevator (pitching nose down) immediately reduces load factor n below 1/cos(φ).</li><li>True airspeed slightly exceeds indicated airspeed at altitude, widening actual turn radius.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "1 / \u221acos \u03c6", "brandSub": "Bank Stall Cliff", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

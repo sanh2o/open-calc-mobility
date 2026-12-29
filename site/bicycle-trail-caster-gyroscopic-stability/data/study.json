@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1215,
+    "slug": "bicycle-trail-caster-gyroscopic-stability",
+    "title": "Bicycle Self-Stability: How Fork Trail and Wheel Spin Create a Hands-Free Window",
+    "question": "Why does a riderless bicycle stay upright on its own above 15 km/h — and how does 10 mm of fork offset change steering feel?",
+    "parent": "MargaGrid",
+    "section": "CX",
+    "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+    "places": [
+      "GLOBAL",
+      "NL",
+      "DE",
+      "US"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "700c road race (73°)",
+      "wheelRadMm": 340,
+      "headAngleDeg": 73,
+      "forkOffsetMm": 45,
+      "speedKmh": 25
+    },
+    {
+      "name": "Dutch omafiets (68°)",
+      "wheelRadMm": 350,
+      "headAngleDeg": 68,
+      "forkOffsetMm": 45,
+      "speedKmh": 16
+    },
+    {
+      "name": "Slack MTB 29er (65°)",
+      "wheelRadMm": 370,
+      "headAngleDeg": 65,
+      "forkOffsetMm": 44,
+      "speedKmh": 22
+    },
+    {
+      "name": "Track crit (74° · 35mm)",
+      "wheelRadMm": 335,
+      "headAngleDeg": 74,
+      "forkOffsetMm": 35,
+      "speedKmh": 35
+    },
+    {
+      "name": "Folding 20-in wheel",
+      "wheelRadMm": 250,
+      "headAngleDeg": 72,
+      "forkOffsetMm": 40,
+      "speedKmh": 18
+    },
+    {
+      "name": "Low-trail randonneur",
+      "wheelRadMm": 340,
+      "headAngleDeg": 73,
+      "forkOffsetMm": 65,
+      "speedKmh": 22
+    }
+  ]
+}

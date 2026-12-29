@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1213,
+    "slug": "maglev-eddy-current-drag-peak-speed",
+    "title": "Maglev Eddy-Current Drag Peak: Why Levitation Resistance Drops at 500 km/h",
+    "question": "Why does a superconducting EDS Maglev train suffer its WORST magnetic drag at just 45 km/h — and shed 82% of that drag by 500 km/h?",
+    "parent": "MumbaiRailSim",
+    "section": "CX",
+    "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "CN",
+      "DE"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Magnetic peak (45 km/h)",
+      "speedKmh": 45,
+      "vPeakKmh": 45,
+      "peakMagKn": 60,
+      "cdaM2": 6.5
+    },
+    {
+      "name": "Liftoff speed (150 km/h)",
+      "speedKmh": 150,
+      "vPeakKmh": 45,
+      "peakMagKn": 60,
+      "cdaM2": 6.5
+    },
+    {
+      "name": "Shinkansen pace (300 km/h)",
+      "speedKmh": 300,
+      "vPeakKmh": 45,
+      "peakMagKn": 60,
+      "cdaM2": 6.5
+    },
+    {
+      "name": "Chuo L0 cruise (500 km/h)",
+      "speedKmh": 500,
+      "vPeakKmh": 45,
+      "peakMagKn": 60,
+      "cdaM2": 6.5
+    },
+    {
+      "name": "Record run (600 km/h)",
+      "speedKmh": 600,
+      "vPeakKmh": 45,
+      "peakMagKn": 60,
+      "cdaM2": 6.5
+    },
+    {
+      "name": "10% atm tube (500 km/h)",
+      "speedKmh": 500,
+      "vPeakKmh": 45,
+      "peakMagKn": 60,
+      "cdaM2": 0.65
+    }
+  ]
+}

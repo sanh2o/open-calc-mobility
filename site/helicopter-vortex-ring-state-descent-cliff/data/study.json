@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1212,
+    "slug": "helicopter-vortex-ring-state-descent-cliff",
+    "title": "Helicopter Vortex Ring State: Why Pulling More Power Makes You Fall Faster",
+    "question": "At what vertical descent rate does a hovering helicopter trap itself inside its own recirculating downwash vortex?",
+    "parent": "ApronSim",
+    "section": "CX",
+    "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Light R44 · safe 500 fpm",
+      "diskLoad": 140,
+      "airDensity": 1.225,
+      "descentFpm": 500
+    },
+    {
+      "name": "Light R44 · VRS 1400 fpm",
+      "diskLoad": 140,
+      "airDensity": 1.225,
+      "descentFpm": 1400
+    },
+    {
+      "name": "Bell 407 · VRS 1600 fpm",
+      "diskLoad": 230,
+      "airDensity": 1.225,
+      "descentFpm": 1600
+    },
+    {
+      "name": "Black Hawk · 1800 fpm",
+      "diskLoad": 350,
+      "airDensity": 1.225,
+      "descentFpm": 1800
+    },
+    {
+      "name": "Osprey tiltrotor (high DL)",
+      "diskLoad": 1000,
+      "airDensity": 1.225,
+      "descentFpm": 2800
+    },
+    {
+      "name": "R44 hot-high 3 km alt",
+      "diskLoad": 140,
+      "airDensity": 0.9,
+      "descentFpm": 1400
+    }
+  ]
+}

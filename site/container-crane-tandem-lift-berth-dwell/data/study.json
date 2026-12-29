@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1216,
+    "slug": "container-crane-tandem-lift-berth-dwell",
+    "title": "Tandem-Lift Port Cranes: How Lifting Two 40-ft Boxes Cuts Ship Dwell by 33%",
+    "question": "If a tandem spreader slows every crane cycle by 18%, how much faster does it still unload a 6,000-move megaship?",
+    "parent": "ChokepointAtlas",
+    "section": "CX",
+    "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+    "places": [
+      "GLOBAL",
+      "SG",
+      "CN",
+      "NL",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Single-lift baseline (0%)",
+      "moves": 6000,
+      "cranes": 5,
+      "singleRate": 30,
+      "tandemPct": 0
+    },
+    {
+      "name": "Mixed bay (40% tandem)",
+      "moves": 6000,
+      "cranes": 5,
+      "singleRate": 30,
+      "tandemPct": 40
+    },
+    {
+      "name": "Modern mega-port (80%)",
+      "moves": 6000,
+      "cranes": 5,
+      "singleRate": 30,
+      "tandemPct": 80
+    },
+    {
+      "name": "Full tandem bay (100%)",
+      "moves": 6000,
+      "cranes": 5,
+      "singleRate": 30,
+      "tandemPct": 100
+    },
+    {
+      "name": "24k-TEU ULCV (8 cranes)",
+      "moves": 10000,
+      "cranes": 8,
+      "singleRate": 32,
+      "tandemPct": 75
+    },
+    {
+      "name": "Feeder port (2 cranes)",
+      "moves": 1200,
+      "cranes": 2,
+      "singleRate": 24,
+      "tandemPct": 50
+    }
+  ]
+}

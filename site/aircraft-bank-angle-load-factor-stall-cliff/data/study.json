@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1218,
+    "slug": "aircraft-bank-angle-load-factor-stall-cliff",
+    "title": "Aircraft Steep-Turn Stall Cliff: Why a 60° Bank Raises Stall Speed by 41%",
+    "question": "Why does banking steeply from base to final approach stall an airplane even when the airspeed needle sits comfortably above normal stall speed?",
+    "parent": "ApronSim",
+    "section": "CX",
+    "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Airliner standard (25°)",
+      "bankDeg": 25,
+      "baseStallKts": 120,
+      "airspeedKts": 160
+    },
+    {
+      "name": "Pattern turn (30° · GA)",
+      "bankDeg": 30,
+      "baseStallKts": 55,
+      "airspeedKts": 75
+    },
+    {
+      "name": "Steep turn (45° · GA)",
+      "bankDeg": 45,
+      "baseStallKts": 55,
+      "airspeedKts": 75
+    },
+    {
+      "name": "60° bank (2g stall!)",
+      "bankDeg": 60,
+      "baseStallKts": 55,
+      "airspeedKts": 75
+    },
+    {
+      "name": "75° emergency turn",
+      "bankDeg": 75,
+      "baseStallKts": 55,
+      "airspeedKts": 95
+    },
+    {
+      "name": "Fighter 78° high-G",
+      "bankDeg": 78,
+      "baseStallKts": 130,
+      "airspeedKts": 350
+    }
+  ]
+}

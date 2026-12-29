@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Maglev Eddy-Current Drag Peak: Why Levitation Resistance Drops at 500 km/h</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1213</div>
+  <h1>How Maglev Eddy-Current Drag Peak: Why Levitation Resistance Drops at 500 km/h is computed</h1>
+  <p class="thesis">Models electrodynamic suspension (EDS) guideway coil impedance drag F_mag = F_peak·2u/(1+u²) paired with quadratic aerodynamic drag 0.5·ρ·CdA·v².</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">F_mag(v) = F_peak · [2(v/v_c) / (1 + (v/v_c)²)]  |  F_aero = 0.5·ρ·CdA·v²  |  P = (F_mag + F_aero)·v</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Moon, F. C. (1994) &amp; Post, R. F. (2000):</strong> Superconducting Levitation, Wiley; Inductrack Maglev Physics, Lawrence Livermore National Lab.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes constant coil gap height; dynamic vertical suspension bounce slightly alters low-speed drag.</li><li>Excludes tunnel aerodynamic piston drag, which raises effective CdA inside narrow mountain bores.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Maglev Drag", "brandSub": "Eddy Peak", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

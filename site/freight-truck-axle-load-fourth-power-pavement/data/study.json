@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1220,
+    "slug": "freight-truck-axle-load-fourth-power-pavement",
+    "title": "Road Damage Fourth-Power Law: Why One Overloaded Truck Equals 38,000 Cars",
+    "question": "If a 5-axle semi-truck is overloaded by just 25%, why does it inflict +144% more road destruction — matching 38,100 passenger cars?",
+    "parent": "CanadaLogisticsSim",
+    "section": "CX",
+    "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CA",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Passenger SUV (2.2 t · 2 ax)",
+      "grossTons": 2.2,
+      "axles": 2,
+      "overloadPct": 0
+    },
+    {
+      "name": "City transit bus (18 t · 2 ax)",
+      "grossTons": 18,
+      "axles": 2,
+      "overloadPct": 0
+    },
+    {
+      "name": "Legal 5-axle semi (40 t)",
+      "grossTons": 40,
+      "axles": 5,
+      "overloadPct": 0
+    },
+    {
+      "name": "6-axle semi (40 t · +1 ax)",
+      "grossTons": 40,
+      "axles": 6,
+      "overloadPct": 0
+    },
+    {
+      "name": "+25% overloaded semi (50 t)",
+      "grossTons": 40,
+      "axles": 5,
+      "overloadPct": 25
+    },
+    {
+      "name": "+50% gravel tipper (60 t)",
+      "grossTons": 40,
+      "axles": 5,
+      "overloadPct": 50
+    }
+  ]
+}

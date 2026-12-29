@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1219,
+    "slug": "tunnel-ventilation-piston-vs-jet-fan-power",
+    "title": "Road Tunnel Ventilation Physics: Why Doubling Exhaust Airflow Costs 8× the Power",
+    "question": "Why do long mountain road tunnels need megawatt banks of ceiling jet fans to hold back fire smoke — when gentle daily ventilation takes just 10 kilowatts?",
+    "parent": "CanadaLogisticsSim",
+    "section": "CX",
+    "section_name": "Mobility, Aerospace, Rail & Traffic Physics IV",
+    "places": [
+      "GLOBAL",
+      "NO",
+      "EU",
+      "IN",
+      "CA"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "4 km daily purge (2.5 m/s)",
+      "lengthKm": 4,
+      "airVelMs": 2.5,
+      "areaM2": 60,
+      "frictionF": 0.022
+    },
+    {
+      "name": "4 km NFPA fire (3.5 m/s)",
+      "lengthKm": 4,
+      "airVelMs": 3.5,
+      "areaM2": 60,
+      "frictionF": 0.022
+    },
+    {
+      "name": "4 km HGV fire (5.0 m/s)",
+      "lengthKm": 4,
+      "airVelMs": 5.0,
+      "areaM2": 60,
+      "frictionF": 0.022
+    },
+    {
+      "name": "9 km Atal/Mont Blanc fire",
+      "lengthKm": 9,
+      "airVelMs": 4.0,
+      "areaM2": 65,
+      "frictionF": 0.022
+    },
+    {
+      "name": "16 km Gotthard bore fire",
+      "lengthKm": 16,
+      "airVelMs": 4.5,
+      "areaM2": 60,
+      "frictionF": 0.022
+    },
+    {
+      "name": "24.5 km Laerdal full push",
+      "lengthKm": 24.5,
+      "airVelMs": 5.0,
+      "areaM2": 60,
+      "frictionF": 0.022
+    }
+  ]
+}

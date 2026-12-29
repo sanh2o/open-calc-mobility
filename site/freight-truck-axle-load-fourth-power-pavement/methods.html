@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Road Damage Fourth-Power Law: Why One Overloaded Truck Equals 38,000 Cars</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1220</div>
+  <h1>How Road Damage Fourth-Power Law: Why One Overloaded Truck Equals 38,000 Cars is computed</h1>
+  <p class="thesis">Applies the AASHO Road Test fourth-power Equivalent Single Axle Load (ESAL) fatigue law referenced to a standard 80 kN (8.16 t) single axle and a 1.8 t two-axle passenger car.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">ESAL = N_axles · (W_axle / 8.16 t)⁴  |  Overload Mult = (1 + overload)⁴  |  Car Equiv = ESAL / [2 · (0.9 / 8.16)⁴]</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Highway Research Board Special Report 61E (1962) &amp; AASHTO Pavement Design Guide:</strong> The AASHO Road Test: Pavement Research Fourth-Power Load Equivalency.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes uniform load distribution across axles; tandem/tridem axle groups and super-single tires modify exact load equivalency factors.</li><li>Excludes freeze-thaw climatic cracking and subgrade moisture weakening.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Axle\u2074 Law", "brandSub": "Pavement Wear", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>
