@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1614,
+    "slug": "underwood-exponential-freeway-speed-density",
+    "title": "Underwood Freeway Model: Exponential Speed Decay & Smooth Low-Density Limits",
+    "question": "Unlike Greenberg's infinite empty-road speed, what happens when freeway speed decays smoothly as v = v_f · exp(−k / k_0)?",
+    "parent": "MargaGrid",
+    "section": "EL",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Open (10 veh/km)",
+      "density": 10,
+      "vf": 100,
+      "k0": 40
+    },
+    {
+      "name": "Brisk (25 veh/km)",
+      "density": 25,
+      "vf": 100,
+      "k0": 40
+    },
+    {
+      "name": "Peak (k₀ = 40/km)",
+      "density": 40,
+      "vf": 100,
+      "k0": 40
+    },
+    {
+      "name": "Heavy (70 veh/km)",
+      "density": 70,
+      "vf": 100,
+      "k0": 40
+    },
+    {
+      "name": "Gridlock (110/km)",
+      "density": 110,
+      "vf": 100,
+      "k0": 40
+    },
+    {
+      "name": "Autobahn (130 kph)",
+      "density": 40,
+      "vf": 130,
+      "k0": 40
+    }
+  ]
+}

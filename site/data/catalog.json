@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-mobility",
   "theme": "Mobility & cities",
-  "title": "Mobility & Cities Studies (122)",
-  "count": 122,
+  "title": "Mobility & Cities Studies (132)",
+  "count": 132,
   "studies": [
     {
       "num": 101,
@@ -3229,6 +3229,276 @@
         "IN"
       ],
       "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1611,
+      "slug": "greenberg-logarithmic-tunnel-traffic-capacity",
+      "chunk": 152,
+      "section": "EL",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+      "title": "Greenberg Tunnel Traffic Law: Exact Speed Where Congested Tubes Carry Maximum Cars",
+      "question": "Inside a single-lane road tunnel like Lincoln or Atal, what exact density and speed maximize vehicle throughput per hour?",
+      "hook": "Max flow always hits at k_jam / e —",
+      "key_stat": "Under Greenberg's (1959) exact logarithmic law v = v_m · ln(k_jam / k), peak throughput ALWAYS lands at density k_opt = k_jam / e (36.8% of bumper-to-bumper jam!) and exact speed v_m — moving 1,472 cars/hr at v_m = 40 km/h and k_jam = 100/km!",
+      "blurb": "Exact Greenberg (1959) fluid-mechanics tunnel traffic model calculating speed, flow (veh/hr), and optimal capacity density k_jam / e.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1612,
+      "slug": "davis-railway-rolling-aero-resistance-crossover",
+      "chunk": 152,
+      "section": "EL",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+      "title": "Davis Train Resistance Equation: Speed Where Air Drag Beats Steel-Wheel Friction",
+      "question": "A loaded freight train glides on steel rails with tiny rolling friction — at what exact speed does air drag overtake rolling drag?",
+      "hook": "At 122 km/h, quadratic air drag dominates the locomotive —",
+      "key_stat": "Using the classic Davis equation R = 1.5 + 0.015·v + 0.00010·v² (kgf/tonne, v in km/h), rolling resistance starts at 1.5 kgf/t — yet by 122 km/h aerodynamic drag matches that base rolling term 1:1, and at 250 km/h air swallows 54.3% of total tractive power (61.9% at 320 km/h)!",
+      "blurb": "Interactive Davis (1926) railway resistance calculator decomposing rolling, flange, and quadratic aerodynamic drag across train speeds.",
+      "parent": "MumbaiRailSim",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EU",
+        "JP"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1613,
+      "slug": "hohmann-plane-change-inclination-delta-v-wall",
+      "chunk": 152,
+      "section": "EL",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+      "title": "Orbital Plane-Change Δv Wall: Why Turning 60° Costs More Fuel Than Reaching Escape",
+      "question": "If a rocket is already in orbit at 7.67 km/s, how brutally expensive is it to tilt that orbit by 28.5° or 60° using pure thrusters?",
+      "hook": "Δv = 2·v·sin(θ/2) punishes tilts right in LEO —",
+      "key_stat": "Cranking a 7.67 km/s low-Earth orbit by 28.5° (Cape Canaveral to equatorial!) burns 3.78 km/s — and a 60° tilt burns an exact FULL 7.67 km/s (100% of orbital speed!), explaining why rockets launch eastward straight from the equator!",
+      "blurb": "Exact orbital inclination-change Δv calculator comparing low-Earth orbit vs. high-altitude geostationary plane turns.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1614,
+      "slug": "underwood-exponential-freeway-speed-density",
+      "chunk": 152,
+      "section": "EL",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+      "title": "Underwood Freeway Model: Exponential Speed Decay & Smooth Low-Density Limits",
+      "question": "Unlike Greenberg's infinite empty-road speed, what happens when freeway speed decays smoothly as v = v_f · exp(−k / k_0)?",
+      "hook": "Throughput peaks neatly at k_0 with speed v_f / e —",
+      "key_stat": "Under Underwood's (1961) exponential law v = 100·exp(−k/40), free-flow starts cleanly at 100 km/h — and peak flow ALWAYS occurs at k = k_0 = 40 veh/km and speed v_f/e = 36.8 km/h (1,472 veh/hr)!",
+      "blurb": "Interactive Underwood (1961) freeway fundamental diagram avoiding Greenberg's zero-density singularity.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1615,
+      "slug": "ballistic-parachute-canopy-descent-terminal-v",
+      "chunk": 152,
+      "section": "EL",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+      "title": "Parachute Canopy Sizing: Why Doubling Payload Only Raises Landing Speed by 41%",
+      "question": "If you strap an 80 kg skydiver or a 5,000 kg Mars rover under a round canopy, how big must the chute be to keep landing impact survivable?",
+      "hook": "Terminal speed grows as √(m / A) —",
+      "key_stat": "At sea level (ρ = 1.225, C_d = 1.4), an 80 kg skydiver under a 28 m² round canopy lands gently at 5.7 m/s (equivalent to jumping off a 1.66 m wall!) — cutting canopy area in half hits 8.1 m/s (a 3.3 m drop!).",
+      "blurb": "First-principles aerodynamic drag equilibrium calculator for parachute terminal descent speed and equivalent jump height.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1616,
+      "slug": "froude-propeller-disk-momentum-thrust-eff",
+      "chunk": 152,
+      "section": "EL",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+      "title": "Froude Propeller Efficiency: Why Big Slow Fans Beat Tiny Fast Jets at Low Speed",
+      "question": "To push a plane or ship forward efficiently, is it better to throw a little air super fast or a huge mass of air gently?",
+      "hook": "η_prop = 2 / (1 + v_jet / v_cruise) —",
+      "key_stat": "Under exact Froude actuator-disk theory η = 2 / (1 + r), a gentle turboprop pushing air just 1.2× flight speed hits 90.9% propulsive efficiency — whereas a screaming 3.0× jet exhaust wastes 50% of shaft power as wake swirl!",
+      "blurb": "Exact Rankine–Froude momentum-theory propulsive efficiency calculator comparing high-bypass turbofans, turboprops, and low-bypass jets.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1617,
+      "slug": "ackerman-bicycle-slip-angle-understeer-grad",
+      "chunk": 152,
+      "section": "EL",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+      "title": "Car Understeer vs. Oversteer: Exact Critical Speed Where Steering Goes Unstable",
+      "question": "Why do passenger cars tune slightly toward understeer — and at what speed would an oversteering car literally spin out from a tiny pebble?",
+      "hook": "Negative understeer gradient creates a real finite critical speed —",
+      "key_stat": "When rear tires slip slightly more than front (K_us = −2.0 deg/g oversteer), steering yaw gain blows up to infinity at v_crit = √(L·g / |K_us|) — just 97 km/h on a 2.6 m wheelbase!",
+      "blurb": "Interactive bicycle-model vehicle handling calculator showing steer angle vs. lateral g, understeer stability, and critical oversteer spin speed.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "JP"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1618,
+      "slug": "reynolds-magnavox-hovercraft-skirt-air-cushion",
+      "chunk": 152,
+      "section": "EL",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+      "title": "Hovercraft Lift Power: Why Lifting Just 2 cm Higher Doubles the Fan Megawatts",
+      "question": "How much air-blower power does a 50-tonne hovercraft need just to hover silently 5 cm above waves before moving a single meter forward?",
+      "hook": "Hover power scales straight with skirt gap height h —",
+      "key_stat": "Supporting a 50-tonne craft on a 100 m² cushion takes just 4.9 kPa (less than a car tire inflated to 2%!) — yet widening the air gap from 2 cm to 5 cm pushes leakage flow and lift fan power from 317 kW straight to 792 kW (and 1,584 kW at 10 cm)!",
+      "blurb": "First-principles air-cushion pressure, escape-jet velocity, leakage flow, and blower shaft power calculator for hovercraft.",
+      "parent": "ChokepointAtlas",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "FR",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1619,
+      "slug": "tsiolkovsky-gravity-loss-launch-pitch-drag",
+      "chunk": 152,
+      "section": "EL",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+      "title": "Rocket Gravity Loss: Why Climbing Slowly to Orbit Wastes 1.5 km/s Fighting Earth",
+      "question": "Orbital speed is 7.67 km/s — so why do real rockets need ~9.3 km/s total Δv to reach low-Earth orbit?",
+      "hook": "Every second spent hovering vertically costs 9.81 m/s —",
+      "key_stat": "Climbing straight up at thrust-to-weight T/W = 1.25 burns 1,100–1,600 m/s in pure gravity loss — doubling liftoff T/W to 2.5 slashes gravity loss down toward ~700 m/s before pitching over horizontal!",
+      "blurb": "Interactive rocket launch gravity-loss calculator showing the exact sin(γ)·g·t drag penalty across burn time and pitch angle.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1620,
+      "slug": "newell-simplified-kinematic-wave-platoon-gap",
+      "chunk": 152,
+      "section": "EL",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+      "title": "Newell Car-Following Law: Exact Spacing & Wave Speed Behind a Red Traffic Light",
+      "question": "When a traffic light turns green, how fast does the start-up shockwave ripple backward down the line of waiting cars?",
+      "hook": "Backward wave speed w = −1 / (τ · k_jam) is constant —",
+      "key_stat": "Under Newell's (2002) exact kinematic-wave spacing rule (τ = 1.2 s reaction lag, jam spacing s_jam = 7.0 m), every queue clears backward at a rock-steady 21.0 km/h — limiting saturation flow to 2,432 cars/hr at 90 km/h!",
+      "blurb": "Interactive Newell (2002) triangular fundamental-diagram calculator computing exact safe car spacing, backward wave speed, and lane saturation flow.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "sage",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1616,
+    "slug": "froude-propeller-disk-momentum-thrust-eff",
+    "title": "Froude Propeller Efficiency: Why Big Slow Fans Beat Tiny Fast Jets at Low Speed",
+    "question": "To push a plane or ship forward efficiently, is it better to throw a little air super fast or a huge mass of air gently?",
+    "parent": "ApronSim",
+    "section": "EL",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow Prop (1.1×)",
+      "velRatio": 1.1
+    },
+    {
+      "name": "Turboprop (1.2×)",
+      "velRatio": 1.2
+    },
+    {
+      "name": "High-Bypass (1.5×)",
+      "velRatio": 1.5
+    },
+    {
+      "name": "Regional Fan (2.0×)",
+      "velRatio": 2.0
+    },
+    {
+      "name": "Fighter Jet (3.0×)",
+      "velRatio": 3.0
+    },
+    {
+      "name": "Afterburner (5.0×)",
+      "velRatio": 5.0
+    }
+  ]
+}

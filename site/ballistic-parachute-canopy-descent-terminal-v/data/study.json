@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1615,
+    "slug": "ballistic-parachute-canopy-descent-terminal-v",
+    "title": "Parachute Canopy Sizing: Why Doubling Payload Only Raises Landing Speed by 41%",
+    "question": "If you strap an 80 kg skydiver or a 5,000 kg Mars rover under a round canopy, how big must the chute be to keep landing impact survivable?",
+    "parent": "ApronSim",
+    "section": "EL",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sport Round (28 m²)",
+      "massKg": 80,
+      "areaM2": 28,
+      "cd": 1.4,
+      "rho": 1.225
+    },
+    {
+      "name": "Small Reserve (14 m²)",
+      "massKg": 80,
+      "areaM2": 14,
+      "cd": 1.4,
+      "rho": 1.225
+    },
+    {
+      "name": "Jumbo Cargo (120 m²)",
+      "massKg": 400,
+      "areaM2": 120,
+      "cd": 1.4,
+      "rho": 1.225
+    },
+    {
+      "name": "Heavy 160 kg (28 m²)",
+      "massKg": 160,
+      "areaM2": 28,
+      "cd": 1.4,
+      "rho": 1.225
+    },
+    {
+      "name": "High Altitude (ρ=0.6)",
+      "massKg": 80,
+      "areaM2": 28,
+      "cd": 1.4,
+      "rho": 0.6
+    },
+    {
+      "name": "Mars Thin Air (0.015)",
+      "massKg": 80,
+      "areaM2": 28,
+      "cd": 1.4,
+      "rho": 0.015
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1618,
+    "slug": "reynolds-magnavox-hovercraft-skirt-air-cushion",
+    "title": "Hovercraft Lift Power: Why Lifting Just 2 cm Higher Doubles the Fan Megawatts",
+    "question": "How much air-blower power does a 50-tonne hovercraft need just to hover silently 5 cm above waves before moving a single meter forward?",
+    "parent": "ChokepointAtlas",
+    "section": "EL",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "FR",
+      "US"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tight Skirt (2 cm)",
+      "massTonnes": 50,
+      "areaM2": 100,
+      "gapCm": 2
+    },
+    {
+      "name": "Normal (5 cm)",
+      "massTonnes": 50,
+      "areaM2": 100,
+      "gapCm": 5
+    },
+    {
+      "name": "Choppy Wave (10 cm)",
+      "massTonnes": 50,
+      "areaM2": 100,
+      "gapCm": 10
+    },
+    {
+      "name": "Light Craft (10 t)",
+      "massTonnes": 10,
+      "areaM2": 40,
+      "gapCm": 5
+    },
+    {
+      "name": "Cross-Channel (250 t)",
+      "massTonnes": 250,
+      "areaM2": 400,
+      "gapCm": 5
+    },
+    {
+      "name": "Overload (100 t)",
+      "massTonnes": 100,
+      "areaM2": 100,
+      "gapCm": 5
+    }
+  ]
+}

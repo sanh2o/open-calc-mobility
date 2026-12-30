@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1617,
+    "slug": "ackerman-bicycle-slip-angle-understeer-grad",
+    "title": "Car Understeer vs. Oversteer: Exact Critical Speed Where Steering Goes Unstable",
+    "question": "Why do passenger cars tune slightly toward understeer — and at what speed would an oversteering car literally spin out from a tiny pebble?",
+    "parent": "MargaGrid",
+    "section": "EL",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "JP"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Safe Under (+3°/g)",
+      "kUs": 3.0,
+      "wheelbaseM": 2.6,
+      "speedKph": 100
+    },
+    {
+      "name": "Neutral (0°/g)",
+      "kUs": 0.0,
+      "wheelbaseM": 2.6,
+      "speedKph": 100
+    },
+    {
+      "name": "Mild Over (−1°/g)",
+      "kUs": -1.0,
+      "wheelbaseM": 2.6,
+      "speedKph": 100
+    },
+    {
+      "name": "Oversteer (−2°/g)",
+      "kUs": -2.0,
+      "wheelbaseM": 2.6,
+      "speedKph": 100
+    },
+    {
+      "name": "Twitchy (−4°/g)",
+      "kUs": -4.0,
+      "wheelbaseM": 2.6,
+      "speedKph": 100
+    },
+    {
+      "name": "Long Bus (6 m, −2)",
+      "kUs": -2.0,
+      "wheelbaseM": 6.0,
+      "speedKph": 100
+    }
+  ]
+}

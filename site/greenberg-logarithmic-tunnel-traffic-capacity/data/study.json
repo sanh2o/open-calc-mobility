@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1611,
+    "slug": "greenberg-logarithmic-tunnel-traffic-capacity",
+    "title": "Greenberg Tunnel Traffic Law: Exact Speed Where Congested Tubes Carry Maximum Cars",
+    "question": "Inside a single-lane road tunnel like Lincoln or Atal, what exact density and speed maximize vehicle throughput per hour?",
+    "parent": "MargaGrid",
+    "section": "EL",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Light (15 veh/km)",
+      "density": 15,
+      "vOpt": 40,
+      "kJam": 100
+    },
+    {
+      "name": "Peak (k_jam/e = 36.8)",
+      "density": 36.79,
+      "vOpt": 40,
+      "kJam": 100
+    },
+    {
+      "name": "Dense (55 veh/km)",
+      "density": 55,
+      "vOpt": 40,
+      "kJam": 100
+    },
+    {
+      "name": "Crawl (80 veh/km)",
+      "density": 80,
+      "vOpt": 40,
+      "kJam": 100
+    },
+    {
+      "name": "Fast Tube (55 km/h)",
+      "density": 36.79,
+      "vOpt": 55,
+      "kJam": 100
+    },
+    {
+      "name": "Tight Truck (80/km)",
+      "density": 29.43,
+      "vOpt": 40,
+      "kJam": 80
+    }
+  ]
+}

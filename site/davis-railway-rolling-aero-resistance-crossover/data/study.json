@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1612,
+    "slug": "davis-railway-rolling-aero-resistance-crossover",
+    "title": "Davis Train Resistance Equation: Speed Where Air Drag Beats Steel-Wheel Friction",
+    "question": "A loaded freight train glides on steel rails with tiny rolling friction — at what exact speed does air drag overtake rolling drag?",
+    "parent": "MumbaiRailSim",
+    "section": "EL",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow Freight (40 kph)",
+      "speedKph": 40,
+      "rollA": 1.5,
+      "aeroC": 0.0001
+    },
+    {
+      "name": "Freight (80 kph)",
+      "speedKph": 80,
+      "rollA": 1.5,
+      "aeroC": 0.0001
+    },
+    {
+      "name": "Crossover (~122 kph)",
+      "speedKph": 122.5,
+      "rollA": 1.5,
+      "aeroC": 0.0001
+    },
+    {
+      "name": "Express (160 kph)",
+      "speedKph": 160,
+      "rollA": 1.5,
+      "aeroC": 0.0001
+    },
+    {
+      "name": "HSR (250 kph)",
+      "speedKph": 250,
+      "rollA": 1.5,
+      "aeroC": 0.0001
+    },
+    {
+      "name": "Bullet (320 kph)",
+      "speedKph": 320,
+      "rollA": 1.5,
+      "aeroC": 0.0001
+    }
+  ]
+}

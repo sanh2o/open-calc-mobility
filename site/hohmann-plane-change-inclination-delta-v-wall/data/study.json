@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1613,
+    "slug": "hohmann-plane-change-inclination-delta-v-wall",
+    "title": "Orbital Plane-Change Δv Wall: Why Turning 60° Costs More Fuel Than Reaching Escape",
+    "question": "If a rocket is already in orbit at 7.67 km/s, how brutally expensive is it to tilt that orbit by 28.5° or 60° using pure thrusters?",
+    "parent": "ApronSim",
+    "section": "EL",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tiny (5°, LEO)",
+      "angleDeg": 5,
+      "orbVelKms": 7.67
+    },
+    {
+      "name": "Cape→Eq (28.5°, LEO)",
+      "angleDeg": 28.5,
+      "orbVelKms": 7.67
+    },
+    {
+      "name": "45° Tilt (LEO)",
+      "angleDeg": 45,
+      "orbVelKms": 7.67
+    },
+    {
+      "name": "60° (=100% v!)",
+      "angleDeg": 60,
+      "orbVelKms": 7.67
+    },
+    {
+      "name": "Polar (90°, LEO)",
+      "angleDeg": 90,
+      "orbVelKms": 7.67
+    },
+    {
+      "name": "GEO (28.5°, 3.07 km/s)",
+      "angleDeg": 28.5,
+      "orbVelKms": 3.07
+    }
+  ]
+}

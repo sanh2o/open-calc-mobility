@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1619,
+    "slug": "tsiolkovsky-gravity-loss-launch-pitch-drag",
+    "title": "Rocket Gravity Loss: Why Climbing Slowly to Orbit Wastes 1.5 km/s Fighting Earth",
+    "question": "Orbital speed is 7.67 km/s — so why do real rockets need ~9.3 km/s total Δv to reach low-Earth orbit?",
+    "parent": "ApronSim",
+    "section": "EL",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow Climb (T/W 1.2)",
+      "twRatio": 1.2,
+      "burnSec": 160,
+      "avgPitchDeg": 60
+    },
+    {
+      "name": "Typical (T/W 1.4)",
+      "twRatio": 1.4,
+      "burnSec": 150,
+      "avgPitchDeg": 50
+    },
+    {
+      "name": "Punchy (T/W 1.8)",
+      "twRatio": 1.8,
+      "burnSec": 120,
+      "avgPitchDeg": 45
+    },
+    {
+      "name": "Steep Vert (85°)",
+      "twRatio": 1.4,
+      "burnSec": 150,
+      "avgPitchDeg": 85
+    },
+    {
+      "name": "Flat Pitch (25°)",
+      "twRatio": 1.4,
+      "burnSec": 150,
+      "avgPitchDeg": 25
+    },
+    {
+      "name": "Heavy Pad (T/W 1.05)",
+      "twRatio": 1.05,
+      "burnSec": 200,
+      "avgPitchDeg": 70
+    }
+  ]
+}

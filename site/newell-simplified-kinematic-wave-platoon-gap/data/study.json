@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1620,
+    "slug": "newell-simplified-kinematic-wave-platoon-gap",
+    "title": "Newell Car-Following Law: Exact Spacing & Wave Speed Behind a Red Traffic Light",
+    "question": "When a traffic light turns green, how fast does the start-up shockwave ripple backward down the line of waiting cars?",
+    "parent": "MargaGrid",
+    "section": "EL",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Alert (τ=1.0s, 7m)",
+      "tauSec": 1.0,
+      "jamSpaceM": 7,
+      "vFreeKph": 90
+    },
+    {
+      "name": "Standard (τ=1.2s, 7m)",
+      "tauSec": 1.2,
+      "jamSpaceM": 7,
+      "vFreeKph": 90
+    },
+    {
+      "name": "Slow Driver (τ=1.8s)",
+      "tauSec": 1.8,
+      "jamSpaceM": 7,
+      "vFreeKph": 90
+    },
+    {
+      "name": "AV Platoon (τ=0.5s)",
+      "tauSec": 0.5,
+      "jamSpaceM": 6,
+      "vFreeKph": 90
+    },
+    {
+      "name": "City Road (50 kph)",
+      "tauSec": 1.2,
+      "jamSpaceM": 7,
+      "vFreeKph": 50
+    },
+    {
+      "name": "Truck Lane (14 m)",
+      "tauSec": 1.5,
+      "jamSpaceM": 14,
+      "vFreeKph": 80
+    }
+  ]
+}
