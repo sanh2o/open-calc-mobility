@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1518,
+    "slug": "wing-loading-stall-speed-flap-clmax-kph",
+    "title": "Wing Loading & Stall Speed: Why Heavy Airliners Need Giant Slats and Flaps to Land",
+    "question": "When an airliner packs 7× more weight per square meter of wing than a Cessna, how fast would it have to land without flaps?",
+    "parent": "ApronSim",
+    "section": "EB",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cessna 172 (Clean)",
+      "wingLoad": 68,
+      "clMax": 1.4,
+      "airRho": 1.225
+    },
+    {
+      "name": "Regional (Clean)",
+      "wingLoad": 350,
+      "clMax": 1.4,
+      "airRho": 1.225
+    },
+    {
+      "name": "Jetliner Clean",
+      "wingLoad": 600,
+      "clMax": 1.4,
+      "airRho": 1.225
+    },
+    {
+      "name": "Jetliner Flaps (2.4)",
+      "wingLoad": 600,
+      "clMax": 2.4,
+      "airRho": 1.225
+    },
+    {
+      "name": "Full Slats+Flaps (3.0)",
+      "wingLoad": 600,
+      "clMax": 3.0,
+      "airRho": 1.225
+    },
+    {
+      "name": "Hot High Denver (ρ=1.0)",
+      "wingLoad": 600,
+      "clMax": 3.0,
+      "airRho": 1.0
+    }
+  ]
+}

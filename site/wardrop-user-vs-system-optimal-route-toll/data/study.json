@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1517,
+    "slug": "wardrop-user-vs-system-optimal-route-toll",
+    "title": "Wardrop Equilibrium vs. System Optimum: The Exact Pigouvian Toll Closing the Gap",
+    "question": "When selfish drivers choose the fastest road, how much worse is total commute delay than a planner routing them optimally?",
+    "parent": "MargaGrid",
+    "section": "EB",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Light (400)",
+      "totalFlow": 400,
+      "slopeB": 0.02,
+      "bypassMin": 30
+    },
+    {
+      "name": "Medium (800)",
+      "totalFlow": 800,
+      "slopeB": 0.02,
+      "bypassMin": 30
+    },
+    {
+      "name": "Full Split (1,000)",
+      "totalFlow": 1000,
+      "slopeB": 0.02,
+      "bypassMin": 30
+    },
+    {
+      "name": "Heavy (1,500)",
+      "totalFlow": 1500,
+      "slopeB": 0.02,
+      "bypassMin": 30
+    },
+    {
+      "name": "Steep Hwy (0.04)",
+      "totalFlow": 1000,
+      "slopeB": 0.04,
+      "bypassMin": 30
+    },
+    {
+      "name": "Fast Bypass (22m)",
+      "totalFlow": 1000,
+      "slopeB": 0.02,
+      "bypassMin": 22
+    }
+  ]
+}

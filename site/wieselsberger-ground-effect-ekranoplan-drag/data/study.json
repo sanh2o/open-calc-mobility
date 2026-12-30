@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1511,
+    "slug": "wieselsberger-ground-effect-ekranoplan-drag",
+    "title": "Wieselsberger Ground Effect: Why Ekranoplans Cut Induced Drag by 50%+ Skimming Waves",
+    "question": "How close to water or a runway does a wing have to fly before mirror-image vortices slash its induced drag in half?",
+    "parent": "ApronSim",
+    "section": "EB",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "SG",
+      "NO"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Ultra-Skim (0.05)",
+      "heightM": 1.0,
+      "spanM": 20
+    },
+    {
+      "name": "Ekranoplan (0.10)",
+      "heightM": 2.0,
+      "spanM": 20
+    },
+    {
+      "name": "Flare (0.20)",
+      "heightM": 4.0,
+      "spanM": 20
+    },
+    {
+      "name": "Half-Span (0.50)",
+      "heightM": 10.0,
+      "spanM": 20
+    },
+    {
+      "name": "Full Span (1.00)",
+      "heightM": 20.0,
+      "spanM": 20
+    },
+    {
+      "name": "Free Air (2.00)",
+      "heightM": 40.0,
+      "spanM": 20
+    }
+  ]
+}

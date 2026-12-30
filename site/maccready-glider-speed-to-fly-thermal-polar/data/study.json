@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1513,
+    "slug": "maccready-glider-speed-to-fly-thermal-polar",
+    "title": "MacCready Speed-to-Fly: Why Glider Pilots Fly FASTER Through Sinking Air",
+    "question": "If a sailplane hits terrible sinking air between thermals, should the pilot slow down to stretch glide — or dive faster to escape it?",
+    "parent": "ApronSim",
+    "section": "EB",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "NZ",
+      "US"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dead Air (0.5 m/s)",
+      "thermalMs": 0.5,
+      "headwindMs": 0
+    },
+    {
+      "name": "Weak Day (1.0 m/s)",
+      "thermalMs": 1.0,
+      "headwindMs": 0
+    },
+    {
+      "name": "Good Day (2.0 m/s)",
+      "thermalMs": 2.0,
+      "headwindMs": 0
+    },
+    {
+      "name": "Booming (3.5 m/s)",
+      "thermalMs": 3.5,
+      "headwindMs": 0
+    },
+    {
+      "name": "Into Headwind (8 m/s)",
+      "thermalMs": 2.0,
+      "headwindMs": 8
+    },
+    {
+      "name": "Tailwind Cruise (-8)",
+      "thermalMs": 2.0,
+      "headwindMs": -8
+    }
+  ]
+}

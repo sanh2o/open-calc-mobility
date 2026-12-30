@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1512,
+    "slug": "funicular-counterbalance-grade-motor-kw",
+    "title": "Funicular Counterbalance Physics: Why Two Tied Cars Cut Hill-Climb Power by 80%",
+    "question": "When a mountain cable car climbs a steep 30° slope carrying 80 passengers, how tiny can the winch motor be when tied to a descending car?",
+    "parent": "MumbaiRailSim",
+    "section": "EB",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+    "places": [
+      "GLOBAL",
+      "FR",
+      "DE",
+      "IN",
+      "CL"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Gentle (15°, 6t net)",
+      "gradeDeg": 15,
+      "payloadT": 6,
+      "speedMs": 6
+    },
+    {
+      "name": "Classic (30°, 6t net)",
+      "gradeDeg": 30,
+      "payloadT": 6,
+      "speedMs": 6
+    },
+    {
+      "name": "Steep (45°, 6t net)",
+      "gradeDeg": 45,
+      "payloadT": 6,
+      "speedMs": 6
+    },
+    {
+      "name": "Heavy Rush (30°, 12t)",
+      "gradeDeg": 30,
+      "payloadT": 12,
+      "speedMs": 6
+    },
+    {
+      "name": "Balanced (30°, 0t)",
+      "gradeDeg": 30,
+      "payloadT": 0,
+      "speedMs": 6
+    },
+    {
+      "name": "Fast Run (30°, 10 m/s)",
+      "gradeDeg": 30,
+      "payloadT": 6,
+      "speedMs": 10
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-mobility",
   "theme": "Mobility & cities",
-  "title": "Mobility & Cities Studies (112)",
-  "count": 112,
+  "title": "Mobility & Cities Studies (122)",
+  "count": 122,
   "studies": [
     {
       "num": 101,
@@ -2955,6 +2955,277 @@
         "GLOBAL",
         "US",
         "CA",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1511,
+      "slug": "wieselsberger-ground-effect-ekranoplan-drag",
+      "chunk": 142,
+      "section": "EB",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+      "title": "Wieselsberger Ground Effect: Why Ekranoplans Cut Induced Drag by 50%+ Skimming Waves",
+      "question": "How close to water or a runway does a wing have to fly before mirror-image vortices slash its induced drag in half?",
+      "hook": "McCormick's exact fit σ = (16h/b)² / (1 + (16h/b)²) —",
+      "key_stat": "When a 20 m wingspan flies at h = 2 m above water (h/b = 0.10), Wieselsberger ground effect cuts induced drag to 71.9% — and at h = 1 m (h/b = 0.05), induced drag plunges 61% down to 39.0%!",
+      "blurb": "Ground-effect induced-drag reduction calculator using McCormick's fit to Wieselsberger's classic mirror-vortex theory.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "SG",
+        "NO"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1512,
+      "slug": "funicular-counterbalance-grade-motor-kw",
+      "chunk": 142,
+      "section": "EB",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+      "title": "Funicular Counterbalance Physics: Why Two Tied Cars Cut Hill-Climb Power by 80%",
+      "question": "When a mountain cable car climbs a steep 30° slope carrying 80 passengers, how tiny can the winch motor be when tied to a descending car?",
+      "hook": "Dead steel cancels dead steel identically —",
+      "key_stat": "Hauling a 20 t empty car + 6 t passengers up a 30° grade at 6 m/s requires 765 kW uncounterbalanced — yet tying a matching empty descending car cancels 100% of dead weight, slashing winch power 77% down to 176 kW!",
+      "blurb": "Exact inclined-plane funicular motor power calculator comparing unbalanced vs. counterbalanced cable cars.",
+      "parent": "MumbaiRailSim",
+      "places": [
+        "GLOBAL",
+        "FR",
+        "DE",
+        "IN",
+        "CL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1513,
+      "slug": "maccready-glider-speed-to-fly-thermal-polar",
+      "chunk": 142,
+      "section": "EB",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+      "title": "MacCready Speed-to-Fly: Why Glider Pilots Fly FASTER Through Sinking Air",
+      "question": "If a sailplane hits terrible sinking air between thermals, should the pilot slow down to stretch glide — or dive faster to escape it?",
+      "hook": "Paul MacCready's optimal ring setting maximizes cross-country speed —",
+      "key_stat": "When the next thermal climbs at 2.0 m/s, MacCready optimal cruise jumps to 147.2 km/h — achieving 80.5 km/h average cross-country speed including circling climb time, beating cautious best-glide flying by +19%!",
+      "blurb": "Classic MacCready (1949) sailplane quadratic polar optimizer solving exact speed-to-fly and achieved cross-country average speed.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "NZ",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1514,
+      "slug": "bi-elliptic-vs-hohmann-orbit-transfer-1194",
+      "chunk": 142,
+      "section": "EB",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+      "title": "Bi-Elliptic vs. Hohmann Transfer: The Weird 11.94× Orbit Ratio Where a Detour Saves Fuel",
+      "question": "Can blasting wildly FAR PAST your target orbit — and then dropping back in — actually burn LESS rocket fuel than going straight there?",
+      "hook": "At radius ratio r₂/r₁ = 11.94, a three-burn detour beats Hohmann —",
+      "key_stat": "Hohmann 2-burn transfers are optimal only up to r₂/r₁ = 11.94! Climbing to r₂/r₁ = 20× via an intermediate apoapsis at 50× burns 0.523 v₀ vs. 0.535 v₀ direct — saving 2.2% Δv (and 4.0% at 50×/120×) strictly through Oberth leverage!",
+      "blurb": "Exact astrodynamics comparison of 2-burn Hohmann vs. 3-burn bi-elliptic orbital transfers around the classic 11.94 radius-ratio crossover.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1515,
+      "slug": "vickrey-bottleneck-morning-commute-schedule",
+      "chunk": 142,
+      "section": "EB",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+      "title": "Vickrey's Bottleneck Commute: Why Congestion Tolls Leave Every Driver NO Worse Off",
+      "question": "If a city charges drivers a dynamic rush-hour toll on a crowded bridge, how can the total money paid by drivers stay IDENTICAL while queues vanish?",
+      "hook": "The time-varying toll simply replaces wasted queue minutes dollar-for-dollar —",
+      "key_stat": "Under Vickrey's (1969) classic bottleneck (α=$15/h wait, β=$9/h early, γ=$24/h late, 6,000 cars, s=2,000/h), drivers lose 100% of total delay cost ($58,909/day) in pointless brake lights — a dynamic toll captures that exact sum as city revenue with zero queues!",
+      "blurb": "Exact Vickrey (1969) morning-commute bottleneck equilibrium comparing queue-delay waste against revenue-neutral dynamic tolling.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "US",
+        "SG",
+        "GB"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1516,
+      "slug": "tuck-blockage-canal-barge-resistance-ratio",
+      "chunk": 142,
+      "section": "EB",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+      "title": "Canal Blockage Penalty: Why Squeezing a Cargo Ship Into a Narrow Channel Multiplies Drag",
+      "question": "When a freighter enters a tight canal filling 25% of the water's cross-section, how much harder do its engines fight displaced water rushing back?",
+      "hook": "Narrow walls trap the return current right along the hull —",
+      "key_stat": "When canal blockage ratio B = A_ship / A_canal reaches 0.20, return-flow speed jumps ~25% and hull drag climbs 1.56× — at B = 0.35 (tight lock approach), resistance surges 2.37×!",
+      "blurb": "Hydraulic continuity blockage-ratio calculator showing return-current speedup and resistance multiplier in confined canals.",
+      "parent": "ChokepointAtlas",
+      "places": [
+        "GLOBAL",
+        "EG",
+        "PA",
+        "NL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1517,
+      "slug": "wardrop-user-vs-system-optimal-route-toll",
+      "chunk": 142,
+      "section": "EB",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+      "title": "Wardrop Equilibrium vs. System Optimum: The Exact Pigouvian Toll Closing the Gap",
+      "question": "When selfish drivers choose the fastest road, how much worse is total commute delay than a planner routing them optimally?",
+      "hook": "Selfish drivers equate average cost — planners equate marginal cost —",
+      "key_stat": "When a fast highway (10 + 0.02·x) runs beside a steady bypass (30 min flat), 1,000 selfish drivers all jam the highway until both take 30 min (30,000 driver-min!). Diverting half saves 5,000 min/day — matched exactly by a 10-min Pigouvian toll!",
+      "blurb": "Two-route Wardrop user equilibrium vs. system optimum traffic assignment calculator with exact Pigouvian externality toll.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1518,
+      "slug": "wing-loading-stall-speed-flap-clmax-kph",
+      "chunk": 142,
+      "section": "EB",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+      "title": "Wing Loading & Stall Speed: Why Heavy Airliners Need Giant Slats and Flaps to Land",
+      "question": "When an airliner packs 7× more weight per square meter of wing than a Cessna, how fast would it have to land without flaps?",
+      "hook": "Stall speed rises as √(wing loading / C_L,max) —",
+      "key_stat": "At 600 kg/m² wing loading, a clean wing (C_L,max = 1.4) cannot stay airborne below 298 km/h! Deploying triple-slotted flaps (C_L,max = 3.0) slashes stall speed 32% down to 204 km/h — cutting landing distance more than in half!",
+      "blurb": "Exact aerodynamic lift-equation stall speed calculator exploring wing loading and high-lift flap coefficient C_L,max.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1519,
+      "slug": "yacht-keel-righting-moment-heel-angle-deg",
+      "chunk": 142,
+      "section": "EB",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+      "title": "Sailboat Keel Righting Moment: Exact sin(θ) Restoring Torque Keeping Yachts Upright",
+      "question": "When a stiff gust heels a sailboat sideways, why does its lead keel fight back harder at 45° — yet hit a vanishing cap at 90°?",
+      "hook": "Ballast restoring torque obeys M = m·g·d·sin(θ) —",
+      "key_stat": "A 4-tonne lead keel bulb hanging 2.5 m beneath the pivot delivers 98.1 kN·m peak righting moment at 90° — generating 49.0 kN·m at a brisk 30° heel and 69.4 kN·m at 45°!",
+      "blurb": "Exact static hydrostatic ballast keel righting-moment calculator showing restoring torque across heel angles and bulb depth.",
+      "parent": "ChokepointAtlas",
+      "places": [
+        "GLOBAL",
+        "NZ",
+        "GB",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1520,
+      "slug": "elevator-round-trip-time-sky-lobby-floors",
+      "chunk": 142,
+      "section": "EB",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+      "title": "Elevator Round-Trip Time: Why Serving 60 Floors With One Shaft Kills Lobby Speed",
+      "question": "If you double the floors an elevator serves, why does average wait time explode — and how do express sky-lobbies fix it?",
+      "hook": "Every trip adds flight time PLUS expected intermediate stops —",
+      "key_stat": "An elevator serving 15 floors (6 stops/trip, 3.0 m/s) finishes a round trip in 116 s (5.2 trips/10 min). Stretch one shaft to 60 floors and round-trip balloons to 302 s (2.0 trips/10 min) — slashing handling capacity 62%!",
+      "blurb": "CIBSE-style elevator round-trip time (RTT) calculator quantifying travel, door, and passenger transfer delays across building heights.",
+      "parent": "NagaraAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
         "IN"
       ],
       "tone": "slate",

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1520,
+    "slug": "elevator-round-trip-time-sky-lobby-floors",
+    "title": "Elevator Round-Trip Time: Why Serving 60 Floors With One Shaft Kills Lobby Speed",
+    "question": "If you double the floors an elevator serves, why does average wait time explode — and how do express sky-lobbies fix it?",
+    "parent": "NagaraAtlas",
+    "section": "EB",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low Rise (10 fl)",
+      "floors": 10,
+      "speedMs": 2.0,
+      "stops": 4
+    },
+    {
+      "name": "Mid Zone (15 fl)",
+      "floors": 15,
+      "speedMs": 3.0,
+      "stops": 6
+    },
+    {
+      "name": "High Zone (30 fl)",
+      "floors": 30,
+      "speedMs": 4.0,
+      "stops": 8
+    },
+    {
+      "name": "Tower No-Zone (60)",
+      "floors": 60,
+      "speedMs": 3.0,
+      "stops": 12
+    },
+    {
+      "name": "Express 60 (8 m/s)",
+      "floors": 60,
+      "speedMs": 8.0,
+      "stops": 12
+    },
+    {
+      "name": "Sky-Lobby Zone (15)",
+      "floors": 15,
+      "speedMs": 5.0,
+      "stops": 5
+    }
+  ]
+}

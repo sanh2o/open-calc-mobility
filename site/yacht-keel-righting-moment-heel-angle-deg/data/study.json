@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1519,
+    "slug": "yacht-keel-righting-moment-heel-angle-deg",
+    "title": "Sailboat Keel Righting Moment: Exact sin(θ) Restoring Torque Keeping Yachts Upright",
+    "question": "When a stiff gust heels a sailboat sideways, why does its lead keel fight back harder at 45° — yet hit a vanishing cap at 90°?",
+    "parent": "ChokepointAtlas",
+    "section": "EB",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+    "places": [
+      "GLOBAL",
+      "NZ",
+      "GB",
+      "US"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Gentle (15° Heel)",
+      "heelDeg": 15,
+      "keelT": 4,
+      "armM": 2.5
+    },
+    {
+      "name": "Brisk Sail (30°)",
+      "heelDeg": 30,
+      "keelT": 4,
+      "armM": 2.5
+    },
+    {
+      "name": "Hard Rail (45°)",
+      "heelDeg": 45,
+      "keelT": 4,
+      "armM": 2.5
+    },
+    {
+      "name": "Knockdown (70°)",
+      "heelDeg": 70,
+      "keelT": 4,
+      "armM": 2.5
+    },
+    {
+      "name": "Beam Ends (90°)",
+      "heelDeg": 90,
+      "keelT": 4,
+      "armM": 2.5
+    },
+    {
+      "name": "Deep Racer (3.5 m)",
+      "heelDeg": 30,
+      "keelT": 4,
+      "armM": 3.5
+    }
+  ]
+}

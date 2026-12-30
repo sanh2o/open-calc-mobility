@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1514,
+    "slug": "bi-elliptic-vs-hohmann-orbit-transfer-1194",
+    "title": "Bi-Elliptic vs. Hohmann Transfer: The Weird 11.94× Orbit Ratio Where a Detour Saves Fuel",
+    "question": "Can blasting wildly FAR PAST your target orbit — and then dropping back in — actually burn LESS rocket fuel than going straight there?",
+    "parent": "ScienceLedger",
+    "section": "EB",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "GEO (6.6×)",
+      "ratioR2": 6.6,
+      "detourRb": 30
+    },
+    {
+      "name": "Crossover (11.94×)",
+      "ratioR2": 11.94,
+      "detourRb": 40
+    },
+    {
+      "name": "15× Orbit",
+      "ratioR2": 15,
+      "detourRb": 40
+    },
+    {
+      "name": "20× Orbit (50× det)",
+      "ratioR2": 20,
+      "detourRb": 50
+    },
+    {
+      "name": "30× Orbit (80× det)",
+      "ratioR2": 30,
+      "detourRb": 80
+    },
+    {
+      "name": "50× Deep (120× det)",
+      "ratioR2": 50,
+      "detourRb": 120
+    }
+  ]
+}

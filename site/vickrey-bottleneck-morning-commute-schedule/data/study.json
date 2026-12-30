@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1515,
+    "slug": "vickrey-bottleneck-morning-commute-schedule",
+    "title": "Vickrey's Bottleneck Commute: Why Congestion Tolls Leave Every Driver NO Worse Off",
+    "question": "If a city charges drivers a dynamic rush-hour toll on a crowded bridge, how can the total money paid by drivers stay IDENTICAL while queues vanish?",
+    "parent": "MargaGrid",
+    "section": "EB",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "SG",
+      "GB"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Small Bridge (3k)",
+      "commuters": 3000,
+      "capPerHr": 2000,
+      "valTime": 15
+    },
+    {
+      "name": "Busy Rush (6k)",
+      "commuters": 6000,
+      "capPerHr": 2000,
+      "valTime": 15
+    },
+    {
+      "name": "Gridlock (9k)",
+      "commuters": 9000,
+      "capPerHr": 2000,
+      "valTime": 15
+    },
+    {
+      "name": "High-Income ($30/h)",
+      "commuters": 6000,
+      "capPerHr": 2000,
+      "valTime": 30
+    },
+    {
+      "name": "Doubled Lanes (4k/h)",
+      "commuters": 6000,
+      "capPerHr": 4000,
+      "valTime": 15
+    },
+    {
+      "name": "Light Flow (2k)",
+      "commuters": 2000,
+      "capPerHr": 2000,
+      "valTime": 15
+    }
+  ]
+}

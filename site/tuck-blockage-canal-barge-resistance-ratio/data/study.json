@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1516,
+    "slug": "tuck-blockage-canal-barge-resistance-ratio",
+    "title": "Canal Blockage Penalty: Why Squeezing a Cargo Ship Into a Narrow Channel Multiplies Drag",
+    "question": "When a freighter enters a tight canal filling 25% of the water's cross-section, how much harder do its engines fight displaced water rushing back?",
+    "parent": "ChokepointAtlas",
+    "section": "EB",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VII",
+    "places": [
+      "GLOBAL",
+      "EG",
+      "PA",
+      "NL"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Open Sea (0.01)",
+      "blockage": 0.01,
+      "speedKts": 12
+    },
+    {
+      "name": "Wide Bay (0.08)",
+      "blockage": 0.08,
+      "speedKts": 12
+    },
+    {
+      "name": "Suez Cruise (0.20)",
+      "blockage": 0.2,
+      "speedKts": 12
+    },
+    {
+      "name": "Tight Canal (0.30)",
+      "blockage": 0.3,
+      "speedKts": 12
+    },
+    {
+      "name": "Lock Entry (0.40)",
+      "blockage": 0.4,
+      "speedKts": 12
+    },
+    {
+      "name": "Extreme Pinch (0.50)",
+      "blockage": 0.5,
+      "speedKts": 12
+    }
+  ]
+}
