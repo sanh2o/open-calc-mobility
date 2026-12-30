@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1417,
+    "slug": "ship-admiralty-coefficient-slow-steaming-cube",
+    "title": "Container-Ship Slow Steaming: Why Cutting Speed 20% Slashes Voyage Fuel by 36%",
+    "question": "If a container ship takes 25% longer to cross the ocean by slowing from 20 to 16 knots, why does total bunker fuel burned for the entire voyage still drop 36%?",
+    "parent": "ChokepointAtlas",
+    "section": "DR",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VI",
+    "places": [
+      "GLOBAL",
+      "SG",
+      "NL",
+      "CN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Express (24 kn)",
+      "speedKn": 24,
+      "distNm": 6000,
+      "dispKt": 150
+    },
+    {
+      "name": "Standard (20 kn)",
+      "speedKn": 20,
+      "distNm": 6000,
+      "dispKt": 150
+    },
+    {
+      "name": "Slow Steam (16 kn)",
+      "speedKn": 16,
+      "distNm": 6000,
+      "dispKt": 150
+    },
+    {
+      "name": "Extra Slow (13 kn)",
+      "speedKn": 13,
+      "distNm": 6000,
+      "dispKt": 150
+    },
+    {
+      "name": "Super Slow (11 kn)",
+      "speedKn": 11,
+      "distNm": 6000,
+      "dispKt": 150
+    },
+    {
+      "name": "Ultra Bulk (10 kn)",
+      "speedKn": 10,
+      "distNm": 6000,
+      "dispKt": 150
+    }
+  ]
+}

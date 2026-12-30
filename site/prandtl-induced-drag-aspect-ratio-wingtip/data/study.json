@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1412,
+    "slug": "prandtl-induced-drag-aspect-ratio-wingtip",
+    "title": "Prandtl Induced Drag & Aspect Ratio: Why Long Skinny Glider Wings Slash Cruise Fuel",
+    "question": "Why does doubling an aircraft's wingspan aspect ratio (AR) cut wingtip vortex induced drag in half — giving gliders 50:1 glide ratios?",
+    "parent": "ApronSim",
+    "section": "DR",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Delta Fighter (AR=3.5)",
+      "aspectRatio": 3.5,
+      "cl": 0.6,
+      "oswaldE": 0.8
+    },
+    {
+      "name": "Light Trainer (AR=7)",
+      "aspectRatio": 7,
+      "cl": 0.6,
+      "oswaldE": 0.82
+    },
+    {
+      "name": "Airliner (AR=10.5)",
+      "aspectRatio": 10.5,
+      "cl": 0.6,
+      "oswaldE": 0.85
+    },
+    {
+      "name": "Dash-8 Turboprop",
+      "aspectRatio": 12.8,
+      "cl": 0.6,
+      "oswaldE": 0.85
+    },
+    {
+      "name": "Sailplane (AR=30)",
+      "aspectRatio": 30,
+      "cl": 0.6,
+      "oswaldE": 0.92
+    },
+    {
+      "name": "Slow Approach (CL=1.2)",
+      "aspectRatio": 10.5,
+      "cl": 1.2,
+      "oswaldE": 0.85
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1416,
+    "slug": "track-cant-deficiency-tilting-train-curve-kph",
+    "title": "Tilting Trains & Cant Deficiency: Running 25% Faster Around 19th-Century Curves",
+    "question": "Without spending billions straightening historic mountain rail curves, how much extra cornering speed does an active tilting train unlock safely?",
+    "parent": "MumbaiRailSim",
+    "section": "DR",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VI",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Alpine Curve (R=400m)",
+      "radiusM": 400,
+      "cantMm": 150,
+      "deficiencyMm": 100
+    },
+    {
+      "name": "Alpine Tilt (R=400m)",
+      "radiusM": 400,
+      "cantMm": 150,
+      "deficiencyMm": 275
+    },
+    {
+      "name": "Mainline (R=600m)",
+      "radiusM": 600,
+      "cantMm": 150,
+      "deficiencyMm": 100
+    },
+    {
+      "name": "Mainline Tilt (600m)",
+      "radiusM": 600,
+      "cantMm": 150,
+      "deficiencyMm": 300
+    },
+    {
+      "name": "Broad Curve (R=1000m)",
+      "radiusM": 1000,
+      "cantMm": 130,
+      "deficiencyMm": 150
+    },
+    {
+      "name": "High-Speed (R=2500m)",
+      "radiusM": 2500,
+      "cantMm": 160,
+      "deficiencyMm": 130
+    }
+  ]
+}

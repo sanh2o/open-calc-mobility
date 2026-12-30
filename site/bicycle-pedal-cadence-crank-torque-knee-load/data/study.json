@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1418,
+    "slug": "bicycle-pedal-cadence-crank-torque-knee-load",
+    "title": "Cycling Cadence & Knee Torque: Why Spinning 90 RPM Cuts Peak Pedal Force by 44%",
+    "question": "If you hold a steady 200 watts on a bicycle, how much peak crank force and knee stress do you erase simply by shifting down to spin 90 RPM instead of mashing 50 RPM?",
+    "parent": "NagaraAtlas",
+    "section": "DR",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VI",
+    "places": [
+      "GLOBAL",
+      "NL",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Heavy Mash (50 RPM)",
+      "powerW": 200,
+      "cadenceRpm": 50,
+      "crankMm": 170
+    },
+    {
+      "name": "Hill Grind (65 RPM)",
+      "powerW": 200,
+      "cadenceRpm": 65,
+      "crankMm": 170
+    },
+    {
+      "name": "Casual (75 RPM)",
+      "powerW": 200,
+      "cadenceRpm": 75,
+      "crankMm": 170
+    },
+    {
+      "name": "Road Spin (90 RPM)",
+      "powerW": 200,
+      "cadenceRpm": 90,
+      "crankMm": 170
+    },
+    {
+      "name": "Pro Peloton (100 RPM)",
+      "powerW": 200,
+      "cadenceRpm": 100,
+      "crankMm": 170
+    },
+    {
+      "name": "Short Crank (165mm)",
+      "powerW": 200,
+      "cadenceRpm": 90,
+      "crankMm": 165
+    }
+  ]
+}

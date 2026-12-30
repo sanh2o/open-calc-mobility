@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1414,
+    "slug": "millennium-bridge-lateral-pedestrian-lockin",
+    "title": "Millennium Bridge Wobble: The Exact Critical Crowd Count N_c Triggering Synchronous Sway",
+    "question": "London's Millennium Bridge opened in 2000 and began swaying sideways the instant a crowd crossed — how many pedestrians trigger runaway lateral lock-in?",
+    "parent": "MargaGrid",
+    "section": "DR",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VI",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "2000 Original (0.5%)",
+      "modalMassT": 300,
+      "freqHz": 0.8,
+      "dampingPct": 0.5
+    },
+    {
+      "name": "2002 Dampers (3.0%)",
+      "modalMassT": 300,
+      "freqHz": 0.8,
+      "dampingPct": 3.0
+    },
+    {
+      "name": "Heavy Concrete Span",
+      "modalMassT": 900,
+      "freqHz": 1.1,
+      "dampingPct": 1.0
+    },
+    {
+      "name": "Slender Park Bridge",
+      "modalMassT": 140,
+      "freqHz": 0.7,
+      "dampingPct": 0.4
+    },
+    {
+      "name": "TMD Retrofit (2.0%)",
+      "modalMassT": 140,
+      "freqHz": 0.7,
+      "dampingPct": 2.0
+    },
+    {
+      "name": "Rigid Box Girder",
+      "modalMassT": 600,
+      "freqHz": 1.5,
+      "dampingPct": 1.5
+    }
+  ]
+}

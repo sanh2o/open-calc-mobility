@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1419,
+    "slug": "airport-holding-pattern-stack-fuel-burn-min",
+    "title": "Airport Holding-Stack Tax: How 20 Minutes of Circling Burns 1.8 Tonnes of CO₂ per Jet",
+    "question": "When congestion forces a narrowbody jet into a racetrack holding pattern above a busy hub, how much extra jet fuel and CO₂ vanishes per minute of runway shortfall?",
+    "parent": "ApronSim",
+    "section": "DR",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VI",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 Jet · 10 min",
+      "aircraftCount": 1,
+      "holdMinutes": 10,
+      "burnKgPerMin": 37
+    },
+    {
+      "name": "1 Jet · 30 min",
+      "aircraftCount": 1,
+      "holdMinutes": 30,
+      "burnKgPerMin": 37
+    },
+    {
+      "name": "10 Jets · 15 min",
+      "aircraftCount": 10,
+      "holdMinutes": 15,
+      "burnKgPerMin": 37
+    },
+    {
+      "name": "15 Jets · 20 min",
+      "aircraftCount": 15,
+      "holdMinutes": 20,
+      "burnKgPerMin": 37
+    },
+    {
+      "name": "Widebody · 20 min",
+      "aircraftCount": 6,
+      "holdMinutes": 20,
+      "burnKgPerMin": 110
+    },
+    {
+      "name": "Fog Storm · 30 Jets",
+      "aircraftCount": 30,
+      "holdMinutes": 25,
+      "burnKgPerMin": 42
+    }
+  ]
+}

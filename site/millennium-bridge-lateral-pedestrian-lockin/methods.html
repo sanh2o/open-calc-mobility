@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Millennium Bridge Wobble: The Exact Critical Crowd Count N_c Triggering Synchronous Sway</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1414</div>
+  <h1>How Millennium Bridge Wobble: The Exact Critical Crowd Count N_c Triggering Synchronous Sway is computed</h1>
+  <p class="thesis">Arup (Dallard et al., 2001) linear negative-damping stability threshold for pedestrian-induced lateral excitation of footbridges.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">N_c = (8 · π · f · ζ · M) / k     where k ≈ 300 N·s/m per pedestrian</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Dallard, P. et al. (2001), Structural Engineer:</strong> The London Millennium Footbridge, 79(22), 17–33.</li><li><strong>Strogatz, S. H. et al. (2005), Nature:</strong> Crowd synchrony on the Millennium Bridge, 438, 43–44.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes lateral sway frequency near the 0.5–1.2 Hz band where human stride locks in; stiffer bridges resist synchronization.</li><li>Single-mode approximation uses empirical k = 300 N·s/m calibrated to the Millennium Bridge.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Bridge Lock-In", "brandSub": "Critical Crowd N_c", "repo": "https://github.com/sanh2o/open-calc-mobility", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

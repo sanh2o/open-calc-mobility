@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1420,
+    "slug": "all-way-stop-saturation-headway-capacity-vph",
+    "title": "All-Way Stop vs. Roundabout: Why a 4-Way Stop Collapses Past 700 Vehicles/Hour",
+    "question": "How many cars per hour can a single-lane four-way stop discharge before queues explode — and why does converting it to a mini-roundabout nearly double capacity?",
+    "parent": "MargaGrid",
+    "section": "DR",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CA",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "4-Way Stop (2-Way)",
+      "headwaySec": 4.2,
+      "demandVph": 650,
+      "greenShare": 1.0
+    },
+    {
+      "name": "4-Way Stop (Balanced)",
+      "headwaySec": 5.1,
+      "demandVph": 650,
+      "greenShare": 1.0
+    },
+    {
+      "name": "4-Way Stop (Heavy Ped)",
+      "headwaySec": 6.4,
+      "demandVph": 650,
+      "greenShare": 1.0
+    },
+    {
+      "name": "2-Phase Signal (50%)",
+      "headwaySec": 2.1,
+      "demandVph": 650,
+      "greenShare": 0.45
+    },
+    {
+      "name": "Roundabout (Modest)",
+      "headwaySec": 2.9,
+      "demandVph": 650,
+      "greenShare": 1.0
+    },
+    {
+      "name": "Roundabout (Free)",
+      "headwaySec": 2.6,
+      "demandVph": 650,
+      "greenShare": 1.0
+    }
+  ]
+}

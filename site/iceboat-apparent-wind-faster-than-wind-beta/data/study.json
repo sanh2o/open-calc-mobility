@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1413,
+    "slug": "iceboat-apparent-wind-faster-than-wind-beta",
+    "title": "Faster Than the Wind: How Iceboats & Foiling Yachts Sail 4× True Wind Speed",
+    "question": "How can an iceboat or America's Cup AC75 foiler outrun the very wind pushing it — slicing across a beam reach at 4× true wind speed?",
+    "parent": "ChokepointAtlas",
+    "section": "DR",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VI",
+    "places": [
+      "GLOBAL",
+      "CA",
+      "NO",
+      "US"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cruising Keelboat",
+      "trueWindKn": 15,
+      "twaDeg": 110,
+      "dragAngleDeg": 35
+    },
+    {
+      "name": "Skiff / Catamaran",
+      "trueWindKn": 15,
+      "twaDeg": 115,
+      "dragAngleDeg": 22
+    },
+    {
+      "name": "AC75 Foiler",
+      "trueWindKn": 15,
+      "twaDeg": 110,
+      "dragAngleDeg": 15
+    },
+    {
+      "name": "DN Iceboat",
+      "trueWindKn": 15,
+      "twaDeg": 100,
+      "dragAngleDeg": 10
+    },
+    {
+      "name": "Dead Downwind",
+      "trueWindKn": 15,
+      "twaDeg": 165,
+      "dragAngleDeg": 15
+    },
+    {
+      "name": "Upwind Tack (45°)",
+      "trueWindKn": 15,
+      "twaDeg": 45,
+      "dragAngleDeg": 15
+    }
+  ]
+}

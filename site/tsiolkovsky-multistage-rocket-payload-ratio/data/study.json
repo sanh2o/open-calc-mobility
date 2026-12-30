@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1411,
+    "slug": "tsiolkovsky-multistage-rocket-payload-ratio",
+    "title": "Tsiolkovsky Multistage Rocket Equation: Why Dropping Empty Tanks Doubles Orbit Payload",
+    "question": "If reaching low Earth orbit requires 9,400 m/s of Δv, why can a single-stage kerolox rocket barely carry 1% payload while a two-stage rocket leaps to 3–4%?",
+    "parent": "ApronSim",
+    "section": "DR",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "SSTO Kerolox (1 stg)",
+      "deltaV": 9400,
+      "isp": 310,
+      "stages": 1,
+      "structFracPct": 8
+    },
+    {
+      "name": "2-Stage Kerolox",
+      "deltaV": 9400,
+      "isp": 310,
+      "stages": 2,
+      "structFracPct": 8
+    },
+    {
+      "name": "3-Stage Kerolox",
+      "deltaV": 9400,
+      "isp": 310,
+      "stages": 3,
+      "structFracPct": 8
+    },
+    {
+      "name": "2-Stage Methalox",
+      "deltaV": 9400,
+      "isp": 350,
+      "stages": 2,
+      "structFracPct": 7
+    },
+    {
+      "name": "2-Stage Hydrolox",
+      "deltaV": 9400,
+      "isp": 430,
+      "stages": 2,
+      "structFracPct": 10
+    },
+    {
+      "name": "Suborbital Hop",
+      "deltaV": 2000,
+      "isp": 310,
+      "stages": 1,
+      "structFracPct": 8
+    }
+  ]
+}

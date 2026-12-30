@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1415,
+    "slug": "aircraft-etops-diversion-fuel-reserve-ring",
+    "title": "ETOPS Twinjet Diversion Rings: Why 180 vs. 330 Minutes Unlocks the Entire Pacific",
+    "question": "How far from the nearest emergency airport can a twin-engine airliner legally fly — and how many tonnes of reserve fuel must it carry for one-engine-out cruise?",
+    "parent": "ApronSim",
+    "section": "DR",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "AU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "ETOPS-60 (Legacy)",
+      "etopsMin": 60,
+      "oneEngKn": 430,
+      "headwindKn": 25
+    },
+    {
+      "name": "ETOPS-120 (Atlantic)",
+      "etopsMin": 120,
+      "oneEngKn": 430,
+      "headwindKn": 25
+    },
+    {
+      "name": "ETOPS-180 (Standard)",
+      "etopsMin": 180,
+      "oneEngKn": 430,
+      "headwindKn": 25
+    },
+    {
+      "name": "ETOPS-240 (A330neo)",
+      "etopsMin": 240,
+      "oneEngKn": 435,
+      "headwindKn": 25
+    },
+    {
+      "name": "ETOPS-330 (787/777)",
+      "etopsMin": 330,
+      "oneEngKn": 440,
+      "headwindKn": 25
+    },
+    {
+      "name": "ETOPS-370 (A350)",
+      "etopsMin": 370,
+      "oneEngKn": 445,
+      "headwindKn": 25
+    }
+  ]
+}
