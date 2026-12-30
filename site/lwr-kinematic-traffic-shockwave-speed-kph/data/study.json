@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1718,
+    "slug": "lwr-kinematic-traffic-shockwave-speed-kph",
+    "title": "Traffic Shockwave Speed (LWR): How Fast a Phantom Jam Travels Backward",
+    "question": "When heavy traffic hits a stalled lane on a highway, how fast does the jam boundary race backward toward innocent drivers?",
+    "parent": "MargaGrid",
+    "section": "EV",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Light→Med (20→50)",
+      "k1": 20,
+      "k2": 50,
+      "vf": 100,
+      "kJam": 120
+    },
+    {
+      "name": "Jam Build (40→100)",
+      "k1": 40,
+      "k2": 100,
+      "vf": 100,
+      "kJam": 120
+    },
+    {
+      "name": "Total Block (40→120)",
+      "k1": 40,
+      "k2": 120,
+      "vf": 100,
+      "kJam": 120
+    },
+    {
+      "name": "Discharge (120→60)",
+      "k1": 120,
+      "k2": 60,
+      "vf": 100,
+      "kJam": 120
+    },
+    {
+      "name": "Slow Merge (20→40)",
+      "k1": 20,
+      "k2": 40,
+      "vf": 100,
+      "kJam": 120
+    },
+    {
+      "name": "City 60 kph (30→90)",
+      "k1": 30,
+      "k2": 90,
+      "vf": 60,
+      "kJam": 120
+    }
+  ]
+}

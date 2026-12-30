@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1717,
+    "slug": "strouhal-karman-vortex-shedding-bridge-hz",
+    "title": "Strouhal Vortex Shedding: Exact Wind Speed That Makes Cables & Bridges Sing",
+    "question": "Why do telephone wires hum in a breeze and tall chimneys snap right at a specific steady wind speed?",
+    "parent": "MargaGrid",
+    "section": "EV",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Phone Wire (1 cm)",
+      "windMs": 10,
+      "diamM": 0.01,
+      "natHz": 100
+    },
+    {
+      "name": "Stay Cable (10 cm)",
+      "windMs": 10,
+      "diamM": 0.1,
+      "natHz": 2.0
+    },
+    {
+      "name": "Bridge Deck (2 m)",
+      "windMs": 18,
+      "diamM": 2.0,
+      "natHz": 0.2
+    },
+    {
+      "name": "Chimney (2 m, 10 m/s)",
+      "windMs": 10,
+      "diamM": 2.0,
+      "natHz": 1.0
+    },
+    {
+      "name": "Tower Pier (5 m)",
+      "windMs": 15,
+      "diamM": 5.0,
+      "natHz": 0.6
+    },
+    {
+      "name": "High Gale (30 m/s)",
+      "windMs": 30,
+      "diamM": 2.0,
+      "natHz": 1.0
+    }
+  ]
+}

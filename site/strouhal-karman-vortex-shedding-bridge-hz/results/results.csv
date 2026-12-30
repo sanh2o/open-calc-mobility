@@ -1,0 +1,7 @@
+name,windMs,diamM,natHz,shedHz,vCritMs,ratioToNat,vCritKph
+"Phone Wire (1 cm)",10,0.01,100,200,5,2,18
+"Stay Cable (10 cm)",10,0.1,2,20,1,10,3.6
+"Bridge Deck (2 m)",18,2,0.2,1.8,2,9,7.2
+"Chimney (2 m, 10 m/s)",10,2,1,1,10,1,36
+"Tower Pier (5 m)",15,5,0.6,0.6,15,1,54
+"High Gale (30 m/s)",30,2,1,3,10,3,36

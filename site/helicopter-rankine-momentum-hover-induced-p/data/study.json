@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1716,
+    "slug": "helicopter-rankine-momentum-hover-induced-p",
+    "title": "Helicopter Hover Power: Why Heavy Compact Rotors Eat Insane Megawatts",
+    "question": "If you double the weight of a hovering helicopter without widening the rotor blades, how steeply does required hover power jump?",
+    "parent": "ApronSim",
+    "section": "EV",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Light Drone (5 kg)",
+      "massKg": 5,
+      "diamM": 1.2
+    },
+    {
+      "name": "Compact (1,000 kg)",
+      "massKg": 1000,
+      "diamM": 10
+    },
+    {
+      "name": "Double Wt (2,000 kg)",
+      "massKg": 2000,
+      "diamM": 10
+    },
+    {
+      "name": "Wide Rotor (14 m)",
+      "massKg": 2000,
+      "diamM": 14
+    },
+    {
+      "name": "Heavy Utility (6 t)",
+      "massKg": 6000,
+      "diamM": 16
+    },
+    {
+      "name": "Tiltrotor (20 t, 11m)",
+      "massKg": 20000,
+      "diamM": 15.5
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1715,
+    "slug": "froude-hull-speed-displacement-wave-wall",
+    "title": "Boat Hull Speed: Why a 9-Meter Sailboat Hits a Brick Wave Wall at 7.3 Knots",
+    "question": "Why can't adding double the engine power push a classic displacement yacht meaningfully past its own bow-wave speed?",
+    "parent": "ChokepointAtlas",
+    "section": "EV",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "NO"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Kayak (4.5 m)",
+      "waterlineM": 4.5
+    },
+    {
+      "name": "Cruiser (9 m)",
+      "waterlineM": 9.0
+    },
+    {
+      "name": "Yacht (15 m)",
+      "waterlineM": 15.0
+    },
+    {
+      "name": "Ferry (36 m)",
+      "waterlineM": 36.0
+    },
+    {
+      "name": "Destroyer (150 m)",
+      "waterlineM": 150.0
+    },
+    {
+      "name": "Supertanker (320 m)",
+      "waterlineM": 320.0
+    }
+  ]
+}

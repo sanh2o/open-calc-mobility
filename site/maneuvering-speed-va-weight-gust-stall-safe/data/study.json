@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1711,
+    "slug": "maneuvering-speed-va-weight-gust-stall-safe",
+    "title": "Aircraft Maneuvering Speed (V_A): Why Lighter Planes Must Fly Slower in Turbulence",
+    "question": "Intuition says a lighter plane feels tougher — why does dropping from 100% gross weight down to 64% LOWER the safe speed limit by 20%?",
+    "parent": "ApronSim",
+    "section": "EV",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Max Gross (100%)",
+      "vaMaxKt": 120,
+      "wtPct": 100,
+      "loadG": 3.8
+    },
+    {
+      "name": "Two Pilots (85%)",
+      "vaMaxKt": 120,
+      "wtPct": 85,
+      "loadG": 3.8
+    },
+    {
+      "name": "Solo Light (64%)",
+      "vaMaxKt": 120,
+      "wtPct": 64,
+      "loadG": 3.8
+    },
+    {
+      "name": "Ferry Empty (50%)",
+      "vaMaxKt": 120,
+      "wtPct": 50,
+      "loadG": 3.8
+    },
+    {
+      "name": "Utility Cat (+4.4g)",
+      "vaMaxKt": 120,
+      "wtPct": 100,
+      "loadG": 4.4
+    },
+    {
+      "name": "Heavy Jet (180 kt)",
+      "vaMaxKt": 180,
+      "wtPct": 75,
+      "loadG": 2.5
+    }
+  ]
+}

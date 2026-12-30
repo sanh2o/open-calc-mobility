@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1712,
+    "slug": "prandtl-glauert-subsonic-compressibility-lift",
+    "title": "Prandtl–Glauert Rule: How Air Compressibility Boosts Lift 67% Near Mach 0.8",
+    "question": "Before a jet hits the sound barrier, how strongly does squishing air amplify wing lift and pressure suction?",
+    "parent": "ApronSim",
+    "section": "EV",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cessna (Mach 0.20)",
+      "mach": 0.2
+    },
+    {
+      "name": "Turboprop (0.45)",
+      "mach": 0.45
+    },
+    {
+      "name": "Regional (0.65)",
+      "mach": 0.65
+    },
+    {
+      "name": "Airliner (0.80)",
+      "mach": 0.8
+    },
+    {
+      "name": "Fast Bizjet (0.88)",
+      "mach": 0.88
+    },
+    {
+      "name": "Transonic (0.94)",
+      "mach": 0.94
+    }
+  ]
+}

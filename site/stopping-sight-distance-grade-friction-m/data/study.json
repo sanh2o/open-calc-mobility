@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1720,
+    "slug": "stopping-sight-distance-grade-friction-m",
+    "title": "Highway Stopping Distance: Why Downhill Rain Doubles Brake Zones",
+    "question": "A car cruises at 100 km/h on dry flat pavement vs. a wet −6% mountain downgrade — how many extra meters does stopping actually take?",
+    "parent": "MargaGrid",
+    "section": "EV",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "City 50 kph (Dry)",
+      "speedKph": 50,
+      "mu": 0.7,
+      "gradePct": 0
+    },
+    {
+      "name": "Highway 100 (Dry)",
+      "speedKph": 100,
+      "mu": 0.7,
+      "gradePct": 0
+    },
+    {
+      "name": "Wet 100 (μ=0.35)",
+      "speedKph": 100,
+      "mu": 0.35,
+      "gradePct": 0
+    },
+    {
+      "name": "Wet −6% Downhill",
+      "speedKph": 100,
+      "mu": 0.35,
+      "gradePct": -6
+    },
+    {
+      "name": "Wet +6% Uphill",
+      "speedKph": 100,
+      "mu": 0.35,
+      "gradePct": 6
+    },
+    {
+      "name": "Ice 100 (μ=0.15)",
+      "speedKph": 100,
+      "mu": 0.15,
+      "gradePct": 0
+    }
+  ]
+}

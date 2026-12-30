@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1714,
+    "slug": "barrass-ship-squat-shallow-channel-sinkage",
+    "title": "Ship Squat Physics (Barrass): Why Fast Supertankers Scrape Canal Mud",
+    "question": "A cargo ship floats cleanly with 1.5 m clearance at anchor — how steeply does accelerating from 6 → 12 knots suck the hull downward into the seabed?",
+    "parent": "ChokepointAtlas",
+    "section": "EV",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+    "places": [
+      "GLOBAL",
+      "EG",
+      "PA",
+      "SG"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow 6 kt (Open)",
+      "knots": 6,
+      "cb": 0.8,
+      "confined": 1
+    },
+    {
+      "name": "Cruise 10 kt (Open)",
+      "knots": 10,
+      "cb": 0.8,
+      "confined": 1
+    },
+    {
+      "name": "Fast 12 kt (Open)",
+      "knots": 12,
+      "cb": 0.8,
+      "confined": 1
+    },
+    {
+      "name": "Suez Canal 12 kt (2×)",
+      "knots": 12,
+      "cb": 0.8,
+      "confined": 2
+    },
+    {
+      "name": "Slim Liner (C_b=0.55)",
+      "knots": 12,
+      "cb": 0.55,
+      "confined": 1
+    },
+    {
+      "name": "Full Tanker (15 kt)",
+      "knots": 15,
+      "cb": 0.85,
+      "confined": 1
+    }
+  ]
+}

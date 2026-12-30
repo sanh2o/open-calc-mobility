@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1713,
+    "slug": "kutta-joukowski-magnus-cylinder-lift-spin",
+    "title": "Magnus Rotor Ship Lift: How a Spinning Cylinder Beats a Flat Sail",
+    "question": "If you spin a 20 m tall × 3 m diameter rotor tower in a 10 m/s crosswind, how many kilonewtons of pure sideways Magnus thrust do you get?",
+    "parent": "ApronSim",
+    "section": "EV",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "NO",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow Spin (100 RPM)",
+      "windMs": 10,
+      "diamM": 3,
+      "heightM": 20,
+      "rpm": 100
+    },
+    {
+      "name": "Flettner (200 RPM)",
+      "windMs": 10,
+      "diamM": 3,
+      "heightM": 20,
+      "rpm": 200
+    },
+    {
+      "name": "Gale (18 m/s, 200)",
+      "windMs": 18,
+      "diamM": 3,
+      "heightM": 20,
+      "rpm": 200
+    },
+    {
+      "name": "Big Rotor (5 m Ø)",
+      "windMs": 10,
+      "diamM": 5,
+      "heightM": 25,
+      "rpm": 150
+    },
+    {
+      "name": "Tall Mast (35 m)",
+      "windMs": 10,
+      "diamM": 3,
+      "heightM": 35,
+      "rpm": 200
+    },
+    {
+      "name": "Light Breeze (5 m/s)",
+      "windMs": 5,
+      "diamM": 3,
+      "heightM": 20,
+      "rpm": 200
+    }
+  ]
+}

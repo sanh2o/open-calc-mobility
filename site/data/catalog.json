@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-mobility",
   "theme": "Mobility & cities",
-  "title": "Mobility & Cities Studies (132)",
-  "count": 132,
+  "title": "Mobility & Cities Studies (142)",
+  "count": 142,
   "studies": [
     {
       "num": 101,
@@ -3499,6 +3499,276 @@
         "EU"
       ],
       "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1711,
+      "slug": "maneuvering-speed-va-weight-gust-stall-safe",
+      "chunk": 162,
+      "section": "EV",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+      "title": "Aircraft Maneuvering Speed (V_A): Why Lighter Planes Must Fly Slower in Turbulence",
+      "question": "Intuition says a lighter plane feels tougher — why does dropping from 100% gross weight down to 64% LOWER the safe speed limit by 20%?",
+      "hook": "V_A(W) = V_A,max · √(W / W_max) shrinks with weight —",
+      "key_stat": "When max-gross maneuvering speed is 120 kt, flying light at 64% weight pulls V_A straight down to 96 kt (−20%) — because a light wing accelerates harder in a gust instead of harmlessly stalling first!",
+      "blurb": "Exact FAA/aerodynamics maneuvering speed V_A calculator linking aircraft weight fraction and structural load factor n.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1712,
+      "slug": "prandtl-glauert-subsonic-compressibility-lift",
+      "chunk": 162,
+      "section": "EV",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+      "title": "Prandtl–Glauert Rule: How Air Compressibility Boosts Lift 67% Near Mach 0.8",
+      "question": "Before a jet hits the sound barrier, how strongly does squishing air amplify wing lift and pressure suction?",
+      "hook": "Factor 1 / √(1 − M²) diverges toward Mach 1.0 —",
+      "key_stat": "At low propeller speed (Mach 0.20), compressibility barely adds +2.1% lift — yet cruising at Mach 0.80 amplifies pressure coefficients by 1.67× (+66.7%), and Mach 0.90 explodes to 2.29×!",
+      "blurb": "Exact Prandtl–Glauert (1922) subsonic compressibility amplification calculator across Mach 0.0 to 0.95.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1713,
+      "slug": "kutta-joukowski-magnus-cylinder-lift-spin",
+      "chunk": 162,
+      "section": "EV",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+      "title": "Magnus Rotor Ship Lift: How a Spinning Cylinder Beats a Flat Sail",
+      "question": "If you spin a 20 m tall × 3 m diameter rotor tower in a 10 m/s crosswind, how many kilonewtons of pure sideways Magnus thrust do you get?",
+      "hook": "Exact Kutta–Joukowski lift L = ρ · V · Γ · H —",
+      "key_stat": "Under Kutta–Joukowski circulation (ρ = 1.225 kg/m³), a 20 m × 3 m Flettner rotor spinning at 200 RPM in a 10 m/s breeze generates 36.3 kN of sideways thrust — pulling like a massive fabric sail!",
+      "blurb": "Exact Kutta–Joukowski Magnus rotor-sail thrust calculator linking spin RPM, diameter, wind speed, and span height.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "NO",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1714,
+      "slug": "barrass-ship-squat-shallow-channel-sinkage",
+      "chunk": 162,
+      "section": "EV",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+      "title": "Ship Squat Physics (Barrass): Why Fast Supertankers Scrape Canal Mud",
+      "question": "A cargo ship floats cleanly with 1.5 m clearance at anchor — how steeply does accelerating from 6 → 12 knots suck the hull downward into the seabed?",
+      "hook": "Barrass squat S = C_b · V² / 100 explodes as speed² —",
+      "key_stat": "Under Barrass's (1979) exact open-water formula (block coeff C_b = 0.80), a supertanker cruising at 6 knots squats just 0.29 m — doubling speed to 12 knots quadruples sinkage straight to 1.15 m (and 2.30 m in tight canals!)",
+      "blurb": "Exact Barrass (1979) maritime ship-squat calculator showing quadratic under-keel sinkage across speed, fullness C_b, and canal confinement.",
+      "parent": "ChokepointAtlas",
+      "places": [
+        "GLOBAL",
+        "EG",
+        "PA",
+        "SG"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1715,
+      "slug": "froude-hull-speed-displacement-wave-wall",
+      "chunk": 162,
+      "section": "EV",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+      "title": "Boat Hull Speed: Why a 9-Meter Sailboat Hits a Brick Wave Wall at 7.3 Knots",
+      "question": "Why can't adding double the engine power push a classic displacement yacht meaningfully past its own bow-wave speed?",
+      "hook": "v_hull = 1.34 · √L_ft knots traps displacement hulls —",
+      "key_stat": "A 9 m (29.5 ft) waterline boat traps its stern inside its own bow wave at exact Froude hull speed 7.28 knots — quadrupling waterline length to 36 m (118 ft) only doubles hull speed to 14.6 knots!",
+      "blurb": "Exact Froude hull-speed calculator linking waterline length (m) to displacement wave-making barrier speed (knots & km/h).",
+      "parent": "ChokepointAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "NO"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1716,
+      "slug": "helicopter-rankine-momentum-hover-induced-p",
+      "chunk": 162,
+      "section": "EV",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+      "title": "Helicopter Hover Power: Why Heavy Compact Rotors Eat Insane Megawatts",
+      "question": "If you double the weight of a hovering helicopter without widening the rotor blades, how steeply does required hover power jump?",
+      "hook": "Induced power P = T^(3/2) / √(2ρA) —",
+      "key_stat": "Under exact Rankine–Froude hover momentum theory (ρ = 1.225 kg/m³), a 1,000 kg helicopter on a 10 m rotor needs just 70.0 kW induced power — doubling weight to 2,000 kg explodes power 2.83× straight to 198 kW!",
+      "blurb": "Exact helicopter hover disk-loading and induced power calculator comparing drones, light choppers, and heavy-lift rotorcraft.",
+      "parent": "ApronSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1717,
+      "slug": "strouhal-karman-vortex-shedding-bridge-hz",
+      "chunk": 162,
+      "section": "EV",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+      "title": "Strouhal Vortex Shedding: Exact Wind Speed That Makes Cables & Bridges Sing",
+      "question": "Why do telephone wires hum in a breeze and tall chimneys snap right at a specific steady wind speed?",
+      "hook": "f = St · V / D locks onto natural resonance —",
+      "key_stat": "Using the universal cylinder Strouhal number St = 0.20, a 0.10 m bridge stay cable sheds alternating vortices at 20.0 Hz in a 10 m/s breeze — and a 2.0 m chimney hits 1.0 Hz right where steel sways!",
+      "blurb": "Exact Strouhal–Kármán vortex-shedding frequency calculator predicting singing wires and lock-in resonance wind speed.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1718,
+      "slug": "lwr-kinematic-traffic-shockwave-speed-kph",
+      "chunk": 162,
+      "section": "EV",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+      "title": "Traffic Shockwave Speed (LWR): How Fast a Phantom Jam Travels Backward",
+      "question": "When heavy traffic hits a stalled lane on a highway, how fast does the jam boundary race backward toward innocent drivers?",
+      "hook": "Rankine–Hugoniot wave w = (q₂ − q₁) / (k₂ − k₁) —",
+      "key_stat": "Under exact Lighthill–Whitham–Richards (LWR) conservation on a 100 km/h freeway (k_jam = 120/km), a lane jumping from 40 to 100 veh/km shoots a stop-and-go shockwave backward at −16.7 km/h!",
+      "blurb": "Exact LWR Rankine–Hugoniot traffic shockwave speed calculator measuring queue growth and dissipation speed.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1719,
+      "slug": "reynolds-pipe-laminar-turbulent-transition",
+      "chunk": 162,
+      "section": "EV",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+      "title": "Reynolds Pipe Transition: Exact Cliff Where Smooth Oil Turns Chaotic",
+      "question": "Why does water rush chaotically through a garden hose while thick syrup glides silently in smooth glass-like layers?",
+      "hook": "Re = v · D / ν flips regimes past 2,300 → 4,000 —",
+      "key_stat": "Inside a 20 mm pipe at 1.0 m/s, water (ν = 1.0×10⁻⁶ m²/s) slams straight to Re = 20,000 (fully turbulent!) — while motor oil (ν = 1.0×10⁻⁴ m²/s) stays glassy laminar at Re = 200!",
+      "blurb": "Exact pipe Reynolds-number regime calculator classifying laminar, transitional, and turbulent flow across fluids.",
+      "parent": "ChokepointAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1720,
+      "slug": "stopping-sight-distance-grade-friction-m",
+      "chunk": 162,
+      "section": "EV",
+      "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+      "title": "Highway Stopping Distance: Why Downhill Rain Doubles Brake Zones",
+      "question": "A car cruises at 100 km/h on dry flat pavement vs. a wet −6% mountain downgrade — how many extra meters does stopping actually take?",
+      "hook": "d = v·t_r + v² / [2g · (μ + grade)] —",
+      "key_stat": "Under exact AASHTO stopping sight distance (t_r = 2.5 s reaction), a 100 km/h car stops in 126 m on dry flat asphalt (μ = 0.70) — yet wet pavement (μ = 0.35) on a −6% downgrade explodes stopping distance straight to 205 m!",
+      "blurb": "Exact AASHTO stopping sight distance calculator decomposing perception-reaction distance from grade-adjusted quadratic braking.",
+      "parent": "MargaGrid",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "ochre",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

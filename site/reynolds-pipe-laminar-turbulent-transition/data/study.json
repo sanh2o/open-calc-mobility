@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1719,
+    "slug": "reynolds-pipe-laminar-turbulent-transition",
+    "title": "Reynolds Pipe Transition: Exact Cliff Where Smooth Oil Turns Chaotic",
+    "question": "Why does water rush chaotically through a garden hose while thick syrup glides silently in smooth glass-like layers?",
+    "parent": "ChokepointAtlas",
+    "section": "EV",
+    "section_name": "Mobility, Aerospace, Maritime & Traffic Physics IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-mobility",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Motor Oil (1 m/s)",
+      "velMs": 1.0,
+      "diamMm": 20,
+      "nuExp": 100
+    },
+    {
+      "name": "Glycerin (1 m/s)",
+      "velMs": 1.0,
+      "diamMm": 20,
+      "nuExp": 800
+    },
+    {
+      "name": "Slow Water (0.1 m/s)",
+      "velMs": 0.1,
+      "diamMm": 20,
+      "nuExp": 1.0
+    },
+    {
+      "name": "Borderline (0.15 m/s)",
+      "velMs": 0.15,
+      "diamMm": 20,
+      "nuExp": 1.0
+    },
+    {
+      "name": "Garden Hose (1 m/s)",
+      "velMs": 1.0,
+      "diamMm": 20,
+      "nuExp": 1.0
+    },
+    {
+      "name": "Oil Pipeline (3 m/s)",
+      "velMs": 3.0,
+      "diamMm": 500,
+      "nuExp": 10
+    }
+  ]
+}
